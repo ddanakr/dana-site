@@ -33,7 +33,9 @@ window.app = window.app || {};
       close(!target.closest('a, button'));
     });
     header.addEventListener('focusout', ({ relatedTarget }) => {
-      if (relatedTarget && relatedTarget !== button && !nav.contains(relatedTarget)) close(false);
+      // Only tabbable targets count: clicking empty page space focuses <main>, and that case returns to the button.
+      const leftMenu = relatedTarget && relatedTarget !== button && !nav.contains(relatedTarget);
+      if (leftMenu && relatedTarget.tabIndex >= 0) close(false);
     });
     window.matchMedia(NARROW_SCREEN).addEventListener('change', () => setOpen(false));
   };
