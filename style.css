@@ -384,6 +384,19 @@ nav ul { display: flex; flex-wrap: wrap; gap: var(--space-s); padding: 4px 0; }
   .tile--billboard { grid-column: span 7; }
 }
 
+.schools, .groups { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-m); }
+
+@media (min-width: 900px) {
+  .schools { grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); }
+}
+
+@media (min-width: 1100px) {
+  .groups { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .groups > :nth-child(1) { grid-column: 1 / -1; }
+  .groups > :nth-child(2) { grid-column: span 4; }
+  .groups > :nth-child(3) { grid-column: span 2; }
+}
+
 .org { color: var(--accent-text); font-weight: 600; }
 .note { color: var(--text-muted); font-size: 15px; }
 
