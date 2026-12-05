@@ -41,6 +41,9 @@ prototype/          approved visual prototype, reference only
 SPECS.md            requirements, content, design decisions
 AGENTS.md           rules for coding agents
 .claude/            PR-reviewer subagent and /review-pr command
+.github/            pull request template
+.gitignore          files kept out of the repository
+.gitattributes      line-ending and binary file rules
 ```
 
 ## Run locally
