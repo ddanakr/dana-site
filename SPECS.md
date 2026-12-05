@@ -128,8 +128,8 @@ Courses, group 2: Introduction to Machine Learning (CSCI3237), Databases (CSCI21
 Courses, group 3: Computer Systems Architecture (CSCI3115), IT Infrastructure and Computer Networks (INFT2102).
 
 Projects:
-- C-12 mma-analytics-platform — link `https://github.com/ddanakr`; description from the repository README.
-- C-13 football-ai-coach — link `https://github.com/ddanakr`; description from the repository README.
+- C-12 mma-analytics-platform — link `https://github.com/ddanakr/mma-analytics-platform`; description from the repository README.
+- C-13 football-ai-coach — link `https://github.com/ddanakr/football-ai-coach`; description from the repository README.
 - C-14 meeting-memory — team project for Scribal; role: data and evaluation; link `https://github.com/SSSSSansan/meeting-memory`; teammates not named.
 - C-15 Knee 3D MRI Segmentation (Python, PyTorch, MONAI) — 3D U-Net with residual blocks trained on 400+ volumes; custom cached DataLoader sped up batch reading 40×; Mean Dice 0.89, Hausdorff95 about 3 mm on the test set.
 - C-16 Survival Analysis — Billboard Hot 100 (Python, XGBoost, scikit-survival) — predicts when a track leaves the chart; 350K+ records from Kaggle enriched via the Last.fm API; CoxPH, Random Survival Forest and XGBoost compared, best C-index 0.70.
