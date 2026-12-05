@@ -102,6 +102,9 @@ window.app = window.app || {};
       window.scrollBy(0, after.top + progress * after.height - line);
     };
 
+    // Browser scroll anchoring would move the page during the reflow and look like the visitor scrolling.
+    const { style } = document.documentElement;
+    style.overflowAnchor = 'none';
     change();
     syncHeader();
     restore();
@@ -114,6 +117,7 @@ window.app = window.app || {};
       if (latest !== switches) return;
       syncHeader();
       if (window.scrollY === settled) restore();
+      style.overflowAnchor = '';
     });
   };
 })(window.app);
