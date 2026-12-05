@@ -115,7 +115,10 @@ Course titles are shown in English in all languages.
 | ID | EN | RU | KK |
 | --- | --- | --- | --- |
 | C-01 | Dana Kairat | Дана Кайрат | Дана Кайрат |
-| C-02 | Information Systems student · aspiring data scientist | Студентка направления «Информационные системы» · будущий дата-сайентист | Ақпараттық жүйелер бағытының студенті · болашақ дата-сайентист |
+| C-02 (hero eyebrow) | Information Systems — KBTU · 2024–2028 | Информационные системы — КБТУ · 2024–2028 | Ақпараттық жүйелер — ҚБТУ · 2024–2028 |
+| C-02 (hero role) | Aspiring Data Scientist | Будущий дата-сайентист | Болашақ дата-сайентист |
+| C-02 (hero tagline) | Information Systems student at KBTU, growing into data science and machine learning. | Студентка КБТУ по направлению «Информационные системы», расту в data science и машинном обучении. | ҚБТУ-дің «Ақпараттық жүйелер» бағытының студенті, data science пен машиналық оқыту саласында дамып келемін. |
+| C-02 (scroll cue) | Scroll | Листайте | Төмен |
 | C-03 | Kazakh-British Technical University (KBTU), Information Systems, 2024–2028, 3rd year | Казахстанско-Британский технический университет (КБТУ), Информационные системы, 2024–2028, 3 курс | Қазақстан-Британ техникалық университеті (ҚБТУ), Ақпараттық жүйелер, 2024–2028, 3-курс |
 | C-04 | Lyceum No. 107, Almaty | Лицей №107, Алматы | №107 лицей, Алматы |
 | C-05 | Software Engineering & Core CS | Инженерия ПО и базовая информатика | Бағдарламалық инженерия және негізгі информатика |
@@ -123,10 +126,11 @@ Course titles are shown in English in all languages.
 | C-07 | Systems & Infrastructure | Системы и инфраструктура | Жүйелер және инфрақұрылым |
 | C-11 | Main courses | Основные предметы | Негізгі пәндер |
 
-C-03 is shown as four separate texts:
+C-03 is shown as four separate texts, plus the university short name used as a step label:
 
 | ID | Key | EN | RU | KK |
 | --- | --- | --- | --- | --- |
+| C-03 | `edu_uni_short` | KBTU | КБТУ | ҚБТУ |
 | C-03 | `edu_uni_name` | Kazakh-British Technical University (KBTU) | Казахстанско-Британский технический университет (КБТУ) | Қазақстан-Британ техникалық университеті (ҚБТУ) |
 | C-03 | `edu_uni_programme` | Information Systems | Информационные системы | Ақпараттық жүйелер |
 | C-03 | `edu_uni_years` | 2024–2028 | 2024–2028 | 2024–2028 |
@@ -190,6 +194,7 @@ Beyond code & Next:
 Other content:
 
 - C-23 Welcome-screen hint (link `https://youtu.be/LNXDORibqkE`, no tracking parameters): EN "Best with headphones. Want the 2012 series intro theme in the background? Open it in a new tab and mute the site music." Link label "Open on YouTube". RU "Лучше в наушниках. Хотите на фоне заставку сериала 2012 года? Откройте её в новой вкладке и отключите музыку сайта." Label "Открыть на YouTube". KK "Құлаққаппен жақсы. Фонда 2012 жылғы сериалдың басты әуені болсын ба? Оны жаңа қойындыда ашып, сайт музыкасын өшіріңіз." Label "YouTube-та ашу".
+- C-22 footer heading: EN "Say hello", RU "Давайте на связь", KK "Хабарласайық". Assistive technology also hears "Contact" / "Контакты" / "Байланыс".
 - C-22 Contacts: GitHub `https://github.com/ddanakr`, LinkedIn `https://www.linkedin.com/in/dana-kairat/`, email `qairatdana@gmail.com`.
 
 Translate every text of C-05…C-21 and C-23 into the three languages in `translations.js`, keeping the wording of the entries above.
