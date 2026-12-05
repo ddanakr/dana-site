@@ -474,7 +474,7 @@ code { margin-left: 4px; color: var(--text-muted); font: 400 12px var(--font-mon
 
 .end { position: relative; padding: var(--band-clearance) var(--gutter) var(--space-xl); }
 .end h2 { font-size: clamp(44px, 8vw, 128px); line-height: 0.95; }
-.contacts { display: flex; flex-wrap: wrap; gap: var(--space-m); margin-top: var(--space-l); list-style: none; }
+.contacts { display: flex; flex-wrap: wrap; gap: var(--space-m); margin-top: var(--space-l); }
 .contacts .button { display: inline-flex; align-items: center; gap: 14px; padding: 20px 32px; font-size: clamp(16px, 1.5vw, 20px); }
 .contacts svg { flex: none; width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; }
 
