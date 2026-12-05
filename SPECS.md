@@ -14,7 +14,7 @@ A single-author portfolio in three languages (KK, RU, EN) with a cinematic intro
 | FR-02 | The chosen language sets all visible text, the page `lang` attribute and the document title; the visitor can switch language at any time from the header. | M |
 | FR-03 | After language choice a skippable intro of about 5 seconds plays (space, hyperjump, planet, night city, manhole) and ends on the first screen. | M |
 | FR-04 | The intro has a visible Skip button and responds to `Esc`; with `prefers-reduced-motion` the intro is skipped automatically. | M |
-| FR-05 | The hero shows the author's name, a one-line role description and links to the four content sections. | M |
+| FR-05 | The hero shows the author's name, a role line and a short tagline; the four content sections are reachable from the header navigation (FR-14). | M |
 | FR-06 | An Education section lists the university, the school and the main courses grouped into three groups. | M |
 | FR-07 | A Projects & Tech section lists projects with title, short description, technologies and a repository link where one exists. | M |
 | FR-08 | A Hands-on Experience section lists the internship, the hackathon and the external course, each with period and role. | M |
