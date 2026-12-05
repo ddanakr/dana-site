@@ -4,13 +4,14 @@ window.app = window.app || {};
   // A section is "current" while it crosses a thin band just above the middle of the viewport.
   const BAND_TOP_PERCENT = 45;
   const BAND_THICKNESS_PERCENT = 1;
-  const SCROLL_ROUNDING_PIXELS = 1;
+  const VISITOR_INPUT = ['wheel', 'touchstart', 'pointerdown', 'keydown'];
   const BAND_MARGIN = `-${BAND_TOP_PERCENT}% 0px -${100 - BAND_TOP_PERCENT - BAND_THICKNESS_PERCENT}% 0px`;
 
   const visible = new Set();
   let sections = [];
   let current = null;
   let switches = 0;
+  let inputs = 0;
   let atEnd = false;
   let stepObservers = [];
 
@@ -87,6 +88,9 @@ window.app = window.app || {};
     sections.forEach((section) => observer.observe(section));
     window.addEventListener('scroll', checkEnd, { passive: true });
     window.addEventListener('resize', checkEnd);
+    VISITOR_INPUT.forEach((type) => {
+      window.addEventListener(type, () => { inputs += 1; }, { capture: true, passive: true });
+    });
   };
 
   // Text length differs between languages, so restore the reading position inside the current section.
@@ -103,24 +107,18 @@ window.app = window.app || {};
       window.scrollBy(0, after.top + progress * after.height - line);
     };
 
-    // Browser scroll anchoring would move the page during the reflow and look like the visitor scrolling.
-    const { style } = document.documentElement;
-    style.overflowAnchor = 'none';
     change();
     syncHeader();
     restore();
     // Newly needed font subsets can reflow the text again. Only the latest switch corrects for that,
-    // and only while the visitor has not scrolled in the meantime.
-    const settled = window.scrollY;
+    // and not once the visitor has used the page again: they may be scrolling away.
+    const seen = inputs;
     switches += 1;
     const latest = switches;
     document.fonts.ready.then(() => {
       if (latest !== switches) return;
       syncHeader();
-      // A page that became shorter pulls the position back to its new end; that is not the visitor.
-      const expected = Math.min(settled, document.documentElement.scrollHeight - window.innerHeight);
-      if (Math.abs(window.scrollY - expected) <= SCROLL_ROUNDING_PIXELS) restore();
-      style.overflowAnchor = '';
+      if (inputs === seen) restore();
     });
   };
 })(window.app);
