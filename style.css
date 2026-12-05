@@ -279,6 +279,7 @@ nav ul { display: flex; flex-wrap: wrap; gap: var(--space-s); padding: 4px 0; }
 .dot { flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 12px var(--accent); }
 
 .hero {
+  position: relative;
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
@@ -290,18 +291,24 @@ nav ul { display: flex; flex-wrap: wrap; gap: var(--space-s); padding: 4px 0; }
     radial-gradient(55% 50% at 0% 100%, color-mix(in srgb, var(--purple) 20%, transparent), transparent 70%);
 }
 .hero h1 {
-  max-width: 7em;
-  font-size: clamp(64px, 13vw, 200px);
+  width: min-content;
+  font-size: clamp(72px, min(13.5vw, 21vh), 220px);
   font-weight: 800;
-  line-height: 0.95;
+  line-height: 0.9;
   text-transform: uppercase;
 }
-.role {
-  max-width: 34em;
-  margin-top: var(--space-l);
-  color: var(--accent-text);
-  font-size: clamp(18px, 1.9vw, 26px);
-  line-height: 1.35;
+.eyebrow { display: flex; align-items: center; gap: 10px; margin-bottom: var(--space-m); color: var(--text-muted); font: 400 12px var(--font-mono); letter-spacing: 0.14em; text-transform: uppercase; }
+.eyebrow::before { content: ''; flex: none; width: 22px; height: 1px; background: var(--accent-text); }
+.intro-row { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-s) clamp(18px, 5vw, 80px); align-items: end; margin-top: var(--space-l); }
+.role { color: var(--accent-text); font-size: clamp(20px, 2vw, 28px); font-weight: 600; line-height: 1.25; }
+.tagline { max-width: 32em; color: var(--text-soft); font-size: clamp(16px, 1.4vw, 19px); }
+.scroll-cue { display: none; }
+
+@media (min-width: 821px) {
+  .hero { padding-right: max(var(--gutter), 56px); }
+  .intro-row { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); }
+  .scroll-cue { position: absolute; right: 16px; bottom: var(--space-xl); display: flex; align-items: center; gap: 12px; padding: 4px; color: var(--text-muted); font: 400 12px var(--font-mono); letter-spacing: 0.14em; text-decoration: none; text-transform: uppercase; writing-mode: vertical-rl; }
+  .scroll-cue::after { content: ''; width: 1px; height: 64px; background: linear-gradient(var(--accent-text), transparent); }
 }
 .chapters { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-s); margin-top: var(--space-l); list-style: none; counter-reset: chapter; }
 .chapters li { counter-increment: chapter; }
