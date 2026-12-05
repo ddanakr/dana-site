@@ -5,6 +5,7 @@
   app.drawBands();
   app.trackSections();
   app.watchHeader();
+  app.bindMenu();
 
   document.querySelectorAll('[data-lang]').forEach((button) => {
     button.addEventListener('click', () => {

@@ -10,6 +10,7 @@
   <script src="i18n.js" defer></script>
   <script src="scroll.js" defer></script>
   <script src="effects.js" defer></script>
+  <script src="menu.js" defer></script>
   <script src="main.js" defer></script>
 </head>
 <body>
@@ -25,7 +26,8 @@
       <button type="button" data-lang="ru" lang="ru" aria-pressed="false"><span data-i="lang_ru"></span> <span class="visually-hidden" data-i="lang_ru_name"></span></button>
       <button type="button" data-lang="en" lang="en" aria-pressed="false"><span data-i="lang_en"></span> <span class="visually-hidden" data-i="lang_en_name"></span></button>
     </div>
-    <nav data-i-label="nav_label">
+    <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="site-nav" data-i="nav_label"></button>
+    <nav id="site-nav" data-i-label="nav_label">
       <ul>
         <li><a class="pill accent-blue" href="#education"><span class="dot" aria-hidden="true"></span><span data-i="nav1"></span></a></li>
         <li><a class="pill accent-purple" href="#projects"><span class="dot" aria-hidden="true"></span><span data-i="nav2"></span></a></li>
