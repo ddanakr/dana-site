@@ -117,7 +117,7 @@ Course titles are shown in English in all languages.
 | C-01 | Dana Kairat | Дана Кайрат | Дана Кайрат |
 | C-02 (hero eyebrow) | Information Systems — KBTU · 2024–2028 | Информационные системы — КБТУ · 2024–2028 | Ақпараттық жүйелер — ҚБТУ · 2024–2028 |
 | C-02 (hero role) | Aspiring Data Scientist | Будущий дата-сайентист | Болашақ дата-сайентист |
-| C-02 (hero tagline) | Information Systems student at KBTU, growing into data science and machine learning. | Студентка КБТУ по направлению «Информационные системы», расту в data science и машинном обучении. | ҚБТУ-дің «Ақпараттық жүйелер» бағытының студенті, data science пен машиналық оқыту саласында дамып келемін. |
+| C-02 (hero tagline) | Information Systems student at KBTU, growing into data science and machine learning. | Студентка КБТУ по направлению «Информационные системы», расту в data science и машинном обучении. | ҚБТУ-дың «Ақпараттық жүйелер» бағытының студенті, data science пен машиналық оқыту саласында дамып келемін. |
 | C-02 (scroll cue) | Scroll | Листайте | Төмен |
 | C-03 | Kazakh-British Technical University (KBTU), Information Systems, 2024–2028, 3rd year | Казахстанско-Британский технический университет (КБТУ), Информационные системы, 2024–2028, 3 курс | Қазақстан-Британ техникалық университеті (ҚБТУ), Ақпараттық жүйелер, 2024–2028, 3-курс |
 | C-04 | Lyceum No. 107, Almaty | Лицей №107, Алматы | №107 лицей, Алматы |
