@@ -105,7 +105,13 @@ window.app = window.app || {};
     const section = footer.getBoundingClientRect().top <= line ? footer : current;
     const before = section && section.getBoundingClientRect();
     const progress = section && (line - before.top) / before.height;
+    const endOfPage = atEnd;
     const restore = () => {
+      if (endOfPage) {
+        // Footer height differs between languages; a visitor at the very end stays there.
+        window.scrollTo(0, document.documentElement.scrollHeight);
+        return;
+      }
       if (!section) return;
       const after = section.getBoundingClientRect();
       window.scrollBy(0, after.top + progress * after.height - line);
