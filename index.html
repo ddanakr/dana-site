@@ -20,6 +20,7 @@
     <a class="brand" href="#top">
       <svg viewBox="0 0 56 64" aria-hidden="true"><path class="mark-edge" d="M28 2 54 17v30L28 62 2 47V17z"/><path class="mark-fold" d="M28 2v60M2 17l26 15 26-15"/></svg>
       <span data-i="brand"></span>
+      <span class="visually-hidden" data-i="meta_title"></span>
     </a>
     <div class="langs" role="group" data-i-label="lang_label">
       <button type="button" data-lang="kk" lang="kk" aria-pressed="false"><span data-i="lang_kk"></span> <span class="visually-hidden" data-i="lang_kk_name"></span></button>
@@ -194,23 +195,23 @@
       <div class="stack">
         <ol class="timeline" role="list">
           <li class="entry" data-step>
-            <p class="period" data-i="exp_hack_period"></p>
-            <article class="card">
+            <p class="period" id="period-hack" data-i="exp_hack_period"></p>
+            <article class="card" aria-describedby="period-hack">
               <h3 data-i="exp_hack_title"></h3>
               <p class="org" data-i="exp_hack_role"></p>
             </article>
           </li>
           <li class="entry" data-step>
-            <p class="period" data-i="exp_intern_period"></p>
-            <article class="card">
+            <p class="period" id="period-intern" data-i="exp_intern_period"></p>
+            <article class="card" aria-describedby="period-intern">
               <h3 data-i="exp_intern_title"></h3>
               <p class="org" data-i="exp_intern_org"></p>
               <p data-i="exp_intern_desc"></p>
             </article>
           </li>
           <li class="entry" data-step>
-            <p class="period" data-i="exp_course_period"></p>
-            <article class="card">
+            <p class="period" id="period-course" data-i="exp_course_period"></p>
+            <article class="card" aria-describedby="period-course">
               <h3 data-i="exp_course_title"></h3>
               <p class="org" data-i="exp_course_role"></p>
             </article>
