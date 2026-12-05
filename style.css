@@ -475,6 +475,8 @@ code { margin-left: 4px; color: var(--text-muted); font: 400 12px var(--font-mon
 .end { position: relative; padding: var(--band-clearance) var(--gutter) var(--space-xl); }
 .end h2 { font-size: clamp(44px, 8vw, 128px); line-height: 0.95; }
 .contacts { display: flex; flex-wrap: wrap; gap: var(--space-m); margin-top: var(--space-l); }
+.contacts li { max-width: 100%; min-width: 0; }
+.contacts .button span { min-width: 0; overflow-wrap: anywhere; }
 .contacts .button { display: inline-flex; align-items: center; gap: 14px; padding: 20px 32px; font-size: clamp(16px, 1.5vw, 20px); }
 .sprite { display: none; }
 .contacts svg { flex: none; width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; }
@@ -528,4 +530,8 @@ code { margin-left: 4px; color: var(--text-muted); font: 400 12px var(--font-mon
   .hero h1 { font-size: clamp(44px, 14vh, 80px); }
   .eyebrow { margin-bottom: var(--space-s); }
   .intro-row { align-items: start; margin-top: var(--space-s); }
+}
+
+@media (max-width: 400px) and (max-height: 500px) {
+  .contacts .button { gap: var(--space-s); padding: 14px 12px; }
 }
