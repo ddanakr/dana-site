@@ -1,0 +1,12 @@
+stateDiagram-v2
+    [*] --> Welcome
+    Welcome --> Intro: language chosen
+    Welcome --> Site: language chosen, reduced motion
+    Intro --> Site: intro ends, Skip or Esc
+    state Site {
+        [*] --> Normal
+        Normal --> Normal: language switch
+        Normal --> Normal: keys 1 to 4 change accent
+        Normal --> Stealth: Stealth switch on
+        Stealth --> Normal: Stealth switch off
+    }

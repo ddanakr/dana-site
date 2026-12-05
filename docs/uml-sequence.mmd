@@ -1,0 +1,27 @@
+sequenceDiagram
+    actor V as Visitor
+    participant P as Page (index.html)
+    participant I as i18n dictionary
+    participant N as Intro (canvas + SVG)
+    participant S as Site (GSAP + Lenis)
+    V->>P: open the site
+    P-->>V: welcome screen, scrolling locked
+    V->>P: choose KK, RU or EN
+    P->>I: setLang(lang)
+    I-->>P: texts, html lang, document title
+    alt prefers-reduced-motion is on
+        P->>S: show hero immediately
+    else motion allowed
+        P->>N: play intro (about 5 s)
+        opt Visitor presses Skip or Esc
+            V->>N: skip
+        end
+        N-->>P: intro finished
+        P->>S: reveal hero, enable smooth scroll
+    end
+    S-->>V: hero and four sections
+    opt Visitor switches language later
+        V->>P: header language switch
+        P->>I: setLang(lang)
+        I-->>P: texts updated, no reload
+    end

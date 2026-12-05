@@ -1,0 +1,180 @@
+# SPECS.md — requirements, content and design
+
+Single source of truth for the personal website. IDs are stable and must never be renumbered. Priority: M = must, S = should, C = could.
+
+## 1. Scope
+
+A single-author portfolio in three languages (KK, RU, EN) with a cinematic intro and scroll-driven sections. Hosting: InfinityFree free subdomain over HTTPS, static files only. Authentication is excluded. Contact is by links only. Deadline: 2026-12-06 23:59:59.
+
+## 2. Functional requirements
+
+| ID | Requirement | Priority |
+| --- | --- | --- |
+| FR-01 | A welcome screen asks the visitor to choose Kazakh, Russian or English before anything else is shown. | M |
+| FR-02 | The chosen language sets all visible text, the page `lang` attribute and the document title; the visitor can switch language at any time from the header. | M |
+| FR-03 | After language choice a skippable intro of about 5 seconds plays (space, hyperjump, planet, night city, manhole) and ends on the first screen. | M |
+| FR-04 | The intro has a visible Skip button and responds to `Esc`; with `prefers-reduced-motion` the intro is skipped automatically. | M |
+| FR-05 | The hero shows the author's name, a one-line role description and links to the four content sections. | M |
+| FR-06 | An Education section lists the university, the school and the main courses grouped into three groups. | M |
+| FR-07 | A Projects & Tech section lists projects with title, short description, technologies and a repository link where one exists. | M |
+| FR-08 | A Hands-on Experience section lists the internship, the hackathon and the external course, each with period and role. | M |
+| FR-09 | A "Beyond code & Next" section lists hobbies and career plans. | S |
+| FR-10 | A footer shows GitHub, LinkedIn and email as links; the email link opens the visitor's mail client. | M |
+| FR-11 | Each of the four sections has its own accent colour and the light colour of the page changes smoothly while scrolling between them. | S |
+| FR-12 | Background music is available through a switch, is off by default and never starts without a click. | S |
+| FR-13 | Hidden interactions: keys 1–4 switch the accent colour, three clicks on the footer manhole reveal a hidden message, a Stealth mode switch disables animation and grain. | C |
+| FR-14 | Navigation links scroll to sections and the current section is highlighted in the header. | S |
+| FR-15 | The welcome screen shows a short hint with an external link to a third-party soundtrack video; the link opens in a new tab and the site embeds no player. | C |
+
+## 3. Non-functional requirements
+
+| ID | Category | Requirement | Check |
+| --- | --- | --- | --- |
+| NFR-01 | Performance | First screen under 1.5 MB transferred (no music); the intro uses no video or raster images. | Network panel, cold load |
+| NFR-02 | Performance | LCP under 2.5 s and layout shift under 0.1 on throttled Fast 4G. | Lighthouse mobile |
+| NFR-03 | Accessibility | Body text contrast at least 4.5:1, large text at least 3:1 on every section background. | Contrast audit per accent |
+| NFR-04 | Accessibility | Every interactive element is keyboard-reachable with a visible focus ring; meaningful images and icons have text alternatives. | Keyboard pass, Lighthouse accessibility ≥ 90 |
+| NFR-05 | Accessibility | With `prefers-reduced-motion` the intro, smooth scroll, parallax and sound are off. | OS setting test |
+| NFR-06 | Compatibility | Current Chrome, Firefox, Safari and Edge; 360–1920 px width without horizontal scrolling. | Manual pass at 360, 768, 1280, 1920 px |
+| NFR-07 | Security and privacy | HTTPS, no analytics or trackers, no visitor data stored, only items classified Public are published. | Network review, content inventory |
+| NFR-08 | Internationalisation | KK, RU and EN render with full glyph coverage (ә ғ қ ң ө ұ ү һ і); no text outside the dictionary. | Visual check in three languages, code search |
+| NFR-09 | Maintainability | Plain HTML/CSS/JS, no build step; the repository uploads to InfinityFree as it is. | Deployment dry run |
+| NFR-10 | Legal | No copied frames, characters, logos or music from third-party franchises; every asset is original or has a recorded licence. | Asset table below |
+
+## 4. User stories and acceptance criteria
+
+**US-01 Choose a language** (FR-01, FR-02, NFR-08)
+- AC-01.1 Given the site opens for the first time, when the page loads, then only the welcome screen with three language buttons is visible.
+- AC-01.2 Given the welcome screen, when I choose Kazakh, then every visible text is Kazakh and `lang` is `kk`.
+- AC-01.3 Given any section, when I use the header language switch, then text changes without reload and I stay on the same section.
+
+**US-02 Skip the intro** (FR-03, FR-04, NFR-05)
+- AC-02.1 Given the intro is playing, when I click Skip or press `Esc`, then the intro stops and the hero is shown within 1 second.
+- AC-02.2 Given `prefers-reduced-motion` is enabled, when I choose a language, then the intro does not play and the hero appears immediately.
+- AC-02.3 Given the intro plays to the end (about 5 s), then the hero is shown and scrolling is enabled.
+
+**US-03 Understand who the author is** (FR-05, FR-06)
+- AC-03.1 Given the hero is visible, then I see the name and a one-line role description without scrolling.
+- AC-03.2 Given Education is in view, then I see the university with years, the school and the courses in three groups.
+- AC-03.3 Given a course list, then it is labelled as the main courses, not a complete list.
+
+**US-04 Review projects** (FR-07)
+- AC-04.1 Given the Projects section, then each project shows title, short description and technologies.
+- AC-04.2 Given a project with a public repository, when I click its link, then the repository opens in a new tab with `rel="noopener"`.
+- AC-04.3 Given a project without a public repository, then no broken or empty link is shown.
+
+**US-05 See practical experience** (FR-08)
+- AC-05.1 Given Hands-on Experience, then each entry shows title, period and role or result.
+- AC-05.2 Given an item classified as omitted, then it is not shown at all.
+
+**US-06 Contact the author** (FR-10, NFR-07)
+- AC-06.1 Given the footer, when I click the email link, then my mail client opens with the author's address.
+- AC-06.2 Given the footer, when I click GitHub or LinkedIn, then the profile opens in a new tab.
+- AC-06.3 Given the whole site, then there is no contact form, phone number or photo.
+
+**US-07 Use keyboard and assistive tools** (NFR-03, NFR-04)
+- AC-07.1 Given any state, when I press Tab repeatedly, then focus moves in logical order with a visible outline.
+- AC-07.2 Given language buttons, Skip, music switch and navigation links, when I press Enter or Space, then each works.
+- AC-07.3 Given any section, then text contrast is at least 4.5:1.
+
+**US-08 Control sound** (FR-12)
+- AC-08.1 Given the site has just loaded, then no audio is playing.
+- AC-08.2 Given the music switch, when I click it, then music starts and the switch shows the on state; clicking again stops it.
+- AC-08.3 Given the welcome screen, when I click the soundtrack link, then the video opens in a new tab with `rel="noopener"` and nothing from that site is embedded or loaded on the page.
+
+**US-09 Discover hidden details** (FR-13)
+- AC-09.1 Given any section, when I press 1, 2, 3 or 4, then the accent light changes to blue, purple, red or orange.
+- AC-09.2 Given the footer, when I click the manhole three times, then a hidden message appears in the current language.
+- AC-09.3 Given Stealth mode is on, then animation and grain are off and content stays readable.
+
+## 5. Backlog
+
+| Order | Iteration | Item | Covers | Priority |
+| --- | --- | --- | --- | --- |
+| 1 | 1 | Page skeleton, header, footer, anchors, semantic HTML | FR-05, FR-10, FR-14, NFR-06 | M |
+| 2 | 1 | Translation dictionary and language switch | FR-01, FR-02, US-01, NFR-08 | M |
+| 3 | 1 | Education section | FR-06, US-03 | M |
+| 4 | 1 | Projects section | FR-07, US-04 | M |
+| 5 | 1 | Hands-on Experience section | FR-08, US-05 | M |
+| 6 | 1 | Contact links in the footer | FR-10, US-06 | M |
+| 7 | 1 | Keyboard focus, contrast, `lang` pass | NFR-03, NFR-04, US-07 | M |
+| 8 | 1 | Welcome screen and skippable intro with reduced-motion fallback | FR-03, FR-04, US-02, NFR-05 | M |
+| 9 | 2 | Scroll-driven accent colours, rim light, grain, smooth scroll | FR-11, NFR-01, NFR-02 | S |
+| 10 | 2 | Beyond code & Next section | FR-09 | S |
+| 11 | 2 | Music switch with synthesized loop | FR-12, US-08, NFR-10 | S |
+| 12 | 2 | Hidden interactions | FR-13, US-09 | C |
+| 13 | 2 | Deployment to InfinityFree and HTTPS check | NFR-07, NFR-09 | M |
+| 14 | 2 | Welcome-screen soundtrack hint with external link | FR-15, NFR-07 | C |
+
+Out of scope: accounts and authentication, contact form, database or server code, analytics, visitor photo, third-party franchise content.
+
+## 6. Content (public only)
+
+Course titles are shown in English in all languages.
+
+| ID | EN | RU | KK |
+| --- | --- | --- | --- |
+| C-01 | Dana Kairat | Дана Кайрат | Дана Кайрат |
+| C-02 | Information Systems student · aspiring data scientist | Студентка информационных систем · будущий дата-сайентист | Ақпараттық жүйелер студенті · болашақ дата-сайентист |
+| C-03 | KBTU, Information Systems, 2024–2028 | КБТУ, Информационные системы, 2024–2028 | ҚБТУ, Ақпараттық жүйелер, 2024–2028 |
+| C-04 | Lyceum No. 107, Almaty | Лицей №107, Алматы | №107 лицей, Алматы |
+| C-05 | Software Engineering & Core CS | Инженерия ПО и базовая информатика | Бағдарламалық инженерия және негізгі информатика |
+| C-06 | Data Science, AI & Math | Данные, ИИ и математика | Деректер, ЖИ және математика |
+| C-07 | Systems & Infrastructure | Системы и инфраструктура | Жүйелер және инфрақұрылым |
+| C-11 | Main courses | Основные предметы | Негізгі пәндер |
+
+Courses, group 1: Principles of Programming I (CSCI1103) and II (CSCI1204), Algorithms and Data Structures (CSCI2105), Object-Oriented Programming and Design (CSCI2106), Web Development (INFT2205).
+Courses, group 2: Introduction to Machine Learning (CSCI3237), Databases (CSCI2104), Statistics (STAT2201), Advanced Statistics (STAT3131, in progress), Linear Algebra for Engineers (MATH1203), Discrete Structures (CSCI1102).
+Courses, group 3: Computer Systems Architecture (CSCI3115), IT Infrastructure and Computer Networks (INFT2102).
+
+Projects:
+- C-12 mma-analytics-platform — link `https://github.com/ddanakr`; description from the repository README.
+- C-13 football-ai-coach — link `https://github.com/ddanakr`; description from the repository README.
+- C-14 meeting-memory — team project for Scribal; role: data and evaluation; link `https://github.com/SSSSSansan/meeting-memory`; teammates not named.
+- C-15 Knee 3D MRI Segmentation (Python, PyTorch, MONAI) — 3D U-Net with residual blocks trained on 400+ volumes; custom cached DataLoader sped up batch reading 40×; Mean Dice 0.89, Hausdorff95 about 3 mm on the test set.
+- C-16 Survival Analysis — Billboard Hot 100 (Python, XGBoost, scikit-survival) — predicts when a track leaves the chart; 350K+ records from Kaggle enriched via the Last.fm API; CoxPH, Random Survival Forest and XGBoost compared, best C-index 0.70.
+
+Hands-on Experience:
+- C-17 ML Engineer intern, Alfacenter (R&D Solutions), Jul–Oct 2026 — apnea detection from ECG with patient-wise validation; RL agents (PPO, SAC, DQN) for climate control, SAC cut comfort violations from 30% to 10% with 7.6% energy savings.
+- C-18 Decentrathon 6.0 — participant, 30–31 Oct 2026 (no result shown).
+- C-19 Deep Learning School — course, Feb–Jun 2026, completed (no certificate image).
+
+Beyond code & Next:
+- C-20 Hobbies: classic literature, films, learning to sew, swimming.
+- C-21 Plans: become a data scientist; looking for internships and jobs.
+- C-23 Welcome-screen hint (link `https://youtu.be/LNXDORibqkE`, no tracking parameters): EN "Best with headphones. Want the 2012 series intro theme in the background? Open it in a new tab and mute the site music." Link label "Open on YouTube". RU "Лучше в наушниках. Хотите на фоне заставку сериала 2012 года? Откройте её в новой вкладке и отключите музыку сайта." Label "Открыть на YouTube". KK "Құлаққаппен жақсы. Фонда 2012 жылғы сериалдың басты әуені болсын ба? Оны жаңа қойындыда ашып, сайт музыкасын өшіріңіз." Label "YouTube-та ашу".
+- C-22 Contacts: GitHub `https://github.com/ddanakr`, LinkedIn `https://www.linkedin.com/in/dana-kairat/`, email `qairatdana@gmail.com`.
+
+Translate every text of C-05…C-21 and C-23 into the three languages in `translations.js`, keeping the wording of the entries above.
+
+Deliberately omitted: owner photo, phone, address, date of birth, ID numbers, grades, master's plans, RBK IT School, certificate images, teammate names, hackathon case name and result.
+
+## 7. Architecture
+
+One static page. Files: `index.html`, `style.css`, `fonts/`, `main.js` (state: welcome → intro → site), `i18n.js`, `translations.js`, `intro.js`, `scroll.js`, `effects.js`, `audio.js`, `eggs.js`. Libraries from CDN: GSAP + ScrollTrigger 3.12.5 (cdnjs), Lenis 1.1.13 (jsDelivr). UML sources: `docs/uml-sequence.mmd`, `docs/uml-state.mmd`.
+
+## 8. Design decisions
+
+| ID | Decision | Rejected alternatives | Requirements |
+| --- | --- | --- | --- |
+| DD-01 | One static page; texts in a JS dictionary with `setLang()` | Page per language; server-side framework | FR-01, FR-02, NFR-08 |
+| DD-02 | Plain HTML/CSS/JS plus GSAP and Lenis | React/Vue with bundler; Tailwind build | NFR-01, NFR-09 |
+| DD-03 | Intro drawn in Canvas 2D and inline SVG | Video; Lottie; WebGL | FR-03, FR-04, NFR-01, NFR-05, NFR-10 |
+| DD-04 | Music synthesized with Web Audio, off until clicked | Audio file; autoplay | FR-12, NFR-10 |
+| DD-05 | Contact by links only | Contact form; form service | FR-10, NFR-07, NFR-09 |
+| DD-06 | Fira family, self-hosted | Syne, Space Grotesk, JetBrains Mono | NFR-08, NFR-03 |
+| DD-07 | Section colours via one CSS custom property and a scroll trigger | Separate stylesheets per colour | FR-11, FR-13, NFR-03 |
+
+## 9. Assets and licences
+
+| ID | Asset | Origin | Licence |
+| --- | --- | --- | --- |
+| A-01 | Intro scenes | Original, drawn in code | Author's work |
+| A-02 | Headband motif and section bands | Original SVG generated by script; no character masks | Author's work |
+| A-03 | Palette | Colours only | Free to use |
+| A-04 | Grain, rim light, spotlight | Original CSS and SVG filters | Author's work |
+| A-05 | Music | Synthesized in the browser | Author's work |
+| A-06 | Fira fonts | Mozilla / Carrois | SIL OFL 1.1 |
+| A-07 | GSAP + ScrollTrigger 3.12.5 | GreenSock, cdnjs | GSAP Standard License |
+| A-08 | Lenis 1.1.13 | jsDelivr | MIT |
+| A-11 | Soundtrack hint link | External link to a video uploaded by Nickelodeon Deutschland on YouTube; not hosted, embedded or downloaded | Third-party content, linked only |

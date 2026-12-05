@@ -1,0 +1,73 @@
+# Dana Kairat — Personal Website
+
+A static, trilingual (Kazakh, Russian, English) personal website with a cinematic intro and four colour-coded sections: Education, Projects & Tech, Hands-on Experience, and Beyond code & Next.
+
+Built for the Software Engineering course (TSIS 01, "Vibe-Coded Personal Website"). The code was written with Claude Code under the rules in `AGENTS.md`; every change goes through a pull request and a separate PR-reviewer agent.
+
+**Live site:** _add the InfinityFree URL after deployment_
+
+## Features
+
+- Welcome screen with language choice (KK / RU / EN) and instant language switching without a reload
+- Skippable intro of about 5 seconds (Skip button, `Esc`, disabled by `prefers-reduced-motion`)
+- Scroll-driven sections with their own accent colour, smooth scrolling and text reveals
+- Optional background music, off by default, started only by a click
+- Hidden interactions: keys `1`–`4` switch the accent colour, three clicks on the footer manhole reveal a message, Stealth mode disables motion and grain
+- Accessible by design: keyboard navigation, visible focus, contrast of at least 4.5:1, correct `lang` attribute
+
+## Tech stack
+
+- HTML, CSS and vanilla JavaScript — no build step, no server code, no database
+- GSAP 3.12.5 with ScrollTrigger (cdnjs) and Lenis 1.1.13 (jsDelivr)
+- Fira Sans, Fira Sans Extra Condensed, Fira Mono (self-hosted, SIL Open Font License)
+- Canvas 2D and inline SVG for the intro; Web Audio API for the music
+
+## Project structure
+
+```
+index.html          page markup (semantic sections, data-i translation keys)
+style.css           tokens, layout, motion and reduced-motion rules
+fonts/              self-hosted Fira fonts
+main.js             boot and application state (welcome, intro, site)
+i18n.js             setLang(), lang attribute, document title
+translations.js     KK / RU / EN dictionary
+intro.js            intro scene and skip handling
+scroll.js           smooth scroll, reveals, section colours
+effects.js          grain, rim light, spotlight borders, magnetic buttons
+audio.js            synthesized music loop
+eggs.js             hidden interactions
+docs/               UML sources (Mermaid) and design notes
+prototype/          approved visual prototype, reference only
+SPECS.md            requirements, content, design decisions
+AGENTS.md           rules for coding agents
+.claude/            PR-reviewer subagent and /review-pr command
+```
+
+## Run locally
+
+No installation is needed. Serve the folder with any static server:
+
+```bash
+python3 -m http.server 8000
+# open http://localhost:8000
+```
+
+## Deploy to InfinityFree
+
+1. Create a free hosting account and a free subdomain, and enable the free SSL certificate.
+2. Upload the site files (everything except `docs/`, `prototype/`, `.claude/` and the `.md` files) to the `htdocs` folder with the online file manager or FTP.
+3. Open the HTTPS address and check all three languages, the intro skip and the footer links.
+
+## Documentation
+
+- `SPECS.md` — functional and non-functional requirements, user stories, content inventory, design decisions
+- `docs/uml-sequence.mmd` and `docs/uml-state.mmd` — UML diagrams in Mermaid
+- `AGENTS.md` — conventions, definition of done and review rules
+
+## Credits and licences
+
+All visuals are original (code-drawn). Music is synthesized in the browser. Fonts: SIL OFL 1.1. GSAP: GreenSock Standard License. Lenis: MIT.
+
+## AI usage
+
+The site was built with AI assistance (Claude and Claude Code). Prompts, outputs and an evaluation of the AI's work are documented in the course submission.
