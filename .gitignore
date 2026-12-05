@@ -1,0 +1,19 @@
+# Operating system files
+.DS_Store
+._*
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# Editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Local secrets and agent settings
+.env
+.env.*
+.claude/settings.local.json

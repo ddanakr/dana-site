@@ -30,7 +30,7 @@ A static trilingual (KK, RU, EN) personal website for Dana Kairat, deployed to I
 
 ## 4. Git workflow
 
-- Never commit to `main`. One branch per backlog item: `feature/<short-name>`; fixes: `fix/<short-name>`.
+- Never commit to `main`. One branch per backlog item: `feature/<short-name>`; fixes: `fix/<short-name>`; repository setup and deployment work that is not a backlog item: `chore/<short-name>`.
 - Commits: Conventional Commits (`feat:`, `fix:`, `docs:`, `refactor:`, `test:`, `chore:`), subject under 72 characters, body names the requirement IDs (for example `Covers FR-02, NFR-08`).
 - One pull request per branch. The PR description lists: what changed, requirement IDs covered, how to verify, screenshots for visual changes, and anything uncertain.
 - Before opening a PR run `/review-pr` and fix every blocker and major finding, or explain why not in the PR.

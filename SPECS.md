@@ -116,7 +116,7 @@ Course titles are shown in English in all languages.
 | --- | --- | --- | --- |
 | C-01 | Dana Kairat | Дана Кайрат | Дана Кайрат |
 | C-02 | Information Systems student · aspiring data scientist | Студентка информационных систем · будущий дата-сайентист | Ақпараттық жүйелер студенті · болашақ дата-сайентист |
-| C-03 | KBTU, Information Systems, 2024–2028 | КБТУ, Информационные системы, 2024–2028 | ҚБТУ, Ақпараттық жүйелер, 2024–2028 |
+| C-03 | Kazakh-British Technical University (KBTU), Information Systems, 2024–2028, 3rd year | Казахстанско-Британский технический университет (КБТУ), Информационные системы, 2024–2028, 3 курс | Қазақстан-Британ техникалық университеті (ҚБТУ), Ақпараттық жүйелер, 2024–2028, 3-курс |
 | C-04 | Lyceum No. 107, Almaty | Лицей №107, Алматы | №107 лицей, Алматы |
 | C-05 | Software Engineering & Core CS | Инженерия ПО и базовая информатика | Бағдарламалық инженерия және негізгі информатика |
 | C-06 | Data Science, AI & Math | Данные, ИИ и математика | Деректер, ЖИ және математика |
@@ -128,8 +128,8 @@ Courses, group 2: Introduction to Machine Learning (CSCI3237), Databases (CSCI21
 Courses, group 3: Computer Systems Architecture (CSCI3115), IT Infrastructure and Computer Networks (INFT2102).
 
 Projects:
-- C-12 mma-analytics-platform — link `https://github.com/ddanakr`; description from the repository README.
-- C-13 football-ai-coach — link `https://github.com/ddanakr`; description from the repository README.
+- C-12 mma-analytics-platform (Python, FastAPI, PostgreSQL, LightGBM, YOLOv8, Streamlit, Docker) — "A platform that uses UFC fight data to profile fighters and opponents, show weak areas, assemble evidence-backed preparation rules and give an experimental outcome forecast." Link `https://github.com/ddanakr/mma-analytics-platform`
+- C-13 football-ai-coach (Python, PyTorch, T-DEED, Tesseract, FFmpeg, SQLite, Streamlit) — "Builds a timestamped catalogue of goals, shots, corners, fouls and substitutions from Kazakhstan Premier League match recordings; an agent answers questions in Russian and Kazakh." Link `https://github.com/ddanakr/football-ai-coach`
 - C-14 meeting-memory — team project for Scribal; role: data and evaluation; link `https://github.com/SSSSSansan/meeting-memory`; teammates not named.
 - C-15 Knee 3D MRI Segmentation (Python, PyTorch, MONAI) — 3D U-Net with residual blocks trained on 400+ volumes; custom cached DataLoader sped up batch reading 40×; Mean Dice 0.89, Hausdorff95 about 3 mm on the test set.
 - C-16 Survival Analysis — Billboard Hot 100 (Python, XGBoost, scikit-survival) — predicts when a track leaves the chart; 350K+ records from Kaggle enriched via the Last.fm API; CoxPH, Random Survival Forest and XGBoost compared, best C-index 0.70.
