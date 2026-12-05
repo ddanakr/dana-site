@@ -36,6 +36,10 @@ A static trilingual (KK, RU, EN) personal website for Dana Kairat, deployed to I
 - Before opening a PR run `/review-pr` and fix every blocker and major finding, or explain why not in the PR.
 - Squash-merge only after the review is clean.
 
+### Review loop
+
+After /review-pr, fix every finding yourself without asking, re-run the review, and repeat until the verdict is APPROVE with no Blocker or Major. Ask the author first only when a fix would change visible texts or content, requirements in SPECS.md, the visual design direction, dependencies or the PR scope; for those, stop and present options. Log every finding in the PR description as accepted, corrected, deferred or rejected, with a one-line reason. Visually check screenshots yourself before every review, because the reviewer does not run a browser.
+
 ## 5. Definition of done (every PR)
 
 - [ ] Works in KK, RU and EN with no layout break
