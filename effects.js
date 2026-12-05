@@ -21,7 +21,8 @@ window.app = window.app || {};
     return node;
   };
 
-  // Seeded, so every visit draws the same cloth.
+  // Seeded, so every visit draws the same cloth. This is a standard 32-bit linear congruential
+  // generator: multiplier 1664525, increment 1013904223, modulus 2 to the power of 32.
   const random = (seed) => {
     let state = seed;
     return () => {
@@ -52,6 +53,8 @@ window.app = window.app || {};
     const bottom = edge(58, [3.6, 150, id + 1.4], [1.6, 47, id]);
     const outline = `${line(top)}${line([...bottom].reverse()).replace('M', 'L')}Z`;
 
+    // Random light and dark patches (opacity 0.04 to 0.19) imitate uneven dye; the seed differs per band.
+    // The gradient, weave filter and stitch values below were tuned by eye in the approved prototype.
     const next = random(id * 13 + 5);
     const shades = Array.from({ length: SHADE_STEPS + 1 }, (_, i) => [i / SHADE_STEPS, next() < 0.5 ? '#fff' : '#000', 0.04 + next() * 0.15]);
     const whole = { width: WIDTH, height: HEIGHT };
