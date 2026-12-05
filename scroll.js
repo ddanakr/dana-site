@@ -97,19 +97,23 @@ window.app = window.app || {};
     const before = section && section.getBoundingClientRect();
     const progress = section && (line - before.top) / before.height;
     const restore = () => {
-      syncHeader();
       if (!section) return;
       const after = section.getBoundingClientRect();
       window.scrollBy(0, after.top + progress * after.height - line);
     };
 
     change();
+    syncHeader();
     restore();
-    // Newly needed font subsets can reflow the text again; only the latest switch corrects for that.
+    // Newly needed font subsets can reflow the text again. Only the latest switch corrects for that,
+    // and only while the visitor has not scrolled in the meantime.
+    const settled = window.scrollY;
     switches += 1;
     const latest = switches;
     document.fonts.ready.then(() => {
-      if (latest === switches) restore();
+      if (latest !== switches) return;
+      syncHeader();
+      if (window.scrollY === settled) restore();
     });
   };
 })(window.app);
