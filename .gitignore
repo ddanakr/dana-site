@@ -12,3 +12,8 @@ $RECYCLE.BIN/
 *.swp
 *.swo
 *~
+
+# Local secrets and agent settings
+.env
+.env.*
+.claude/settings.local.json
