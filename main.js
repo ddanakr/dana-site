@@ -3,7 +3,7 @@
 
   app.setLang(DEFAULT_LANG);
   app.trackSections();
-  app.revealFocusedLinks();
+  app.watchHeader();
 
   document.querySelectorAll('[data-lang]').forEach((button) => {
     button.addEventListener('click', () => {

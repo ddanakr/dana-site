@@ -2,37 +2,34 @@ window.app = window.app || {};
 
 ((app) => {
   // A section is "current" while it crosses a thin band just above the middle of the viewport.
-  const BAND_TOP = 0.45;
-  const BAND_MARGIN = '-45% 0px -54% 0px';
+  const BAND_TOP_PERCENT = 45;
+  const BAND_MARGIN = `-${BAND_TOP_PERCENT}% 0px -${99 - BAND_TOP_PERCENT}% 0px`;
 
   const visible = new Set();
   let sections = [];
   let current = null;
-
-  const centreInNav = (link) => {
-    const nav = link.closest('nav');
-    nav.scrollLeft = link.offsetLeft - (nav.clientWidth - link.offsetWidth) / 2;
-  };
+  let switches = 0;
 
   const markCurrent = () => {
     current = sections.find((section) => visible.has(section)) || null;
     document.querySelectorAll('nav a').forEach((link) => {
-      const active = current !== null && link.hash === `#${current.id}`;
-      if (!active) {
-        link.removeAttribute('aria-current');
-        return;
-      }
-      link.setAttribute('aria-current', 'location');
-      centreInNav(link);
+      if (current !== null && link.hash === `#${current.id}`) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
     });
   };
 
-  // On narrow screens the header navigation scrolls sideways; show a focused link in full.
-  app.revealFocusedLinks = () => {
-    document.querySelector('nav').addEventListener('focusin', ({ target }) => {
-      // Mouse focus is ignored: moving the link between press and release would swallow the click.
-      if (target.matches(':focus-visible')) centreInNav(target);
-    });
+  // The header wraps differently per width and language, so its height is measured, not hand-matched.
+  app.syncHeader = () => {
+    const header = document.querySelector('header');
+    const { style } = document.documentElement;
+    style.setProperty('--header-height', `${header.offsetHeight}px`);
+    style.setProperty('--header-offset', getComputedStyle(header).position === 'fixed' ? `${header.offsetHeight}px` : '0px');
+  };
+
+  app.watchHeader = () => {
+    app.syncHeader();
+    window.addEventListener('resize', app.syncHeader);
+    document.fonts.ready.then(app.syncHeader);
   };
 
   app.trackSections = () => {
@@ -50,16 +47,24 @@ window.app = window.app || {};
   // Text length differs between languages, so restore the reading position inside the current section.
   app.keepPosition = (change) => {
     const section = current;
-    if (!section) {
-      change();
-      return;
-    }
-    const line = window.innerHeight * BAND_TOP;
-    const before = section.getBoundingClientRect();
-    const progress = (line - before.top) / before.height;
+    const line = window.innerHeight * (BAND_TOP_PERCENT / 100);
+    const before = section && section.getBoundingClientRect();
+    const progress = section && (line - before.top) / before.height;
+    const restore = () => {
+      app.syncHeader();
+      if (!section) return;
+      const after = section.getBoundingClientRect();
+      window.scrollBy(0, after.top + progress * after.height - line);
+      markCurrent();
+    };
+
     change();
-    const after = section.getBoundingClientRect();
-    window.scrollBy(0, after.top + progress * after.height - line);
-    markCurrent();
+    restore();
+    // Newly needed font subsets can reflow the text again; only the latest switch corrects for that.
+    switches += 1;
+    const latest = switches;
+    document.fonts.ready.then(() => {
+      if (latest === switches) restore();
+    });
   };
 })(window.app);
