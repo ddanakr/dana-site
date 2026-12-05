@@ -411,9 +411,9 @@ nav ul { display: flex; flex-wrap: wrap; gap: var(--space-s); padding: 4px 0; }
 }
 
 @media (min-width: 1100px) {
-  .groups { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .groups { grid-template-columns: repeat(5, minmax(0, 1fr)); }
   .groups > :nth-child(1) { grid-column: 1 / -1; }
-  .groups > :nth-child(2) { grid-column: span 4; }
+  .groups > :nth-child(2) { grid-column: span 3; }
   .groups > :nth-child(3) { grid-column: span 2; }
 }
 
