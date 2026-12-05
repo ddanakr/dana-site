@@ -254,6 +254,9 @@ h4 { color: var(--accent-text); font-size: 20px; font-weight: 600; letter-spacin
 }
 .langs button:hover { color: var(--text); }
 .langs button[aria-pressed='true'] { background: var(--blue-text); color: var(--bg); }
+@media (forced-colors: active) {
+  .langs button[aria-pressed='true'] { text-decoration: underline; text-underline-offset: 4px; }
+}
 
 .menu-toggle { display: none; }
 
@@ -311,6 +314,7 @@ nav ul { display: flex; flex-wrap: wrap; gap: var(--space-s); padding: 4px 0; }
   .scroll-cue { position: absolute; right: 16px; bottom: var(--space-xl); display: flex; align-items: center; gap: 12px; padding: 4px; color: var(--text-muted); font: 400 12px var(--font-mono); letter-spacing: 0.14em; text-decoration: none; text-transform: uppercase; writing-mode: vertical-rl; }
   .scroll-cue::after { content: ''; width: 1px; height: 64px; background: linear-gradient(var(--accent-text), transparent); }
 }
+
 .section {
   position: relative;
   display: grid;
