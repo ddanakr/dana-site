@@ -85,7 +85,7 @@ window.TRANSLATIONS = (() => {
     edu_uni_programme: 'Information Systems',
     edu_uni_years: '2024–2028',
     edu_uni_year: '3rd year',
-    edu_school: 'Lyceum No. 107, Almaty',
+    edu_school: 'Lyceum No. 107, Almaty',
     edu_courses_label: 'Main courses',
     edu_group1: 'Software Engineering & Core CS',
     edu_group2: 'Data Science, AI & Math',
