@@ -294,7 +294,8 @@ nav ul { display: flex; flex-wrap: wrap; gap: var(--space-s); padding: 4px 0; }
   width: min-content;
   font-size: clamp(72px, min(13.5vw, 21vh), 220px);
   font-weight: 800;
-  line-height: 0.9;
+  /* Tighter leading lets the breve of «Й» merge into the letter above it. */
+  line-height: 1.04;
   text-transform: uppercase;
 }
 .eyebrow { display: flex; align-items: center; gap: 10px; margin-bottom: var(--space-m); color: var(--text-muted); font: 400 12px var(--font-mono); letter-spacing: 0.14em; text-transform: uppercase; }
