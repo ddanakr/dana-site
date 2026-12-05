@@ -33,7 +33,7 @@ i18n.js             setLang(), lang attribute, document title
 translations.js     KK / RU / EN dictionary
 intro.js            intro scene and skip handling
 scroll.js           smooth scroll, reveals, section colours
-effects.js          grain, rim light, spotlight borders, magnetic buttons
+effects.js          section bands, grain, rim light, spotlight borders, magnetic buttons
 audio.js            synthesized music loop
 eggs.js             hidden interactions
 docs/               UML sources (Mermaid) and design notes

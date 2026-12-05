@@ -2,6 +2,7 @@
   const DEFAULT_LANG = 'en';
 
   app.setLang(DEFAULT_LANG);
+  app.drawBands();
   app.trackSections();
   app.watchHeader();
 

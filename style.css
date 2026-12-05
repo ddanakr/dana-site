@@ -151,6 +151,9 @@
   --space-xl: clamp(56px, 10vh, 120px);
   --header-height: 76px;
   --header-offset: var(--header-height);
+  --band-height: 78px;
+  --knot-width: clamp(72px, 9.5vw, 158px);
+  --band-clearance: calc(var(--knot-width) * 1.6 + var(--space-m));
 }
 
 :root, .accent-blue { --accent: var(--blue); --accent-text: var(--blue-text); }
@@ -300,16 +303,22 @@ nav ul { display: flex; flex-wrap: wrap; gap: var(--space-s); padding: 4px 0; }
 .hero-links { display: flex; flex-wrap: wrap; gap: var(--space-s); margin-top: var(--space-l); }
 
 .section {
+  position: relative;
   display: grid;
   grid-template-columns: minmax(260px, 0.62fr) minmax(0, 1.38fr);
   align-content: start;
   gap: var(--space-l) clamp(24px, 5vw, 90px);
   min-height: 80vh;
-  padding: var(--space-xl) var(--gutter);
-  border-top: 3px solid var(--accent);
+  padding: var(--band-clearance) var(--gutter) var(--space-xl);
   background: radial-gradient(60% 520px at 100% 0%, color-mix(in srgb, var(--accent) 22%, transparent), transparent 75%);
   counter-increment: section;
 }
+.band { position: absolute; inset: 0 0 auto; height: var(--band-height); pointer-events: none; }
+.band svg { position: absolute; overflow: visible; filter: drop-shadow(0 14px 18px rgba(0, 0, 0, 0.55)); }
+.cloth { inset: 0; width: 100%; height: 100%; }
+.knot { top: -4px; right: clamp(16px, 9vw, 170px); width: var(--knot-width); }
+.dyed { fill: var(--accent); }
+
 .rail { position: sticky; top: calc(var(--header-offset) + var(--space-l)); align-self: start; }
 .rail::before {
   content: counter(section, decimal-leading-zero) / '';
@@ -389,7 +398,7 @@ code { margin-left: 4px; color: var(--text-muted); font: 400 12px var(--font-mon
 }
 .button:hover { background: var(--accent-text); color: var(--bg); }
 
-.end { padding: var(--space-xl) var(--gutter); border-top: 3px solid var(--accent); }
+.end { position: relative; padding: var(--band-clearance) var(--gutter) var(--space-xl); }
 .contacts { display: flex; flex-wrap: wrap; gap: var(--space-m); margin-top: var(--space-l); }
 
 @media (min-width: 1240px) {
