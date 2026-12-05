@@ -32,7 +32,7 @@ main.js             boot and application state (welcome, intro, site)
 i18n.js             setLang(), lang attribute, document title
 translations.js     KK / RU / EN dictionary
 intro.js            intro scene and skip handling
-scroll.js           smooth scroll, reveals, section colours
+scroll.js           current section, header height, step counter, position on language switch; later smooth scroll, reveals, section colours
 menu.js             "Sections" dropdown on narrow screens
 effects.js          section bands, grain, rim light, spotlight borders, magnetic buttons
 audio.js            synthesized music loop
