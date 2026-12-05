@@ -4,6 +4,7 @@ window.app = window.app || {};
   // A section is "current" while it crosses a thin band just above the middle of the viewport.
   const BAND_TOP_PERCENT = 45;
   const BAND_THICKNESS_PERCENT = 1;
+  const SCROLL_ROUNDING_PIXELS = 1;
   const BAND_MARGIN = `-${BAND_TOP_PERCENT}% 0px -${100 - BAND_TOP_PERCENT - BAND_THICKNESS_PERCENT}% 0px`;
 
   const visible = new Set();
@@ -116,7 +117,9 @@ window.app = window.app || {};
     document.fonts.ready.then(() => {
       if (latest !== switches) return;
       syncHeader();
-      if (window.scrollY === settled) restore();
+      // A page that became shorter pulls the position back to its new end; that is not the visitor.
+      const expected = Math.min(settled, document.documentElement.scrollHeight - window.innerHeight);
+      if (Math.abs(window.scrollY - expected) <= SCROLL_ROUNDING_PIXELS) restore();
       style.overflowAnchor = '';
     });
   };
