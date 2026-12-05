@@ -26,6 +26,9 @@ window.app = window.app || {};
 
   // A card counts as read once its top passes this far below its position in a freshly opened section.
   const STEP_LEAD_PIXELS = 60;
+  // Extends the observed area far above the viewport, so "intersecting" simply means "above the line"
+  // and still changes when a jump carries a card across the whole screen at once.
+  const ABOVE_VIEWPORT_PIXELS = 100000;
   const twoDigits = (number) => String(number).padStart(2, '0');
 
   const showStep = (section, steps, line) => {
@@ -47,7 +50,7 @@ window.app = window.app || {};
       const steps = [...section.querySelectorAll('[data-step]')];
       const line = offset + parseFloat(getComputedStyle(section).paddingTop) + STEP_LEAD_PIXELS;
       const below = Math.min(line - window.innerHeight, 0);
-      const observer = new IntersectionObserver(() => showStep(section, steps, line), { rootMargin: `0px 0px ${below}px 0px` });
+      const observer = new IntersectionObserver(() => showStep(section, steps, line), { rootMargin: `${ABOVE_VIEWPORT_PIXELS}px 0px ${below}px 0px` });
       steps.forEach((step) => observer.observe(step));
       return observer;
     });
