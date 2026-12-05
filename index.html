@@ -173,22 +173,30 @@
         <h2 id="h-experience" data-i="nav3"></h2>
       </div>
       <div class="stack">
-        <article class="card">
-          <h3 data-i="exp_intern_title"></h3>
-          <p class="org" data-i="exp_intern_org"></p>
-          <p class="note" data-i="exp_intern_period"></p>
-          <p data-i="exp_intern_desc"></p>
-        </article>
-        <article class="card">
-          <h3 data-i="exp_hack_title"></h3>
-          <p class="org" data-i="exp_hack_role"></p>
-          <p class="note" data-i="exp_hack_period"></p>
-        </article>
-        <article class="card">
-          <h3 data-i="exp_course_title"></h3>
-          <p class="org" data-i="exp_course_role"></p>
-          <p class="note" data-i="exp_course_period"></p>
-        </article>
+        <ol class="timeline" role="list">
+          <li class="entry">
+            <p class="period" data-i="exp_hack_period"></p>
+            <article class="card">
+              <h3 data-i="exp_hack_title"></h3>
+              <p class="org" data-i="exp_hack_role"></p>
+            </article>
+          </li>
+          <li class="entry">
+            <p class="period" data-i="exp_intern_period"></p>
+            <article class="card">
+              <h3 data-i="exp_intern_title"></h3>
+              <p class="org" data-i="exp_intern_org"></p>
+              <p data-i="exp_intern_desc"></p>
+            </article>
+          </li>
+          <li class="entry">
+            <p class="period" data-i="exp_course_period"></p>
+            <article class="card">
+              <h3 data-i="exp_course_title"></h3>
+              <p class="org" data-i="exp_course_role"></p>
+            </article>
+          </li>
+        </ol>
       </div>
     </section>
 
