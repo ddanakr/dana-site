@@ -426,8 +426,8 @@ nav ul { display: flex; flex-wrap: wrap; gap: var(--space-s); padding: 4px 0; }
 .period { color: var(--accent-text); font: 400 13px/1.8 var(--font-mono); letter-spacing: 0.06em; text-transform: uppercase; }
 
 @media (min-width: 900px) {
-  .timeline { --rail-x: 168px; --indent: 0px; }
-  .entry { grid-template-columns: 148px minmax(0, 1fr); column-gap: 64px; }
+  .timeline { --rail-x: 200px; --indent: 0px; }
+  .entry { grid-template-columns: 180px minmax(0, 1fr); column-gap: 64px; }
   .period { padding-top: 0; text-align: right; }
 }
 
