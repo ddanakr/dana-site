@@ -8,6 +8,7 @@ window.app = window.app || {};
   const STEP = 20;
   const SHADE_STEPS = 24;
   const STITCH_INSET = 7;
+  // Band and knot coordinates are hand-tuned artwork, ported from the approved prototype.
   const TAILS = [
     'M46 40C36 74 22 110 16 178L38 166 52 186C56 142 60 96 66 46Z',
     'M60 42C74 76 92 112 104 176L82 166 70 188C64 140 58 96 52 44Z',
