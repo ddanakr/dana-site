@@ -84,6 +84,7 @@ window.TRANSLATIONS = (() => {
     nav3: 'Hands-on Experience',
     nav4: 'Beyond code & Next',
 
+    edu_uni_short: 'KBTU',
     edu_uni_name: 'Kazakh-British Technical University (KBTU)',
     edu_uni_programme: 'Information Systems',
     edu_uni_years: '2024–2028',
@@ -144,6 +145,7 @@ window.TRANSLATIONS = (() => {
     nav3: 'Практический опыт',
     nav4: 'Вне кода и планы',
 
+    edu_uni_short: 'КБТУ',
     edu_uni_name: 'Казахстанско-Британский технический университет (КБТУ)',
     edu_uni_programme: 'Информационные системы',
     edu_uni_years: '2024–2028',
@@ -204,6 +206,7 @@ window.TRANSLATIONS = (() => {
     nav3: 'Практикалық тәжірибе',
     nav4: 'Кодтан тыс және жоспарлар',
 
+    edu_uni_short: 'ҚБТУ',
     edu_uni_name: 'Қазақстан-Британ техникалық университеті (ҚБТУ)',
     edu_uni_programme: 'Ақпараттық жүйелер',
     edu_uni_years: '2024–2028',

@@ -56,12 +56,20 @@
 
     <section id="education" class="section accent-blue" data-section aria-labelledby="h-education">
       <div class="band" aria-hidden="true"></div>
-      <div class="rail">
-        <h2 id="h-education" data-i="nav1"></h2>
+      <div class="rail rail--steps">
+        <div class="rail-progress" aria-hidden="true"><i></i></div>
+        <div class="rail-body">
+          <p class="rail-eyebrow" aria-hidden="true" data-i="nav1"></p>
+          <h2 id="h-education" data-i="nav1"></h2>
+          <div class="meter" aria-hidden="true">
+            <p class="count"><span class="count-now"></span><small class="count-all"></small></p>
+            <p class="step-label"><span data-i="edu_uni_short"></span><span data-i="edu_school" hidden></span><span data-i="edu_courses_label" hidden></span></p>
+          </div>
+        </div>
       </div>
       <div class="stack">
         <div class="schools">
-          <article class="card">
+          <article class="card" data-step>
             <h3 data-i="edu_uni_name"></h3>
             <ul class="chips" role="list">
               <li data-i="edu_uni_programme"></li>
@@ -69,40 +77,42 @@
               <li data-i="edu_uni_year"></li>
             </ul>
           </article>
-          <article class="card">
+          <article class="card" data-step>
             <h3 data-i="edu_school"></h3>
           </article>
         </div>
-        <h3 data-i="edu_courses_label"></h3>
-        <div class="groups">
-          <article class="card">
-            <h4 data-i="edu_group1"></h4>
-            <ul class="courses" role="list">
-              <li><span data-i="course_csci1103"></span> <code data-i="code_csci1103"></code></li>
-              <li><span data-i="course_csci1204"></span> <code data-i="code_csci1204"></code></li>
-              <li><span data-i="course_csci2105"></span> <code data-i="code_csci2105"></code></li>
-              <li><span data-i="course_csci2106"></span> <code data-i="code_csci2106"></code></li>
-              <li><span data-i="course_inft2205"></span> <code data-i="code_inft2205"></code></li>
-            </ul>
-          </article>
-          <article class="card">
-            <h4 data-i="edu_group2"></h4>
-            <ul class="courses" role="list">
-              <li><span data-i="course_csci3237"></span> <code data-i="code_csci3237"></code></li>
-              <li><span data-i="course_csci2104"></span> <code data-i="code_csci2104"></code></li>
-              <li><span data-i="course_stat2201"></span> <code data-i="code_stat2201"></code></li>
-              <li><span data-i="course_stat3131"></span> <code data-i="code_stat3131"></code> <span class="badge" data-i="edu_in_progress"></span></li>
-              <li><span data-i="course_math1203"></span> <code data-i="code_math1203"></code></li>
-              <li><span data-i="course_csci1102"></span> <code data-i="code_csci1102"></code></li>
-            </ul>
-          </article>
-          <article class="card">
-            <h4 data-i="edu_group3"></h4>
-            <ul class="courses" role="list">
-              <li><span data-i="course_csci3115"></span> <code data-i="code_csci3115"></code></li>
-              <li><span data-i="course_inft2102"></span> <code data-i="code_inft2102"></code></li>
-            </ul>
-          </article>
+        <div class="course-list" data-step>
+          <h3 data-i="edu_courses_label"></h3>
+          <div class="groups">
+            <article class="card">
+              <h4 data-i="edu_group1"></h4>
+              <ul class="courses" role="list">
+                <li><span data-i="course_csci1103"></span> <code data-i="code_csci1103"></code></li>
+                <li><span data-i="course_csci1204"></span> <code data-i="code_csci1204"></code></li>
+                <li><span data-i="course_csci2105"></span> <code data-i="code_csci2105"></code></li>
+                <li><span data-i="course_csci2106"></span> <code data-i="code_csci2106"></code></li>
+                <li><span data-i="course_inft2205"></span> <code data-i="code_inft2205"></code></li>
+              </ul>
+            </article>
+            <article class="card">
+              <h4 data-i="edu_group2"></h4>
+              <ul class="courses" role="list">
+                <li><span data-i="course_csci3237"></span> <code data-i="code_csci3237"></code></li>
+                <li><span data-i="course_csci2104"></span> <code data-i="code_csci2104"></code></li>
+                <li><span data-i="course_stat2201"></span> <code data-i="code_stat2201"></code></li>
+                <li><span data-i="course_stat3131"></span> <code data-i="code_stat3131"></code> <span class="badge" data-i="edu_in_progress"></span></li>
+                <li><span data-i="course_math1203"></span> <code data-i="code_math1203"></code></li>
+                <li><span data-i="course_csci1102"></span> <code data-i="code_csci1102"></code></li>
+              </ul>
+            </article>
+            <article class="card">
+              <h4 data-i="edu_group3"></h4>
+              <ul class="courses" role="list">
+                <li><span data-i="course_csci3115"></span> <code data-i="code_csci3115"></code></li>
+                <li><span data-i="course_inft2102"></span> <code data-i="code_inft2102"></code></li>
+              </ul>
+            </article>
+          </div>
         </div>
       </div>
     </section>
@@ -176,19 +186,27 @@
 
     <section id="experience" class="section accent-red" data-section aria-labelledby="h-experience">
       <div class="band" aria-hidden="true"></div>
-      <div class="rail">
-        <h2 id="h-experience" data-i="nav3"></h2>
+      <div class="rail rail--steps">
+        <div class="rail-progress" aria-hidden="true"><i></i></div>
+        <div class="rail-body">
+          <p class="rail-eyebrow" aria-hidden="true" data-i="nav3"></p>
+          <h2 id="h-experience" data-i="nav3"></h2>
+          <div class="meter" aria-hidden="true">
+            <p class="count"><span class="count-now"></span><small class="count-all"></small></p>
+            <p class="step-label"><span data-i="exp_hack_title"></span><span data-i="exp_intern_org" hidden></span><span data-i="exp_course_title" hidden></span></p>
+          </div>
+        </div>
       </div>
       <div class="stack">
         <ol class="timeline" role="list">
-          <li class="entry">
+          <li class="entry" data-step>
             <p class="period" data-i="exp_hack_period"></p>
             <article class="card">
               <h3 data-i="exp_hack_title"></h3>
               <p class="org" data-i="exp_hack_role"></p>
             </article>
           </li>
-          <li class="entry">
+          <li class="entry" data-step>
             <p class="period" data-i="exp_intern_period"></p>
             <article class="card">
               <h3 data-i="exp_intern_title"></h3>
@@ -196,7 +214,7 @@
               <p data-i="exp_intern_desc"></p>
             </article>
           </li>
-          <li class="entry">
+          <li class="entry" data-step>
             <p class="period" data-i="exp_course_period"></p>
             <article class="card">
               <h3 data-i="exp_course_title"></h3>
@@ -209,11 +227,19 @@
 
     <section id="beyond" class="section accent-orange" data-section aria-labelledby="h-beyond">
       <div class="band" aria-hidden="true"></div>
-      <div class="rail">
-        <h2 id="h-beyond" data-i="nav4"></h2>
+      <div class="rail rail--steps">
+        <div class="rail-progress" aria-hidden="true"><i></i></div>
+        <div class="rail-body">
+          <p class="rail-eyebrow" aria-hidden="true" data-i="nav4"></p>
+          <h2 id="h-beyond" data-i="nav4"></h2>
+          <div class="meter" aria-hidden="true">
+            <p class="count"><span class="count-now"></span><small class="count-all"></small></p>
+            <p class="step-label"><span data-i="beyond_hobbies_label"></span><span data-i="beyond_plans_label" hidden></span></p>
+          </div>
+        </div>
       </div>
       <div class="stack">
-        <article class="card">
+        <article class="card" data-step>
           <h3 data-i="beyond_hobbies_label"></h3>
           <ul class="chips" role="list">
             <li data-i="beyond_hobby_lit"></li>
@@ -222,7 +248,7 @@
             <li data-i="beyond_hobby_swim"></li>
           </ul>
         </article>
-        <article class="card">
+        <article class="card" data-step>
           <h3 data-i="beyond_plans_label"></h3>
           <p data-i="beyond_plans"></p>
         </article>

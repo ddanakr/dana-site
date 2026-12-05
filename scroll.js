@@ -11,6 +11,7 @@ window.app = window.app || {};
   let current = null;
   let switches = 0;
   let atEnd = false;
+  let stepObservers = [];
 
   const markCurrent = () => {
     // The footer can push the last section out of the band, so the end of the page selects it.
@@ -21,12 +22,43 @@ window.app = window.app || {};
     });
   };
 
+  // A card counts as read once its top passes this far below its position in a freshly opened section.
+  const STEP_LEAD_PIXELS = 60;
+  const twoDigits = (number) => String(number).padStart(2, '0');
+
+  const showStep = (section, steps, line) => {
+    const reached = steps.filter((step) => step.getBoundingClientRect().top <= line).length;
+    const index = Math.max(reached - 1, 0);
+    section.querySelector('.count-now').textContent = twoDigits(index + 1);
+    section.querySelector('.count-all').textContent = `/${twoDigits(steps.length)}`;
+    section.querySelectorAll('.step-label span').forEach((label, i) => {
+      label.hidden = i !== index;
+    });
+    section.querySelector('.rail-progress i').style.transform = `scaleY(${(index + 1) / steps.length})`;
+  };
+
+  app.trackSteps = () => {
+    stepObservers.forEach((observer) => observer.disconnect());
+    const offset = parseFloat(document.documentElement.style.getPropertyValue('--header-offset'));
+    stepObservers = [...document.querySelectorAll('.rail--steps')].map((rail) => {
+      const section = rail.closest('section');
+      const steps = [...section.querySelectorAll('[data-step]')];
+      const line = offset + parseFloat(getComputedStyle(section).paddingTop) + STEP_LEAD_PIXELS;
+      const below = Math.min(line - window.innerHeight, 0);
+      const observer = new IntersectionObserver(() => showStep(section, steps, line), { rootMargin: `0px 0px ${below}px 0px` });
+      steps.forEach((step) => observer.observe(step));
+      return observer;
+    });
+  };
+
   // The header wraps differently per width and language, so its height is measured, not hand-matched.
   app.syncHeader = () => {
     const header = document.querySelector('header');
     const { style } = document.documentElement;
     style.setProperty('--header-height', `${header.offsetHeight}px`);
     style.setProperty('--header-offset', getComputedStyle(header).position === 'fixed' ? `${header.offsetHeight}px` : '0px');
+    // The step line depends on the header height and the viewport, so it is rebuilt with them.
+    app.trackSteps();
   };
 
   app.watchHeader = () => {
