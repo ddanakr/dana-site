@@ -124,6 +124,7 @@ window.TRANSLATIONS = (() => {
     beyond_plans: 'Become a data scientist; looking for internships and jobs.',
 
     contact_h: 'Contact',
+    contact_hello: 'Say hello',
     contact_email: 'Email',
   };
 
@@ -185,6 +186,7 @@ window.TRANSLATIONS = (() => {
     beyond_plans: 'Стать дата-сайентистом; ищу стажировки и работу.',
 
     contact_h: 'Контакты',
+    contact_hello: 'Давайте на связь',
     contact_email: 'Эл. почта',
   };
 
@@ -246,6 +248,7 @@ window.TRANSLATIONS = (() => {
     beyond_plans: 'Дата-сайентист болу; тағылымдама мен жұмыс іздеп жүрмін.',
 
     contact_h: 'Байланыс',
+    contact_hello: 'Хабарласайық',
     contact_email: 'Эл. пошта',
   };
 
