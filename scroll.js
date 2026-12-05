@@ -90,8 +90,10 @@ window.app = window.app || {};
 
   // Text length differs between languages, so restore the reading position inside the current section.
   app.keepPosition = (change) => {
-    const section = current;
     const line = window.innerHeight * (BAND_TOP_PERCENT / 100);
+    // Between the last section and the end of the page no section is current, but the footer is in view.
+    const footer = document.querySelector('footer');
+    const section = current || (footer.getBoundingClientRect().top <= line ? footer : null);
     const before = section && section.getBoundingClientRect();
     const progress = section && (line - before.top) / before.height;
     const restore = () => {
