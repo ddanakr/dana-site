@@ -32,8 +32,9 @@ main.js             boot and application state (welcome, intro, site)
 i18n.js             setLang(), lang attribute, document title
 translations.js     KK / RU / EN dictionary
 intro.js            intro scene and skip handling
-scroll.js           smooth scroll, reveals, section colours
-effects.js          grain, rim light, spotlight borders, magnetic buttons
+scroll.js           current section, header height, step counter, position on language switch; later smooth scroll, reveals, section colours
+menu.js             "Sections" dropdown on narrow screens
+effects.js          section bands, grain, rim light, spotlight borders, magnetic buttons
 audio.js            synthesized music loop
 eggs.js             hidden interactions
 docs/               UML sources (Mermaid) and design notes
@@ -41,6 +42,9 @@ prototype/          approved visual prototype, reference only
 SPECS.md            requirements, content, design decisions
 AGENTS.md           rules for coding agents
 .claude/            PR-reviewer subagent and /review-pr command
+.github/            pull request template
+.gitignore          files kept out of the repository
+.gitattributes      line-ending and binary file rules
 ```
 
 ## Run locally
@@ -55,7 +59,7 @@ python3 -m http.server 8000
 ## Deploy to InfinityFree
 
 1. Create a free hosting account and a free subdomain, and enable the free SSL certificate.
-2. Upload only these files and folders to `htdocs`: `index.html`, `style.css`, `main.js`, `i18n.js`, `translations.js`, `intro.js`, `scroll.js`, `effects.js`, `audio.js`, `eggs.js` and `fonts/`. Do not upload anything else, in particular `.git/`, `.env` files, editor folders, documentation or tooling. Use the online file manager or FTP.
+2. Upload only these files and folders to `htdocs`: `index.html`, `style.css`, `main.js`, `i18n.js`, `translations.js`, `intro.js`, `scroll.js`, `effects.js`, `menu.js`, `audio.js`, `eggs.js` and `fonts/`. Do not upload anything else, in particular `.git/`, `.env` files, editor folders, documentation or tooling. Use the online file manager or FTP.
 3. Open the HTTPS address and check all three languages, the intro skip and the footer links.
 
 ## Documentation

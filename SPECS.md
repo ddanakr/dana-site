@@ -14,7 +14,7 @@ A single-author portfolio in three languages (KK, RU, EN) with a cinematic intro
 | FR-02 | The chosen language sets all visible text, the page `lang` attribute and the document title; the visitor can switch language at any time from the header. | M |
 | FR-03 | After language choice a skippable intro of about 5 seconds plays (space, hyperjump, planet, night city, manhole) and ends on the first screen. | M |
 | FR-04 | The intro has a visible Skip button and responds to `Esc`; with `prefers-reduced-motion` the intro is skipped automatically. | M |
-| FR-05 | The hero shows the author's name, a one-line role description and links to the four content sections. | M |
+| FR-05 | The hero shows the author's name, a role line and a short tagline; the four content sections are reachable from the header navigation (FR-14). | M |
 | FR-06 | An Education section lists the university, the school and the main courses grouped into three groups. | M |
 | FR-07 | A Projects & Tech section lists projects with title, short description, technologies and a repository link where one exists. | M |
 | FR-08 | A Hands-on Experience section lists the internship, the hackathon and the external course, each with period and role. | M |
@@ -38,7 +38,7 @@ A single-author portfolio in three languages (KK, RU, EN) with a cinematic intro
 | NFR-06 | Compatibility | Current Chrome, Firefox, Safari and Edge; 360–1920 px width without horizontal scrolling. | Manual pass at 360, 768, 1280, 1920 px |
 | NFR-07 | Security and privacy | HTTPS, no analytics or trackers, no visitor data stored, only items classified Public are published. | Network review, content inventory |
 | NFR-08 | Internationalisation | KK, RU and EN render with full glyph coverage (ә ғ қ ң ө ұ ү һ і); no text outside the dictionary. | Visual check in three languages, code search |
-| NFR-09 | Maintainability | Plain HTML/CSS/JS, no build step; the repository uploads to InfinityFree as it is. | Deployment dry run |
+| NFR-09 | Maintainability | Plain HTML/CSS/JS, no build step; the site files are uploaded to InfinityFree as they are. | Deployment dry run |
 | NFR-10 | Legal | No copied frames, characters, logos or music from third-party franchises; every asset is original or has a recorded licence. | Asset table below |
 
 ## 4. User stories and acceptance criteria
@@ -115,7 +115,10 @@ Course titles are shown in English in all languages.
 | ID | EN | RU | KK |
 | --- | --- | --- | --- |
 | C-01 | Dana Kairat | Дана Кайрат | Дана Кайрат |
-| C-02 | Information Systems student · aspiring data scientist | Студентка информационных систем · будущий дата-сайентист | Ақпараттық жүйелер студенті · болашақ дата-сайентист |
+| C-02 (hero eyebrow) | Information Systems — KBTU · 2024–2028 | Информационные системы — КБТУ · 2024–2028 | Ақпараттық жүйелер — ҚБТУ · 2024–2028 |
+| C-02 (hero role) | Aspiring Data Scientist | Будущий дата-сайентист | Болашақ дата-сайентист |
+| C-02 (hero tagline) | Information Systems student at KBTU, growing into data science and machine learning. | Студентка КБТУ по направлению «Информационные системы», расту в data science и машинном обучении. | ҚБТУ-дың «Ақпараттық жүйелер» бағытының студенті, data science пен машиналық оқыту саласында дамып келемін. |
+| C-02 (scroll cue) | Scroll | Листайте | Төмен |
 | C-03 | Kazakh-British Technical University (KBTU), Information Systems, 2024–2028, 3rd year | Казахстанско-Британский технический университет (КБТУ), Информационные системы, 2024–2028, 3 курс | Қазақстан-Британ техникалық университеті (ҚБТУ), Ақпараттық жүйелер, 2024–2028, 3-курс |
 | C-04 | Lyceum No. 107, Almaty | Лицей №107, Алматы | №107 лицей, Алматы |
 | C-05 | Software Engineering & Core CS | Инженерия ПО и базовая информатика | Бағдарламалық инженерия және негізгі информатика |
@@ -123,26 +126,75 @@ Course titles are shown in English in all languages.
 | C-07 | Systems & Infrastructure | Системы и инфраструктура | Жүйелер және инфрақұрылым |
 | C-11 | Main courses | Основные предметы | Негізгі пәндер |
 
+C-03 is shown as four separate texts, plus the university short name used as a step label:
+
+| ID | Key | EN | RU | KK |
+| --- | --- | --- | --- | --- |
+| C-03 | `edu_uni_short` | KBTU | КБТУ | ҚБТУ |
+| C-03 | `edu_uni_name` | Kazakh-British Technical University (KBTU) | Казахстанско-Британский технический университет (КБТУ) | Қазақстан-Британ техникалық университеті (ҚБТУ) |
+| C-03 | `edu_uni_programme` | Information Systems | Информационные системы | Ақпараттық жүйелер |
+| C-03 | `edu_uni_years` | 2024–2028 | 2024–2028 | 2024–2028 |
+| C-03 | `edu_uni_year` | 3rd year | 3 курс | 3-курс |
+
+The in-progress mark on STAT3131 (`edu_in_progress`): EN "in progress", RU "изучаю сейчас", KK "қазір оқып жүрмін".
+
 Courses, group 1: Principles of Programming I (CSCI1103) and II (CSCI1204), Algorithms and Data Structures (CSCI2105), Object-Oriented Programming and Design (CSCI2106), Web Development (INFT2205).
 Courses, group 2: Introduction to Machine Learning (CSCI3237), Databases (CSCI2104), Statistics (STAT2201), Advanced Statistics (STAT3131, in progress), Linear Algebra for Engineers (MATH1203), Discrete Structures (CSCI1102).
 Courses, group 3: Computer Systems Architecture (CSCI3115), IT Infrastructure and Computer Networks (INFT2102).
 
-Projects:
-- C-12 mma-analytics-platform (Python, FastAPI, PostgreSQL, LightGBM, YOLOv8, Streamlit, Docker) — "A platform that uses UFC fight data to profile fighters and opponents, show weak areas, assemble evidence-backed preparation rules and give an experimental outcome forecast." Link `https://github.com/ddanakr/mma-analytics-platform`
-- C-13 football-ai-coach (Python, PyTorch, T-DEED, Tesseract, FFmpeg, SQLite, Streamlit) — "Builds a timestamped catalogue of goals, shots, corners, fouls and substitutions from Kazakhstan Premier League match recordings; an agent answers questions in Russian and Kazakh." Link `https://github.com/ddanakr/football-ai-coach`
-- C-14 meeting-memory — team project for Scribal; role: data and evaluation; link `https://github.com/SSSSSansan/meeting-memory`; teammates not named.
-- C-15 Knee 3D MRI Segmentation (Python, PyTorch, MONAI) — 3D U-Net with residual blocks trained on 400+ volumes; custom cached DataLoader sped up batch reading 40×; Mean Dice 0.89, Hausdorff95 about 3 mm on the test set.
-- C-16 Survival Analysis — Billboard Hot 100 (Python, XGBoost, scikit-survival) — predicts when a track leaves the chart; 350K+ records from Kaggle enriched via the Last.fm API; CoxPH, Random Survival Forest and XGBoost compared, best C-index 0.70.
+Projects. Each shows a title, one short sentence, technology tags and a repository link where one exists.
 
-Hands-on Experience:
-- C-17 ML Engineer intern, Alfacenter (R&D Solutions), Jul–Oct 2026 — apnea detection from ECG with patient-wise validation; RL agents (PPO, SAC, DQN) for climate control, SAC cut comfort violations from 30% to 10% with 7.6% energy savings.
-- C-18 Decentrathon 6.0 — participant, 30–31 Oct 2026 (no result shown).
-- C-19 Deep Learning School — course, Feb–Jun 2026, completed (no certificate image).
+- C-12 mma-analytics-platform. Tags: Python, FastAPI, PostgreSQL, LightGBM, YOLOv8, Streamlit, Docker. Link `https://github.com/ddanakr/mma-analytics-platform`
+- C-13 football-ai-coach. Tags: Python, PyTorch, T-DEED, Tesseract, FFmpeg, SQLite, Streamlit. Link `https://github.com/ddanakr/football-ai-coach`
+- C-14 meeting-memory, team project for Scribal; role: data and evaluation; teammates not named. Tags: Python, Streamlit, NetworkX, OpenAI API. Link `https://github.com/SSSSSansan/meeting-memory`
+- C-15 Knee 3D MRI Segmentation. Tags: Python, PyTorch, MONAI. No link.
+- C-16 Survival Analysis — Billboard Hot 100. Tags: Python, XGBoost, scikit-survival. No link.
+
+| ID | Key | EN | RU | KK |
+| --- | --- | --- | --- | --- |
+| C-12 | `proj_mma_title` | mma-analytics-platform | mma-analytics-platform | mma-analytics-platform |
+| C-12 | `proj_mma_desc` | Fighter and opponent profiling from UFC data, with weak-area analysis and an experimental outcome forecast. | Профили бойцов и соперников по данным UFC с анализом слабых зон и экспериментальным прогнозом исхода. | UFC деректері бойынша файтерлер мен қарсыластардың профильдері, әлсіз тұстарды талдау және нәтижеге эксперименттік болжам. |
+| C-13 | `proj_football_title` | football-ai-coach | football-ai-coach | football-ai-coach |
+| C-13 | `proj_football_desc` | Timestamped match-event catalogue from Kazakhstan Premier League recordings, with a Q&A agent in Russian and Kazakh. | Каталог событий матчей с таймкодами по записям Премьер-лиги Казахстана и Q&A-агент на русском и казахском. | Қазақстан Премьер-лигасының жазбаларынан уақыт белгілері бар матч оқиғаларының каталогы және орыс пен қазақ тілдеріндегі сұрақ-жауап агенті. |
+| C-14 | `proj_memory_title` | meeting-memory | meeting-memory | meeting-memory |
+| C-14 | `proj_memory_desc` | Extracts decisions, tasks and open questions from meeting transcripts; compares RAG, GraphRAG and hybrid retrieval. | Извлекает решения, задачи и открытые вопросы из транскриптов встреч; сравнивает RAG, GraphRAG и гибридный поиск. | Кездесу транскрипттерінен шешімдерді, тапсырмаларды және ашық сұрақтарды бөліп алады; RAG, GraphRAG және гибридті іздеуді салыстырады. |
+| C-14 | `proj_memory_role` | Team project · my role: data and evaluation | Командный проект · моя роль: данные и оценка | Командалық жоба · менің рөлім: деректер және бағалау |
+| C-15 | `proj_knee_title` | Knee 3D MRI Segmentation | Сегментация 3D-МРТ коленного сустава | Тізе буынының 3D МРТ сегментациясы |
+| C-15 | `proj_knee_desc` | 3D U-Net segmentation of knee MRI trained on 400+ volumes; mean Dice 0.89 on the test set. | Сегментация МРТ колена с 3D U-Net, обученной на 400+ объёмах; средний Dice 0,89 на тестовой выборке. | 400+ көлемде оқытылған 3D U-Net арқылы тізе МРТ-сын сегментациялау; тест жиынында орташа Dice 0,89. |
+| C-16 | `proj_billboard_title` | Survival Analysis — Billboard Hot 100 | Анализ выживаемости — Billboard Hot 100 | Өміршеңдік талдауы (survival analysis) — Billboard Hot 100 |
+| C-16 | `proj_billboard_desc` | Predicts when a track leaves the chart; best C-index 0.70 across three survival models. | Прогнозирует, когда трек покинет чарт; лучший C-index среди трёх моделей выживаемости — 0,70. | Тректің чарттан қашан шығатынын болжайды; үш өміршеңдік моделі арасындағы ең жақсы C-index — 0,70. |
+
+Hands-on Experience. C-18 shows no result; C-19 shows no certificate image.
+
+| ID | Key | EN | RU | KK |
+| --- | --- | --- | --- | --- |
+| C-17 | `exp_intern_title` | ML Engineer intern | ML-инженер (стажировка) | ML-инженер (тағылымдама) |
+| C-17 | `exp_intern_org` | Alfacenter (R&D Solutions) | Alfacenter (R&D Solutions) | Alfacenter (R&D Solutions) |
+| C-17 | `exp_intern_period` | Jul–Oct 2026 | Июль–октябрь 2026 | 2026 ж. шілде–қазан |
+| C-17 | `exp_intern_desc` | Apnea detection from ECG; RL agents for climate control (best agent, SAC: comfort violations 30% → 10%, 7.6% energy saved). | Детекция апноэ по ЭКГ; RL-агенты для управления климатом (лучший агент, SAC: нарушения комфорта 30% → 10%, экономия энергии 7,6%). | ЭКГ арқылы апноэні анықтау; климатты басқаруға арналған RL-агенттер (ең үздік агент, SAC: жайлылықтың бұзылуы 30% → 10%, 7,6% энергия үнемделді). |
+| C-18 | `exp_hack_title` | Decentrathon 6.0 | Decentrathon 6.0 | Decentrathon 6.0 |
+| C-18 | `exp_hack_role` | Hackathon participant | Участница хакатона | Хакатон қатысушысы |
+| C-18 | `exp_hack_period` | 30–31 Oct 2026 | 30–31 октября 2026 | 2026 ж. 30–31 қазан |
+| C-19 | `exp_course_title` | Deep Learning School | Deep Learning School | Deep Learning School |
+| C-19 | `exp_course_role` | Course, completed | Курс пройден | Курс аяқталды |
+| C-19 | `exp_course_period` | Feb–Jun 2026 | Февраль–июнь 2026 | 2026 ж. ақпан–маусым |
 
 Beyond code & Next:
-- C-20 Hobbies: classic literature, films, learning to sew, swimming.
-- C-21 Plans: become a data scientist; looking for internships and jobs.
+
+| ID | Key | EN | RU | KK |
+| --- | --- | --- | --- | --- |
+| C-20 | `beyond_hobbies_label` | Hobbies | Увлечения | Хобби |
+| C-20 | `beyond_hobby_lit` | classic literature | классическая литература | классикалық әдебиет |
+| C-20 | `beyond_hobby_films` | films | фильмы | фильмдер |
+| C-20 | `beyond_hobby_sew` | learning to sew | учусь шить | тігін тігуді үйрену |
+| C-20 | `beyond_hobby_swim` | swimming | плавание | жүзу |
+| C-21 | `beyond_plans_label` | Plans | Планы | Жоспарлар |
+| C-21 | `beyond_plans` | Become a data scientist; looking for internships and jobs. | Стать дата-сайентистом; ищу стажировки и работу. | Дата-сайентист болу; тағылымдама мен жұмыс іздеп жүрмін. |
+
+Other content:
+
 - C-23 Welcome-screen hint (link `https://youtu.be/LNXDORibqkE`, no tracking parameters): EN "Best with headphones. Want the 2012 series intro theme in the background? Open it in a new tab and mute the site music." Link label "Open on YouTube". RU "Лучше в наушниках. Хотите на фоне заставку сериала 2012 года? Откройте её в новой вкладке и отключите музыку сайта." Label "Открыть на YouTube". KK "Құлаққаппен жақсы. Фонда 2012 жылғы сериалдың басты әуені болсын ба? Оны жаңа қойындыда ашып, сайт музыкасын өшіріңіз." Label "YouTube-та ашу".
+- C-22 footer heading: EN "Say hello", RU "Давайте на связь", KK "Хабарласайық". Assistive technology also hears "Contact" / "Контакты" / "Байланыс".
 - C-22 Contacts: GitHub `https://github.com/ddanakr`, LinkedIn `https://www.linkedin.com/in/dana-kairat/`, email `qairatdana@gmail.com`.
 
 Translate every text of C-05…C-21 and C-23 into the three languages in `translations.js`, keeping the wording of the entries above.
@@ -151,7 +203,7 @@ Deliberately omitted: owner photo, phone, address, date of birth, ID numbers, gr
 
 ## 7. Architecture
 
-One static page. Files: `index.html`, `style.css`, `fonts/`, `main.js` (state: welcome → intro → site), `i18n.js`, `translations.js`, `intro.js`, `scroll.js`, `effects.js`, `audio.js`, `eggs.js`. Libraries from CDN: GSAP + ScrollTrigger 3.12.5 (cdnjs), Lenis 1.1.13 (jsDelivr). UML sources: `docs/uml-sequence.mmd`, `docs/uml-state.mmd`.
+One static page. Files: `index.html`, `style.css`, `fonts/`, `main.js` (state: welcome → intro → site), `i18n.js`, `translations.js`, `intro.js`, `scroll.js`, `effects.js`, `menu.js`, `audio.js`, `eggs.js`. Libraries from CDN: GSAP + ScrollTrigger 3.12.5 (cdnjs), Lenis 1.1.13 (jsDelivr). UML sources: `docs/uml-sequence.mmd`, `docs/uml-state.mmd`.
 
 ## 8. Design decisions
 

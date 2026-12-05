@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dana Kairat</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <script src="translations.js" defer></script>
+  <script src="i18n.js" defer></script>
+  <script src="scroll.js" defer></script>
+  <script src="effects.js" defer></script>
+  <script src="menu.js" defer></script>
+  <script src="main.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i="skip_link"></a>
+
+  <header class="top">
+    <a class="brand" href="#top">
+      <svg viewBox="0 0 56 64" aria-hidden="true"><path class="mark-edge" d="M28 2 54 17v30L28 62 2 47V17z"/><path class="mark-fold" d="M28 2v60M2 17l26 15 26-15"/></svg>
+      <span data-i="brand"></span>
+      <span class="visually-hidden" data-i="meta_title"></span>
+    </a>
+    <div class="langs" role="group" data-i-label="lang_label">
+      <button type="button" data-lang="kk" lang="kk" aria-pressed="false"><span data-i="lang_kk"></span> <span class="visually-hidden" data-i="lang_kk_name"></span></button>
+      <button type="button" data-lang="ru" lang="ru" aria-pressed="false"><span data-i="lang_ru"></span> <span class="visually-hidden" data-i="lang_ru_name"></span></button>
+      <button type="button" data-lang="en" lang="en" aria-pressed="false"><span data-i="lang_en"></span> <span class="visually-hidden" data-i="lang_en_name"></span></button>
+    </div>
+    <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="site-nav" data-i="nav_label"></button>
+    <nav id="site-nav" data-i-label="nav_label">
+      <ul>
+        <li><a class="pill accent-blue" href="#education"><span class="dot" aria-hidden="true"></span><span data-i="nav1"></span></a></li>
+        <li><a class="pill accent-purple" href="#projects"><span class="dot" aria-hidden="true"></span><span data-i="nav2"></span></a></li>
+        <li><a class="pill accent-red" href="#experience"><span class="dot" aria-hidden="true"></span><span data-i="nav3"></span></a></li>
+        <li><a class="pill accent-orange" href="#beyond"><span class="dot" aria-hidden="true"></span><span data-i="nav4"></span></a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <div id="top" class="hero accent-blue">
+      <p class="eyebrow" data-i="hero_eyebrow"></p>
+      <h1 data-i="hero_name"></h1>
+      <div class="intro-row">
+        <p class="role" data-i="hero_role"></p>
+        <p class="tagline" data-i="hero_tagline"></p>
+      </div>
+      <a class="scroll-cue" href="#education" data-i="hero_scroll"></a>
+    </div>
+
+    <section id="education" class="section accent-blue" data-section aria-labelledby="h-education">
+      <div class="band" aria-hidden="true"></div>
+      <div class="rail rail--steps">
+        <div class="rail-progress" aria-hidden="true"><i></i></div>
+        <div class="rail-body">
+          <p class="rail-eyebrow" aria-hidden="true" data-i="nav1"></p>
+          <h2 id="h-education" data-i="nav1"></h2>
+          <div class="meter" aria-hidden="true">
+            <p class="count"><span class="count-now"></span><small class="count-all"></small></p>
+            <p class="step-label"><span data-i="edu_uni_short"></span><span data-i="edu_school" hidden></span><span data-i="edu_courses_label" hidden></span></p>
+          </div>
+        </div>
+      </div>
+      <div class="stack">
+        <div class="schools">
+          <article class="card" data-step>
+            <h3 data-i="edu_uni_name"></h3>
+            <ul class="chips" role="list">
+              <li data-i="edu_uni_programme"></li>
+              <li data-i="edu_uni_years"></li>
+              <li data-i="edu_uni_year"></li>
+            </ul>
+          </article>
+          <article class="card" data-step>
+            <h3 data-i="edu_school"></h3>
+          </article>
+        </div>
+        <div class="course-list" data-step>
+          <h3 data-i="edu_courses_label"></h3>
+          <div class="groups">
+            <article class="card">
+              <h4 data-i="edu_group1"></h4>
+              <ul class="courses" role="list">
+                <li><span lang="en" data-i="course_csci1103"></span> <code data-i="code_csci1103"></code></li>
+                <li><span lang="en" data-i="course_csci1204"></span> <code data-i="code_csci1204"></code></li>
+                <li><span lang="en" data-i="course_csci2105"></span> <code data-i="code_csci2105"></code></li>
+                <li><span lang="en" data-i="course_csci2106"></span> <code data-i="code_csci2106"></code></li>
+                <li><span lang="en" data-i="course_inft2205"></span> <code data-i="code_inft2205"></code></li>
+              </ul>
+            </article>
+            <article class="card">
+              <h4 data-i="edu_group2"></h4>
+              <ul class="courses" role="list">
+                <li><span lang="en" data-i="course_csci3237"></span> <code data-i="code_csci3237"></code></li>
+                <li><span lang="en" data-i="course_csci2104"></span> <code data-i="code_csci2104"></code></li>
+                <li><span lang="en" data-i="course_stat2201"></span> <code data-i="code_stat2201"></code></li>
+                <li><span lang="en" data-i="course_stat3131"></span> <code data-i="code_stat3131"></code> <span class="badge" data-i="edu_in_progress"></span></li>
+                <li><span lang="en" data-i="course_math1203"></span> <code data-i="code_math1203"></code></li>
+                <li><span lang="en" data-i="course_csci1102"></span> <code data-i="code_csci1102"></code></li>
+              </ul>
+            </article>
+            <article class="card">
+              <h4 data-i="edu_group3"></h4>
+              <ul class="courses" role="list">
+                <li><span lang="en" data-i="course_csci3115"></span> <code data-i="code_csci3115"></code></li>
+                <li><span lang="en" data-i="course_inft2102"></span> <code data-i="code_inft2102"></code></li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects" class="section section--wide accent-purple" data-section aria-labelledby="h-projects">
+      <div class="band" aria-hidden="true"></div>
+      <div class="rail">
+        <h2 id="h-projects" data-i="nav2"></h2>
+      </div>
+      <div class="projects">
+        <article class="card tile tile--mma">
+          <h3 id="proj-mma" data-i="proj_mma_title"></h3>
+          <p data-i="proj_mma_desc"></p>
+          <ul class="chips" role="list" data-i-label="proj_tech_label">
+            <li data-i="tag_python"></li>
+            <li data-i="tag_fastapi"></li>
+            <li data-i="tag_postgresql"></li>
+            <li data-i="tag_lightgbm"></li>
+            <li data-i="tag_yolov8"></li>
+            <li data-i="tag_streamlit"></li>
+            <li data-i="tag_docker"></li>
+          </ul>
+          <a class="button" href="https://github.com/ddanakr/mma-analytics-platform" target="_blank" rel="noopener" aria-describedby="proj-mma"><span data-i="proj_repo"></span> <span class="visually-hidden" data-i="new_tab"></span></a>
+        </article>
+        <article class="card tile tile--football">
+          <h3 id="proj-football" data-i="proj_football_title"></h3>
+          <p data-i="proj_football_desc"></p>
+          <ul class="chips" role="list" data-i-label="proj_tech_label">
+            <li data-i="tag_python"></li>
+            <li data-i="tag_pytorch"></li>
+            <li data-i="tag_tdeed"></li>
+            <li data-i="tag_tesseract"></li>
+            <li data-i="tag_ffmpeg"></li>
+            <li data-i="tag_sqlite"></li>
+            <li data-i="tag_streamlit"></li>
+          </ul>
+          <a class="button" href="https://github.com/ddanakr/football-ai-coach" target="_blank" rel="noopener" aria-describedby="proj-football"><span data-i="proj_repo"></span> <span class="visually-hidden" data-i="new_tab"></span></a>
+        </article>
+        <article class="card tile tile--memory">
+          <h3 id="proj-memory" data-i="proj_memory_title"></h3>
+          <p data-i="proj_memory_desc"></p>
+          <p class="note" data-i="proj_memory_role"></p>
+          <ul class="chips" role="list" data-i-label="proj_tech_label">
+            <li data-i="tag_python"></li>
+            <li data-i="tag_streamlit"></li>
+            <li data-i="tag_networkx"></li>
+            <li data-i="tag_openai"></li>
+          </ul>
+          <a class="button" href="https://github.com/SSSSSansan/meeting-memory" target="_blank" rel="noopener" aria-describedby="proj-memory"><span data-i="proj_repo"></span> <span class="visually-hidden" data-i="new_tab"></span></a>
+        </article>
+        <article class="card tile tile--small tile--knee">
+          <h3 id="proj-knee" data-i="proj_knee_title"></h3>
+          <p data-i="proj_knee_desc"></p>
+          <ul class="chips" role="list" data-i-label="proj_tech_label">
+            <li data-i="tag_python"></li>
+            <li data-i="tag_pytorch"></li>
+            <li data-i="tag_monai"></li>
+          </ul>
+        </article>
+        <article class="card tile tile--small tile--billboard">
+          <h3 id="proj-billboard" data-i="proj_billboard_title"></h3>
+          <p data-i="proj_billboard_desc"></p>
+          <ul class="chips" role="list" data-i-label="proj_tech_label">
+            <li data-i="tag_python"></li>
+            <li data-i="tag_xgboost"></li>
+            <li data-i="tag_scikit_survival"></li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section id="experience" class="section accent-red" data-section aria-labelledby="h-experience">
+      <div class="band" aria-hidden="true"></div>
+      <div class="rail rail--steps">
+        <div class="rail-progress" aria-hidden="true"><i></i></div>
+        <div class="rail-body">
+          <p class="rail-eyebrow" aria-hidden="true" data-i="nav3"></p>
+          <h2 id="h-experience" data-i="nav3"></h2>
+          <div class="meter" aria-hidden="true">
+            <p class="count"><span class="count-now"></span><small class="count-all"></small></p>
+            <p class="step-label"><span data-i="exp_hack_title"></span><span data-i="exp_intern_org" hidden></span><span data-i="exp_course_title" hidden></span></p>
+          </div>
+        </div>
+      </div>
+      <div class="stack">
+        <ol class="timeline" role="list">
+          <li class="entry" data-step>
+            <p class="period" id="period-hack" data-i="exp_hack_period"></p>
+            <article class="card" aria-describedby="period-hack">
+              <h3 data-i="exp_hack_title"></h3>
+              <p class="org" data-i="exp_hack_role"></p>
+            </article>
+          </li>
+          <li class="entry" data-step>
+            <p class="period" id="period-intern" data-i="exp_intern_period"></p>
+            <article class="card" aria-describedby="period-intern">
+              <h3 data-i="exp_intern_title"></h3>
+              <p class="org" data-i="exp_intern_org"></p>
+              <p data-i="exp_intern_desc"></p>
+            </article>
+          </li>
+          <li class="entry" data-step>
+            <p class="period" id="period-course" data-i="exp_course_period"></p>
+            <article class="card" aria-describedby="period-course">
+              <h3 data-i="exp_course_title"></h3>
+              <p class="org" data-i="exp_course_role"></p>
+            </article>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="beyond" class="section accent-orange" data-section aria-labelledby="h-beyond">
+      <div class="band" aria-hidden="true"></div>
+      <div class="rail rail--steps">
+        <div class="rail-progress" aria-hidden="true"><i></i></div>
+        <div class="rail-body">
+          <p class="rail-eyebrow" aria-hidden="true" data-i="nav4"></p>
+          <h2 id="h-beyond" data-i="nav4"></h2>
+          <div class="meter" aria-hidden="true">
+            <p class="count"><span class="count-now"></span><small class="count-all"></small></p>
+            <p class="step-label"><span data-i="beyond_hobbies_label"></span><span data-i="beyond_plans_label" hidden></span></p>
+          </div>
+        </div>
+      </div>
+      <div class="stack">
+        <article class="card" data-step>
+          <h3 data-i="beyond_hobbies_label"></h3>
+          <ul class="chips" role="list">
+            <li data-i="beyond_hobby_lit"></li>
+            <li data-i="beyond_hobby_films"></li>
+            <li data-i="beyond_hobby_sew"></li>
+            <li data-i="beyond_hobby_swim"></li>
+          </ul>
+        </article>
+        <article class="card" data-step>
+          <h3 data-i="beyond_plans_label"></h3>
+          <p data-i="beyond_plans"></p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <svg class="sprite" aria-hidden="true">
+    <symbol id="arrow" viewBox="0 0 20 20"><path d="M5 15 15 5M7 5h8v8"/></symbol>
+  </svg>
+
+  <footer class="end accent-orange">
+    <div class="band" aria-hidden="true"></div>
+    <h2><span class="visually-hidden" data-i="contact_h"></span> <span data-i="contact_hello"></span></h2>
+    <ul class="contacts" role="list">
+      <li><a class="button" href="https://github.com/ddanakr" target="_blank" rel="noopener"><span data-i="contact_github"></span> <span class="visually-hidden" data-i="new_tab"></span><svg aria-hidden="true"><use href="#arrow"/></svg></a></li>
+      <li><a class="button" href="https://www.linkedin.com/in/dana-kairat/" target="_blank" rel="noopener"><span data-i="contact_linkedin"></span> <span class="visually-hidden" data-i="new_tab"></span><svg aria-hidden="true"><use href="#arrow"/></svg></a></li>
+      <li><a class="button" href="mailto:qairatdana@gmail.com"><span class="visually-hidden" data-i="contact_email"></span> <span data-i="contact_address"></span><svg aria-hidden="true"><use href="#arrow"/></svg></a></li>
+    </ul>
+  </footer>
+</body>
+</html>
