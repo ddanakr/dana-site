@@ -203,7 +203,7 @@ Deliberately omitted: owner photo, phone, address, date of birth, ID numbers, gr
 
 ## 7. Architecture
 
-One static page. Files: `index.html`, `style.css`, `fonts/`, `main.js` (state: welcome → intro → site), `i18n.js`, `translations.js`, `intro.js`, `scroll.js`, `effects.js`, `audio.js`, `eggs.js`. Libraries from CDN: GSAP + ScrollTrigger 3.12.5 (cdnjs), Lenis 1.1.13 (jsDelivr). UML sources: `docs/uml-sequence.mmd`, `docs/uml-state.mmd`.
+One static page. Files: `index.html`, `style.css`, `fonts/`, `main.js` (state: welcome → intro → site), `i18n.js`, `translations.js`, `intro.js`, `scroll.js`, `effects.js`, `menu.js`, `audio.js`, `eggs.js`. Libraries from CDN: GSAP + ScrollTrigger 3.12.5 (cdnjs), Lenis 1.1.13 (jsDelivr). UML sources: `docs/uml-sequence.mmd`, `docs/uml-state.mmd`.
 
 ## 8. Design decisions
 
