@@ -37,7 +37,7 @@ window.app = window.app || {};
     section.querySelector('.rail-progress i').style.transform = `scaleY(${(index + 1) / steps.length})`;
   };
 
-  app.trackSteps = () => {
+  const trackSteps = () => {
     stepObservers.forEach((observer) => observer.disconnect());
     const offset = parseFloat(document.documentElement.style.getPropertyValue('--header-offset'));
     stepObservers = [...document.querySelectorAll('.rail--steps')].map((rail) => {
@@ -52,19 +52,19 @@ window.app = window.app || {};
   };
 
   // The header wraps differently per width and language, so its height is measured, not hand-matched.
-  app.syncHeader = () => {
+  const syncHeader = () => {
     const header = document.querySelector('header');
     const { style } = document.documentElement;
     style.setProperty('--header-height', `${header.offsetHeight}px`);
     style.setProperty('--header-offset', getComputedStyle(header).position === 'fixed' ? `${header.offsetHeight}px` : '0px');
     // The step line depends on the header height and the viewport, so it is rebuilt with them.
-    app.trackSteps();
+    trackSteps();
   };
 
   app.watchHeader = () => {
-    app.syncHeader();
-    window.addEventListener('resize', app.syncHeader);
-    document.fonts.ready.then(app.syncHeader);
+    syncHeader();
+    window.addEventListener('resize', syncHeader);
+    document.fonts.ready.then(syncHeader);
   };
 
   const checkEnd = () => {
@@ -95,7 +95,7 @@ window.app = window.app || {};
     const before = section && section.getBoundingClientRect();
     const progress = section && (line - before.top) / before.height;
     const restore = () => {
-      app.syncHeader();
+      syncHeader();
       if (!section) return;
       const after = section.getBoundingClientRect();
       window.scrollBy(0, after.top + progress * after.height - line);

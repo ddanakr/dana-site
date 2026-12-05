@@ -376,7 +376,7 @@ nav ul { display: flex; flex-wrap: wrap; gap: var(--space-s); padding: 4px 0; }
 .rail-progress i { position: absolute; inset: 0; background: var(--accent); transform: scaleY(0); transform-origin: top; }
 .rail-body { min-width: 0; }
 .rail-eyebrow { color: var(--text-muted); font: 400 12px var(--font-mono); letter-spacing: 0.14em; text-transform: uppercase; }
-.rail-eyebrow::before { content: counter(section, decimal-leading-zero) ' — '; content: counter(section, decimal-leading-zero) ' — ' / ''; }
+.rail-eyebrow::before { content: counter(section, decimal-leading-zero) ' — '; }
 .rail-body h2 { margin: var(--space-m) 0 var(--space-l); }
 .count { display: flex; align-items: baseline; gap: var(--space-s); color: transparent; font: 800 clamp(56px, 5.6vw, 92px)/1 var(--font-display); -webkit-text-stroke: 1.5px var(--accent-text); }
 .count small { color: var(--text-muted); font: 400 14px var(--font-mono); letter-spacing: 0.14em; -webkit-text-stroke: 0; }
@@ -516,15 +516,22 @@ code { margin-left: 4px; color: var(--text-muted); font: 400 12px var(--font-mon
 
 @media (max-width: 900px) {
   .section { grid-template-columns: minmax(0, 1fr); }
-  .rail { position: static; }
-  .rail--steps { min-height: 0; }
-  .rail-progress, .meter { display: none; }
   .rail-body h2 { margin-bottom: 0; }
 }
 
+@media (max-width: 900px), (max-height: 500px) {
+  .rail { position: static; }
+  .rail--steps { min-height: 0; }
+  .rail-progress, .meter { display: none; }
+}
+
+@media (max-width: 600px), (max-height: 500px) {
+  .langs button { padding: 7px 8px; letter-spacing: 0.04em; }
+}
+
+/* The dropdown breakpoint must match NARROW_SCREEN in menu.js. */
 @media (max-width: 600px) {
   .top { gap: var(--space-s); padding: 12px 12px var(--space-s); }
-  .langs button { padding: 7px 8px; letter-spacing: 0.04em; }
   .menu-toggle {
     display: block;
     padding: 9px 11px;
@@ -547,8 +554,4 @@ code { margin-left: 4px; color: var(--text-muted); font: 400 12px var(--font-mon
   body { padding-right: var(--pinned-column); }
   .top { position: absolute; padding-right: var(--pinned-column); }
   .langs { position: fixed; top: var(--space-s); right: 6px; flex-direction: column; margin: 0; border-radius: 20px; background: var(--bg); }
-  .langs button { padding: 7px 8px; letter-spacing: 0.04em; }
-  .rail { position: static; }
-  .rail--steps { min-height: 0; }
-  .rail-progress, .meter { display: none; }
 }
