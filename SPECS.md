@@ -203,7 +203,7 @@ Deliberately omitted: owner photo, phone, address, date of birth, ID numbers, gr
 
 ## 7. Architecture
 
-One static page. Files: `index.html`, `style.css`, `fonts/`, `main.js` (state: welcome → intro → site), `i18n.js`, `translations.js`, `intro.js`, `scroll.js`, `effects.js`, `menu.js`, `audio.js`, `eggs.js`. Libraries from CDN: GSAP + ScrollTrigger 3.12.5 (cdnjs), Lenis 1.1.13 (jsDelivr). UML sources: `docs/uml-sequence.mmd`, `docs/uml-state.mmd`.
+One static page. Files: `index.html`, `style.css`, `fonts/`, `main.js` (state: welcome → intro → site), `i18n.js`, `translations.js`, `intro.js`, `scroll.js`, `effects.js`, `menu.js`, `audio.js`, `eggs.js`. Libraries from CDN: GSAP + ScrollTrigger 3.12.5 (cdnjs), Lenis 1.1.13 (jsDelivr), exact URLs with integrity hashes, placed after the site's own scripts; motion is prepared on `DOMContentLoaded` and only if they loaded. UML sources: `docs/uml-sequence.mmd`, `docs/uml-state.mmd`.
 
 ## 8. Design decisions
 
@@ -216,6 +216,7 @@ One static page. Files: `index.html`, `style.css`, `fonts/`, `main.js` (state: w
 | DD-05 | Contact by links only | Contact form; form service | FR-10, NFR-07, NFR-09 |
 | DD-06 | Fira family, self-hosted | Syne, Space Grotesk, JetBrains Mono | NFR-08, NFR-03 |
 | DD-07 | Section colours via one CSS custom property and a scroll trigger | Separate stylesheets per colour | FR-11, FR-13, NFR-03 |
+| DD-08 | Card reveals use an opaque curtain panel that shrinks by `transform`; the rim-light colour changes by crossfading two orb sets with `opacity` | `clip-path` curtains; animating the colour of one gradient | FR-11, NFR-05 |
 
 ## 9. Assets and licences
 
@@ -227,6 +228,6 @@ One static page. Files: `index.html`, `style.css`, `fonts/`, `main.js` (state: w
 | A-04 | Grain, rim light, spotlight | Original CSS and SVG filters | Author's work |
 | A-05 | Music | Synthesized in the browser | Author's work |
 | A-06 | Fira fonts | Mozilla / Carrois | SIL OFL 1.1 |
-| A-07 | GSAP + ScrollTrigger 3.12.5 | GreenSock, cdnjs | GSAP Standard License |
-| A-08 | Lenis 1.1.13 | jsDelivr | MIT |
+| A-07 | GSAP + ScrollTrigger 3.12.5 (`cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js` and `ScrollTrigger.min.js`) | GreenSock, cdnjs; loaded with `defer` and Subresource Integrity (sha384) | GSAP Standard License |
+| A-08 | Lenis 1.1.13 (`cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js`) | jsDelivr; loaded with `defer` and Subresource Integrity (sha384) | MIT |
 | A-11 | Soundtrack hint link | External link to a video uploaded by Nickelodeon Deutschland on YouTube; not hosted, embedded or downloaded | Third-party content, linked only |

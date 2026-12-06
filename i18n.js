@@ -17,5 +17,7 @@ window.app = window.app || {};
     document.querySelectorAll('[data-lang]').forEach((button) => {
       button.setAttribute('aria-pressed', String(button.dataset.lang === lang));
     });
+    // Motion code rebuilds what it split or hid, because the texts above were just replaced.
+    document.dispatchEvent(new CustomEvent('langchange'));
   };
 })(window.app, window.TRANSLATIONS);

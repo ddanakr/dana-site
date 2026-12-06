@@ -6,6 +6,15 @@
   <title>Dana Kairat</title>
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="style.css">
+  <link rel="preload" href="fonts/firasansec-800-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/firasansec-800-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/firasansec-800-cyrillic-ext.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/firasans-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/firasans-400-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/firasans-400-cyrillic-ext.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/firamono-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/firamono-400-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/firamono-400-cyrillic-ext.woff2" as="font" type="font/woff2" crossorigin>
   <script src="translations.js" defer></script>
   <script src="i18n.js" defer></script>
   <script src="scroll.js" defer></script>
@@ -13,8 +22,16 @@
   <script src="intro.js" defer></script>
   <script src="menu.js" defer></script>
   <script src="main.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" integrity="sha384-g4NTh/Iv5PPU4xPyhEWqPcwtNXOvdaDI8LLnyYfyNZOjKJeYQyjzQ9X5275eBjpt" crossorigin="anonymous" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" integrity="sha384-Z3REaz79l2IaAZqJsSABtTbhjgOUYyV3p90XNnAPCSHg3EMTz1fouunq9WZRtj3d" crossorigin="anonymous" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" integrity="sha384-B2WBjDzEjJpYvhmi2UyEn7rektqkf5suS6sNoyyrf0EBAwBHdkiXxIlU0V5Ru2ed" crossorigin="anonymous" defer></script>
 </head>
 <body class="lock">
+  <div id="rim" aria-hidden="true">
+    <div class="rim-set"><i class="orb o1"></i><i class="orb o2"></i><i class="orb o3"></i></div>
+    <div class="rim-set"><i class="orb o1"></i><i class="orb o2"></i><i class="orb o3"></i></div>
+  </div>
+  <div id="grain" aria-hidden="true"></div>
   <div id="welcome" class="welcome" role="dialog" aria-modal="true" aria-labelledby="welcome-title">
     <div class="welcome-inner">
       <p id="welcome-title" class="welcome-title" data-i="welcome_title"></p>
@@ -156,7 +173,7 @@
         <div class="rail-progress" aria-hidden="true"><i></i></div>
         <div class="rail-body">
           <p class="rail-eyebrow" aria-hidden="true" data-i="nav1"></p>
-          <h2 id="h-education" data-i="nav1"></h2>
+          <h2 id="h-education" data-i="nav1" data-words></h2>
           <div class="meter" aria-hidden="true">
             <p class="count"><span class="count-now"></span><small class="count-all"></small></p>
             <p class="step-label"><span data-i="edu_uni_short"></span><span data-i="edu_school" hidden></span><span data-i="edu_courses_label" hidden></span></p>
@@ -216,7 +233,7 @@
     <section id="projects" class="section section--wide accent-purple" data-section aria-labelledby="h-projects">
       <div class="band" aria-hidden="true"></div>
       <div class="rail">
-        <h2 id="h-projects" data-i="nav2"></h2>
+        <h2 id="h-projects" data-i="nav2" data-words></h2>
       </div>
       <div class="projects">
         <article class="card tile tile--mma">
@@ -286,7 +303,7 @@
         <div class="rail-progress" aria-hidden="true"><i></i></div>
         <div class="rail-body">
           <p class="rail-eyebrow" aria-hidden="true" data-i="nav3"></p>
-          <h2 id="h-experience" data-i="nav3"></h2>
+          <h2 id="h-experience" data-i="nav3" data-words></h2>
           <div class="meter" aria-hidden="true">
             <p class="count"><span class="count-now"></span><small class="count-all"></small></p>
             <p class="step-label"><span data-i="exp_hack_title"></span><span data-i="exp_intern_org" hidden></span><span data-i="exp_course_title" hidden></span></p>
@@ -327,7 +344,7 @@
         <div class="rail-progress" aria-hidden="true"><i></i></div>
         <div class="rail-body">
           <p class="rail-eyebrow" aria-hidden="true" data-i="nav4"></p>
-          <h2 id="h-beyond" data-i="nav4"></h2>
+          <h2 id="h-beyond" data-i="nav4" data-words></h2>
           <div class="meter" aria-hidden="true">
             <p class="count"><span class="count-now"></span><small class="count-all"></small></p>
             <p class="step-label"><span data-i="beyond_hobbies_label"></span><span data-i="beyond_plans_label" hidden></span></p>
@@ -358,7 +375,7 @@
 
   <footer class="end accent-orange">
     <div class="band" aria-hidden="true"></div>
-    <h2><span class="visually-hidden" data-i="contact_h"></span> <span data-i="contact_hello"></span></h2>
+    <h2><span class="visually-hidden" data-i="contact_h"></span> <span data-i="contact_hello" data-words></span></h2>
     <ul class="contacts" role="list">
       <li><a class="button" href="https://github.com/ddanakr" target="_blank" rel="noopener"><span data-i="contact_github"></span> <span class="visually-hidden" data-i="new_tab"></span><svg aria-hidden="true"><use href="#arrow"/></svg></a></li>
       <li><a class="button" href="https://www.linkedin.com/in/dana-kairat/" target="_blank" rel="noopener"><span data-i="contact_linkedin"></span> <span class="visually-hidden" data-i="new_tab"></span><svg aria-hidden="true"><use href="#arrow"/></svg></a></li>
