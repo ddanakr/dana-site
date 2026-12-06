@@ -88,7 +88,7 @@
         <circle cx="1190" cy="250" r="190" fill="url(#moon-glow)"/><circle cx="1190" cy="250" r="52" fill="#e8f0ff"/><circle cx="1174" cy="238" r="12" fill="#b9c6e6" opacity=".5"/><circle cx="1208" cy="268" r="8" fill="#b9c6e6" opacity=".45"/>
         <g id="horizon-far" opacity=".95"></g><rect x="0" y="420" width="1600" height="480" fill="url(#haze-rose)"/>
         <g id="horizon-mid"></g><rect x="0" y="560" width="1600" height="340" fill="url(#haze-violet)"/><g id="horizon-near"></g>
-        <circle cx="420" cy="170" r="3.5" fill="#ff3b3b"/>
+        <circle id="beacon" cx="420" cy="170" r="3.5" fill="#ff3b3b"/>
         <rect x="0" y="838" width="1600" height="62" fill="#02030a"/><rect x="0" y="834" width="1600" height="5" fill="#0b0f1a"/>
       </svg>
       <canvas id="space" class="layer"></canvas>
@@ -131,16 +131,19 @@
       <svg class="sky" viewBox="0 0 1600 700" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
         <defs>
           <radialGradient id="sky-moon" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#cfe0ff" stop-opacity=".35"/><stop offset="1" stop-color="#cfe0ff" stop-opacity="0"/></radialGradient>
-          <linearGradient id="sky-scrim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#05070b" stop-opacity="0"/><stop offset="1" stop-color="#05070b" stop-opacity=".9"/></linearGradient>
+          <linearGradient id="sky-scrim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#05070b" stop-opacity="0"/><stop offset="1" stop-color="#05070b" stop-opacity=".5"/></linearGradient>
         </defs>
         <circle cx="1240" cy="170" r="230" fill="url(#sky-moon)"/><circle cx="1240" cy="170" r="40" fill="#e6eeff" opacity=".9"/>
         <g id="sky-far" opacity=".7"></g><g id="sky-mid" opacity=".8"></g><g id="sky-near"></g>
         <rect x="0" y="560" width="1600" height="140" fill="url(#sky-scrim)"/>
       </svg>
-      <p class="eyebrow" data-i="hero_eyebrow"></p>
-      <h1 id="hero-name" tabindex="-1" data-i="hero_name"></h1>
-      <div class="intro-row">
+      <div class="name-block">
         <span class="scrim" aria-hidden="true"></span>
+        <p class="eyebrow" data-i="hero_eyebrow"></p>
+        <h1 id="hero-name" tabindex="-1" data-i="hero_name"></h1>
+      </div>
+      <div class="intro-row">
+        <span class="scrim scrim--text" aria-hidden="true"></span>
         <p class="role" data-i="hero_role"></p>
         <p class="tagline" data-i="hero_tagline"></p>
       </div>

@@ -2,7 +2,7 @@
 
 Every automated test is named after the requirement IDs it proves (`ID, ID: what is checked`). Tests that run once per language, viewport or section are grouped into one row with their number of variants. Requirement IDs come from `SPECS.md`; an acceptance criterion also lists its user story and the requirements that story covers, so the requirement column can list more IDs than the test name carries; such a requirement is only covered as far as that criterion goes. Run all tests with `npm test`; this file is regenerated from the test names and the last results with `npm run trace`.
 
-Status as of the last run: **146 pass, 0 fail, 0 skipped**. No test name mentions these requirements or acceptance criteria (the feature is not built, it is covered only through the acceptance criteria of its story, or it can only be checked by hand): FR-02, FR-07, FR-08, FR-10, FR-11, FR-12, FR-13, NFR-02, NFR-09, AC-08.1, AC-08.2, AC-09.1, AC-09.2, AC-09.3. The step counter has no requirement of its own and is filed under FR-06 (Education section).
+Status as of the last run: **149 pass, 0 fail, 0 skipped**. No test name mentions these requirements or acceptance criteria (the feature is not built, it is covered only through the acceptance criteria of its story, or it can only be checked by hand): FR-02, FR-07, FR-08, FR-10, FR-11, FR-12, FR-13, NFR-02, NFR-09, AC-08.1, AC-08.2, AC-09.1, AC-09.2, AC-09.3. The step counter has no requirement of its own and is filed under FR-06 (Education section).
 
 | Test name | File | Requirement IDs (FR / NFR / US / AC) | Status |
 | --- | --- | --- | --- |
@@ -91,3 +91,6 @@ Status as of the last run: **146 pass, 0 fail, 0 skipped**. No test name mention
 | FR-05, NFR-10: the hero skyline is inline, decorative, drawn in code and holds no image | tests/welcome-intro.spec.js | FR-05, NFR-10 | pass |
 | NFR-03, AC-07.3: hero text keeps its contrast over the city skyline (12 variants) | tests/welcome-intro.spec.js | NFR-03, NFR-04, US-07, AC-07.3 | pass |
 | AC-01.1, NFR-03: welcome screen text keeps 4.5:1 | tests/welcome-intro.spec.js | FR-01, FR-02, NFR-03, NFR-08, US-01, AC-01.1 | pass |
+| AC-02.1, AC-02.3: when the intro ends, by itself, by Skip or by Esc, nothing of it is left over the site | tests/welcome-intro.spec.js | FR-03, FR-04, NFR-05, US-02, AC-02.1, AC-02.3 | pass |
+| AC-02.3, FR-03: the label, progress bars and Skip button fade out before the light flood reaches the header | tests/welcome-intro.spec.js | FR-03, FR-04, NFR-05, US-02, AC-02.3 | pass |
+| AC-01.1: language rows share one left edge and show no selection box | tests/welcome-intro.spec.js | FR-01, FR-02, NFR-08, US-01, AC-01.1 | pass |

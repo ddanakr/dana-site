@@ -312,7 +312,16 @@ nav ul { display: flex; flex-wrap: wrap; gap: var(--space-s); padding: 4px 0; }
 .eyebrow::before { content: ''; flex: none; width: 22px; height: 1px; background: var(--accent-text); }
 /* Darkens the city behind the small text, so the role and tagline keep 4.5:1 over lit windows. */
 .intro-row { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-s) clamp(18px, 5vw, 80px); align-items: end; margin-top: var(--space-l); }
-.scrim { position: absolute; z-index: -1; inset: -200px -100vw calc(var(--hero-bottom) * -1); background: linear-gradient(rgba(5, 7, 11, 0), rgba(5, 7, 11, 0.9) 200px); pointer-events: none; }
+.scrim { position: absolute; z-index: -1; pointer-events: none; }
+.scrim--text { inset: -140px -100vw calc(var(--hero-bottom) * -1); background: linear-gradient(rgba(5, 7, 11, 0), rgba(5, 7, 11, 0.76) 140px); }
+/* Soft dark gradient behind the eyebrow and the name: opaque to the right edge of the text, then fading out. */
+.name-block { position: relative; align-self: flex-start; }
+.name-block .scrim {
+  inset: -80px -160px -80px -100vw;
+  background: linear-gradient(to right, rgba(5, 7, 11, 0.8) calc(100% - 160px), rgba(5, 7, 11, 0));
+  -webkit-mask-image: linear-gradient(transparent, #000 80px, #000 calc(100% - 80px), transparent);
+  mask-image: linear-gradient(transparent, #000 80px, #000 calc(100% - 80px), transparent);
+}
 .role { color: var(--accent-text); font-size: clamp(20px, 2vw, 28px); font-weight: 600; line-height: 1.25; }
 .tagline { max-width: 32em; color: var(--text-soft); font-size: clamp(16px, 1.4vw, 19px); }
 .scroll-cue { display: none; }
@@ -583,11 +592,11 @@ code { margin-left: 4px; color: var(--text-muted); font: 400 12px var(--font-mon
 }
 .welcome-langs button:last-child { border-bottom: 1px solid var(--line); }
 .welcome-langs button::after { content: ''; position: absolute; inset: auto 0 0; height: 2px; background: var(--accent); transform: scaleX(0); transform-origin: left; transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1); }
-.welcome-langs button:focus-visible { outline-offset: -3px; }
-.welcome-langs .big { font: 800 clamp(38px, 6.5vw, 88px)/1 var(--font-display); text-transform: uppercase; transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1); }
+.welcome-langs button:focus-visible { outline: none; }
+.welcome-langs button:focus-visible .big { outline: 2px solid var(--accent-text); outline-offset: 6px; }
+.welcome-langs .big { font: 800 clamp(38px, 6.5vw, 88px)/1 var(--font-display); text-transform: uppercase; }
 .welcome-langs .code { color: var(--text-muted); font: 400 12px var(--font-mono); letter-spacing: 0.2em; text-transform: uppercase; }
 .welcome-langs .dot { width: 12px; height: 12px; align-self: center; transform-origin: left center; box-shadow: 0 0 18px var(--accent); transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1); }
-.welcome-langs button:hover .big, .welcome-langs button:focus-visible .big { transform: translateX(18px); }
 .welcome-langs button:hover .dot, .welcome-langs button:focus-visible .dot { transform: scale(1.8); }
 .welcome-langs button:hover::after, .welcome-langs button:focus-visible::after { transform: scaleX(1); }
 .welcome-music { display: flex; align-items: center; gap: 14px; margin-top: clamp(22px, 5vh, 48px); }
@@ -624,6 +633,7 @@ code { margin-left: 4px; color: var(--text-muted); font: 400 12px var(--font-mon
   backdrop-filter: blur(6px);
 }
 .intro-skip:hover { border-color: var(--emerald); }
+.intro.masking { -webkit-mask-image: radial-gradient(circle at 50% 50%, transparent var(--r, 0px), #000 calc(var(--r, 0px) + 2px)); mask-image: radial-gradient(circle at 50% 50%, transparent var(--r, 0px), #000 calc(var(--r, 0px) + 2px)); }
 .ring {
   position: fixed;
   top: 50%;
@@ -631,7 +641,7 @@ code { margin-left: 4px; color: var(--text-muted); font: 400 12px var(--font-mon
   z-index: 115;
   border-radius: 50%;
   pointer-events: none;
-  transform: translate(-50%, -50%) scale(0.001);
+  transform: translate(-50%, -50%);
   box-shadow: 0 0 0 2px rgba(46, 230, 166, 0.9), 0 0 50px 14px rgba(46, 230, 166, 0.55), 0 0 160px 60px rgba(46, 230, 166, 0.22), inset 0 0 60px 10px rgba(46, 230, 166, 0.35);
 }
 

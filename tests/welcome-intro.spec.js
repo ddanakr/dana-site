@@ -305,3 +305,49 @@ test('AC-01.1, NFR-03: welcome screen text keeps 4.5:1', async ({ page }) => {
     expect(contrastRatio(rgb(color), background), `${selector}: ${color} on rgb(${background})`).toBeGreaterThanOrEqual(4.5);
   }
 });
+
+test('AC-02.1, AC-02.3: when the intro ends, by itself, by Skip or by Esc, nothing of it is left over the site', async ({ page }) => {
+  const leftovers = () => page.evaluate(() => ({
+    elements: document.querySelectorAll('#intro, #ring, .intro-name, .intro-steps, .intro-skip, canvas').length,
+    logoOnTop: Boolean(document.elementFromPoint(60, 36)?.closest('header')),
+  }));
+  await startIntro(page);
+  await page.locator('#intro-skip').click();
+  await expect(page.locator('#intro')).toHaveCount(0, { timeout: 1500 });
+  expect(await leftovers()).toEqual({ elements: 0, logoOnTop: true });
+
+  await startIntro(page, 'ru');
+  await page.keyboard.press('Escape');
+  await expect(page.locator('#intro')).toHaveCount(0, { timeout: 1500 });
+  expect(await leftovers()).toEqual({ elements: 0, logoOnTop: true });
+
+  await startIntro(page, 'kk');
+  await expect(page.locator('#intro')).toHaveCount(0, { timeout: 8000 });
+  expect(await leftovers()).toEqual({ elements: 0, logoOnTop: true });
+});
+
+test('AC-02.3, FR-03: the label, progress bars and Skip button fade out before the light flood reaches the header', async ({ page }) => {
+  await openWelcome(page);
+  const opacities = (t) => page.evaluate((time) => {
+    window.app.test.render(time);
+    return ['.intro-name', '.intro-foot'].map((selector) => Number(getComputedStyle(document.querySelector(selector)).opacity));
+  }, t);
+  expect(await opacities(1)).toEqual([1, 1]);
+  expect(await opacities(4.5)).toEqual([0, 0]);
+  expect(await opacities(5)).toEqual([0, 0]);
+});
+
+test('AC-01.1: language rows share one left edge and show no selection box', async ({ page }) => {
+  await openWelcome(page);
+  const left = (selector) => page.locator(selector).evaluateAll((nodes) => nodes.map((node) => Math.round(node.getBoundingClientRect().left)));
+  const labels = await left('#welcome .big');
+  expect(new Set(labels).size).toBe(1);
+  expect(await left('#welcome .dot').then((dots) => new Set(dots).size)).toBe(1);
+
+  for (const lang of LANGS) {
+    await page.locator(`[data-pick="${lang}"]`).focus();
+    expect(await page.locator(`[data-pick="${lang}"]`).evaluate((node) => getComputedStyle(node).outlineStyle)).toBe('none');
+    expect(await page.locator(`[data-pick="${lang}"] .big`).evaluate((node) => getComputedStyle(node).outlineWidth)).toBe('2px');
+  }
+  expect(await left('#welcome .big')).toEqual(labels);
+});

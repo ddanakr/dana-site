@@ -37,13 +37,15 @@ window.app = window.app || {};
   const holeGlow = document.getElementById('hole-glow');
   const holeHalo = document.getElementById('hole-halo');
   const rays = document.getElementById('rays');
+  const beacon = document.getElementById('beacon');
+  const hud = [intro.querySelector('.intro-name'), intro.querySelector('.intro-foot')];
 
   let width = 0;
   let height = 0;
   let ratio = 1;
   let stars = [];
   let nebula = null;
-  let planetTexture = null;
+  let moonTexture = null;
   let prepared = false;
   let frame = 0;
   let startedAt = 0;
@@ -164,36 +166,48 @@ window.app = window.app || {};
     }
   };
 
-  // Cloud texture that scrolls across the blue planet; tiles horizontally.
-  const buildPlanetTexture = () => {
+  // Maria and craters of the blue moon; transparent, so the sphere shading shows through.
+  const buildMoonTexture = () => {
     const n = 768;
-    planetTexture = document.createElement('canvas');
-    planetTexture.width = n;
-    planetTexture.height = n;
-    const c = planetTexture.getContext('2d');
+    moonTexture = document.createElement('canvas');
+    moonTexture.width = n;
+    moonTexture.height = n;
+    const c = moonTexture.getContext('2d');
     const next = app.random(31);
-    c.fillStyle = 'rgba(30,70,200,1)';
-    c.fillRect(0, 0, n, n);
-    const blob = (color, alpha, radius, sx, sy) => {
+    for (let i = 0; i < 9; i += 1) {
       const x = next() * n;
       const y = next() * n;
+      const radius = n * (0.1 + next() * 0.12);
       const gradient = c.createRadialGradient(0, 0, 0, 0, 0, radius);
-      gradient.addColorStop(0, `rgba(${color},${alpha})`);
-      gradient.addColorStop(0.6, `rgba(${color},${alpha * 0.45})`);
-      gradient.addColorStop(1, `rgba(${color},0)`);
-      for (let ox = -n; ox <= n; ox += n) {
-        c.save();
-        c.translate(x + ox, y);
-        c.rotate(next() * 3.14);
-        c.scale(sx, sy);
-        c.fillStyle = gradient;
-        c.fillRect(-radius, -radius, radius * 2, radius * 2);
-        c.restore();
-      }
-    };
-    for (let i = 0; i < 22; i += 1) blob('4,10,46', 0.55, n * (0.06 + next() * 0.13), 1 + next() * 1.8, 0.45 + next() * 0.5);
-    for (let j = 0; j < 46; j += 1) blob('232,240,255', 0.26, n * (0.04 + next() * 0.1), 1.2 + next() * 2.4, 0.25 + next() * 0.3);
-    for (let k = 0; k < 18; k += 1) blob('120,170,255', 0.3, n * (0.05 + next() * 0.1), 1 + next() * 2, 0.4 + next() * 0.4);
+      gradient.addColorStop(0, 'rgba(18,34,104,.4)');
+      gradient.addColorStop(0.7, 'rgba(18,34,104,.22)');
+      gradient.addColorStop(1, 'rgba(18,34,104,0)');
+      c.save();
+      c.translate(x, y);
+      c.rotate(next() * 3.14);
+      c.scale(1 + next() * 0.8, 0.6 + next() * 0.4);
+      c.fillStyle = gradient;
+      c.fillRect(-radius, -radius, radius * 2, radius * 2);
+      c.restore();
+    }
+    for (let k = 0; k < 90; k += 1) {
+      const x = next() * n;
+      const y = next() * n;
+      const radius = n * (0.006 + next() * next() * 0.05);
+      c.fillStyle = 'rgba(10,22,80,.2)';
+      c.beginPath();
+      c.arc(x, y, radius, 0, TWO_PI);
+      c.fill();
+      c.lineWidth = Math.max(1, radius * 0.22);
+      c.strokeStyle = 'rgba(4,10,48,.35)';
+      c.beginPath();
+      c.arc(x, y, radius, 0.15 * Math.PI, 0.85 * Math.PI);
+      c.stroke();
+      c.strokeStyle = 'rgba(225,238,255,.3)';
+      c.beginPath();
+      c.arc(x, y, radius, 1.15 * Math.PI, 1.85 * Math.PI);
+      c.stroke();
+    }
   };
 
   const size = () => {
@@ -203,11 +217,7 @@ window.app = window.app || {};
     height = Math.round(window.innerHeight * ratio);
     space.height = height;
     buildNebula();
-    buildPlanetTexture();
-    // The flood ring is as large as the flood at its end and only scaled afterwards.
-    const diameter = Math.hypot(window.innerWidth, window.innerHeight) * 0.62 * 2;
-    ring.style.width = `${diameter}px`;
-    ring.style.height = `${diameter}px`;
+    buildMoonTexture();
   };
 
   // ---- planets and space ----
@@ -306,56 +316,45 @@ window.app = window.app || {};
     context.restore();
   };
 
-  const bluePlanet = (cx, cy, r, t, alpha) => {
+  // The blue planet is a solid moon: lit from the upper left, soft terminator, maria, craters, thin rim light.
+  const blueMoon = (cx, cy, r, t, alpha) => {
     if (r < 1 || alpha <= 0.01) return;
     context.save();
     context.globalAlpha = alpha;
-    const glow = context.createRadialGradient(cx, cy, r * 0.8, cx, cy, r * 1.9);
-    glow.addColorStop(0, 'rgba(90,140,255,.55)');
-    glow.addColorStop(0.4, 'rgba(70,90,230,.2)');
-    glow.addColorStop(1, 'rgba(40,50,200,0)');
-    context.fillStyle = glow;
-    context.globalCompositeOperation = 'lighter';
-    circle(cx, cy, r * 1.9);
+    const halo = context.createRadialGradient(cx, cy, r * 0.98, cx, cy, r * 1.25);
+    halo.addColorStop(0, 'rgba(120,160,255,.18)');
+    halo.addColorStop(1, 'rgba(120,160,255,0)');
+    context.fillStyle = halo;
+    circle(cx, cy, r * 1.25);
     context.fill();
-    context.globalCompositeOperation = 'source-over';
     context.save();
     circle(cx, cy, r);
     context.clip();
-    const body = context.createRadialGradient(cx - r * 0.28, cy - r * 0.32, r * 0.04, cx, cy, r * 1.05);
-    body.addColorStop(0, '#e8f1ff');
-    body.addColorStop(0.3, '#6f9dff');
-    body.addColorStop(0.62, '#2a52c4');
-    body.addColorStop(1, '#050c26');
+    const body = context.createRadialGradient(cx - r * 0.35, cy - r * 0.4, r * 0.05, cx, cy, r * 1.15);
+    body.addColorStop(0, '#dbe7ff');
+    body.addColorStop(0.35, '#8fb0ee');
+    body.addColorStop(0.7, '#3b5fb4');
+    body.addColorStop(1, '#0b1a48');
     context.fillStyle = body;
     context.fillRect(cx - r, cy - r, r * 2, r * 2);
-    const spin = t * 0.045;
-    context.globalAlpha = alpha * 0.92;
-    const textureSize = r * 2.9;
-    const shift = Math.sin(spin * 6) * r * 0.3;
-    context.drawImage(planetTexture, cx - textureSize / 2 + shift, cy - textureSize / 2, textureSize, textureSize);
-    context.globalAlpha = alpha;
-    const spot = context.createRadialGradient(cx + r * 0.15, cy - r * 0.28, 0, cx + r * 0.15, cy - r * 0.28, r * 0.55);
-    spot.addColorStop(0, 'rgba(255,226,250,.75)');
-    spot.addColorStop(1, 'rgba(255,226,250,0)');
-    context.fillStyle = spot;
-    context.fillRect(cx - r, cy - r, r * 2, r * 2);
-    context.globalCompositeOperation = 'source-over';
-    const limb = context.createRadialGradient(cx, cy, r * 0.55, cx, cy, r);
-    limb.addColorStop(0, 'rgba(0,0,10,0)');
-    limb.addColorStop(1, 'rgba(0,0,12,.55)');
-    context.fillStyle = limb;
+    const textureSize = r * 2.4;
+    const shift = Math.sin(t * 0.27) * r * 0.12;
+    context.drawImage(moonTexture, cx - textureSize / 2 + shift, cy - textureSize / 2, textureSize, textureSize);
+    const shade = context.createRadialGradient(cx - r * 0.45, cy - r * 0.5, r * 0.35, cx - r * 0.2, cy - r * 0.2, r * 1.45);
+    shade.addColorStop(0, 'rgba(2,6,24,0)');
+    shade.addColorStop(0.55, 'rgba(2,6,24,.25)');
+    shade.addColorStop(1, 'rgba(2,6,24,.9)');
+    context.fillStyle = shade;
     context.fillRect(cx - r, cy - r, r * 2, r * 2);
     context.restore();
-    context.globalCompositeOperation = 'lighter';
-    const rim = context.createRadialGradient(cx, cy, r * 0.86, cx, cy, r * 1.04);
-    rim.addColorStop(0, 'rgba(120,170,255,0)');
-    rim.addColorStop(0.78, 'rgba(150,195,255,.4)');
-    rim.addColorStop(0.94, 'rgba(215,232,255,.75)');
+    const rim = context.createLinearGradient(cx - r, cy - r, cx + r, cy + r);
+    rim.addColorStop(0, 'rgba(215,232,255,.85)');
+    rim.addColorStop(0.5, 'rgba(150,190,255,.25)');
     rim.addColorStop(1, 'rgba(150,190,255,0)');
-    context.fillStyle = rim;
-    circle(cx, cy, r * 1.04);
-    context.fill();
+    context.strokeStyle = rim;
+    context.lineWidth = Math.max(1, r * 0.012);
+    circle(cx, cy, r * 0.995);
+    context.stroke();
     context.restore();
   };
 
@@ -449,7 +448,7 @@ window.app = window.app || {};
     if (arrive > 0) {
       const grown = u * (0.02 + 0.3 * easeOut(arrive));
       const falling = u * (0.32 + 2.9 * easeIn(fall));
-      bluePlanet(cx, cy, fall > 0 ? falling : grown, t, clamp(arrive * 2, 0, 1));
+      blueMoon(cx, cy, fall > 0 ? falling : grown, t, clamp(arrive * 2, 0, 1));
     }
 
     // Flashes at the start and end of the jump and as the planet is entered.
@@ -487,9 +486,8 @@ window.app = window.app || {};
     // The street seen from above slides in, zooms to the manhole, and the lid opens.
     const zoom = easeInOut(segment(t, 3.78, 4.6));
     street.style.visibility = t < 3.3 ? 'hidden' : 'visible';
-    // The street breathes between 40% and 100% brightness. The prototype applied the beacon's blink to the
-    // whole street by mistake; it is kept on purpose to match the approved look, and the beacon stays still.
-    streetPlane.setAttribute('opacity', (0.4 + 0.6 * Math.abs(Math.sin(t * 5))).toFixed(2));
+    // Only the small red light on the horizon blinks.
+    beacon.setAttribute('opacity', (0.4 + 0.6 * Math.abs(Math.sin(t * 5))).toFixed(2));
     street.style.transform = `translateY(${(1 - tilt) * 100}%) scale(${(1 + 3.6 * zoom * zoom).toFixed(4)})`;
     const lift = easeOut(segment(t, 3.95, 4.45));
     const squash = 0.4 + 0.6 * easeInOut(segment(t, 3.8, 4.55));
@@ -499,12 +497,18 @@ window.app = window.app || {};
     holeHalo.setAttribute('opacity', (lift * 0.9).toFixed(3));
     rays.setAttribute('opacity', (lift * (0.8 + 0.2 * Math.sin(t * 9))).toFixed(3));
 
-    // Light floods out of the hole: an emerald ring grows while the intro fades into the hero.
+    // Light floods out of the hole: a circular mask opens onto the hero (the one place a mask is animated).
+    // The label, progress bars and Skip button are gone before the flood starts, so nothing is left over the header.
     const flood = segment(t, 4.45, DURATION);
-    ring.hidden = flood <= 0;
-    ring.style.transform = `translate(-50%, -50%) scale(${Math.max(easeInOut(flood), 0.001).toFixed(4)})`;
+    const radius = easeInOut(flood) * Math.hypot(window.innerWidth, window.innerHeight) * 0.62;
+    const hudAlpha = (1 - segment(t, 4.3, 4.5)).toFixed(3);
+    hud.forEach((element) => { element.style.opacity = hudAlpha; });
+    intro.classList.toggle('masking', flood > 0);
+    if (flood > 0) intro.style.setProperty('--r', `${radius.toFixed(1)}px`);
+    ring.hidden = radius <= 2;
+    ring.style.width = `${(radius * 2).toFixed(1)}px`;
+    ring.style.height = ring.style.width;
     ring.style.opacity = (1 - smooth(segment(flood, 0.55, 1))).toFixed(3);
-    intro.style.opacity = (1 - smooth(segment(flood, 0.25, 0.95))).toFixed(3);
 
     stepFills.forEach((fill, i) => {
       fill.style.transform = `scaleX(${clamp((t / DURATION) * 4 - i, 0, 1)})`;
