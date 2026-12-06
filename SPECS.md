@@ -22,7 +22,7 @@ A single-author portfolio in three languages (KK, RU, EN) with a cinematic intro
 | FR-10 | A footer shows GitHub, LinkedIn and email as links; the email link opens the visitor's mail client. | M |
 | FR-11 | Each of the four sections has its own accent colour and the light colour of the page changes smoothly while scrolling between them. | S |
 | FR-12 | Background music is available through a switch, is off by default and never starts without a click. | S |
-| FR-13 | Hidden interactions: keys 1–4 switch the accent colour, three clicks on the footer manhole reveal a hidden message, a Stealth mode switch disables animation and grain. | C |
+| FR-13 | Hidden interactions: keys 1–4 switch the accent light colour, three clicks on the footer manhole reveal a hidden message, a Stealth mode switch disables animation and grain. | C |
 | FR-14 | Navigation links scroll to sections and the current section is highlighted in the header. | S |
 | FR-15 | The welcome screen shows a short hint with an external link to a third-party soundtrack video; the link opens in a new tab and the site embeds no player. | C |
 
@@ -34,7 +34,7 @@ A single-author portfolio in three languages (KK, RU, EN) with a cinematic intro
 | NFR-02 | Performance | LCP under 2.5 s and layout shift under 0.1 on throttled Fast 4G. | Lighthouse mobile |
 | NFR-03 | Accessibility | Body text contrast at least 4.5:1, large text at least 3:1 on every section background. | Contrast audit per accent |
 | NFR-04 | Accessibility | Every interactive element is keyboard-reachable with a visible focus ring; meaningful images and icons have text alternatives. | Keyboard pass, Lighthouse accessibility ≥ 90 |
-| NFR-05 | Accessibility | With `prefers-reduced-motion` the intro, smooth scroll, parallax and sound are off. | OS setting test |
+| NFR-05 | Accessibility | With `prefers-reduced-motion` the intro, smooth scroll and parallax are off; sound never starts without an explicit click. | OS setting test |
 | NFR-06 | Compatibility | Current Chrome, Firefox, Safari and Edge; 360–1920 px width without horizontal scrolling. | Manual pass at 360, 768, 1280, 1920 px |
 | NFR-07 | Security and privacy | HTTPS, no analytics or trackers, no visitor data stored, only items classified Public are published. | Network review, content inventory |
 | NFR-08 | Internationalisation | KK, RU and EN render with full glyph coverage (ә ғ қ ң ө ұ ү һ і); no text outside the dictionary. | Visual check in three languages, code search |
@@ -194,10 +194,12 @@ Beyond code & Next:
 Other content:
 
 - C-23 Welcome-screen hint (link `https://youtu.be/LNXDORibqkE`, no tracking parameters): EN "Best with headphones. Want the 2012 series intro theme in the background? Open it in a new tab and mute the site music." Link label "Open on YouTube". RU "Лучше в наушниках. Хотите на фоне заставку сериала 2012 года? Откройте её в новой вкладке и отключите музыку сайта." Label "Открыть на YouTube". KK "Құлаққаппен жақсы. Фонда 2012 жылғы сериалдың басты әуені болсын ба? Оны жаңа қойындыда ашып, сайт музыкасын өшіріңіз." Label "YouTube-та ашу".
+- C-24 Privacy statement (footer, near the contacts, key `privacy`): EN "Privacy: this site sets no cookies, uses no analytics and stores no data about visitors. External links open services with their own privacy policies." RU "Приватность: сайт не использует cookies и аналитику и не хранит данные посетителей. Внешние ссылки ведут на сервисы со своими правилами конфиденциальности." KK "Құпиялық: сайт cookie мен аналитиканы пайдаланбайды және келушілер туралы деректерді сақтамайды. Сыртқы сілтемелер жеке құпиялық саясаты бар сервистерге бағыттайды."
+- FR-13 texts (keys `music_on`, `music_off`, `manhole_label`, `manhole_message`, `stealth_label`): music state EN on/off, RU вкл/выкл, KK қосулы/өшірулі; manhole label EN "Manhole cover", RU "Люк", KK "Люк"; message EN "You found the hidden way down. Thanks for looking this closely.", RU "Вы нашли тайный ход. Спасибо, что смотрите так внимательно.", KK "Сіз жасырын жолды таптыңыз. Осылай мұқият қарағаныңызға рахмет."; Stealth mode switch EN "Stealth mode", RU "Режим невидимки", KK "Жасырын режим".
 - C-22 footer heading: EN "Say hello", RU "Давайте на связь", KK "Хабарласайық". Assistive technology also hears "Contact" / "Контакты" / "Байланыс".
 - C-22 Contacts: GitHub `https://github.com/ddanakr`, LinkedIn `https://www.linkedin.com/in/dana-kairat/`, email `qairatdana@gmail.com`.
 
-Translate every text of C-05…C-21 and C-23 into the three languages in `translations.js`, keeping the wording of the entries above.
+Translate every text of C-05…C-21, C-23 and C-24 into the three languages in `translations.js`, keeping the wording of the entries above.
 
 Deliberately omitted: owner photo, phone, address, date of birth, ID numbers, grades, master's plans, RBK IT School, certificate images, teammate names, hackathon case name and result.
 
@@ -226,7 +228,7 @@ One static page. Files: `index.html`, `style.css`, `fonts/`, `main.js` (state: w
 | A-02 | Headband motif and section bands | Original SVG generated by script; no character masks | Author's work |
 | A-03 | Palette | Colours only | Free to use |
 | A-04 | Grain, rim light, spotlight | Original CSS and SVG filters | Author's work |
-| A-05 | Music | Synthesized in the browser | Author's work |
+| A-05 | Music | Original loop synthesized in the browser with the Web Audio API, no samples: boom-bap hip-hop with rap-rock elements, 94 BPM, D minor, swung drums, glide sub bass, scratch fills, brass hits, guitar stabs; off until a click | Author's work |
 | A-06 | Fira fonts | Mozilla / Carrois | SIL OFL 1.1 |
 | A-07 | GSAP + ScrollTrigger 3.12.5 (`cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js` and `ScrollTrigger.min.js`) | GreenSock, cdnjs; loaded with `defer` and Subresource Integrity (sha384) | GSAP Standard License |
 | A-08 | Lenis 1.1.13 (`cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js`) | jsDelivr; loaded with `defer` and Subresource Integrity (sha384) | MIT |

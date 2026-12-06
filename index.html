@@ -21,6 +21,8 @@
   <script src="effects.js" defer></script>
   <script src="intro.js" defer></script>
   <script src="menu.js" defer></script>
+  <script src="audio.js" defer></script>
+  <script src="eggs.js" defer></script>
   <script src="main.js" defer></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" integrity="sha384-g4NTh/Iv5PPU4xPyhEWqPcwtNXOvdaDI8LLnyYfyNZOjKJeYQyjzQ9X5275eBjpt" crossorigin="anonymous" defer></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" integrity="sha384-Z3REaz79l2IaAZqJsSABtTbhjgOUYyV3p90XNnAPCSHg3EMTz1fouunq9WZRtj3d" crossorigin="anonymous" defer></script>
@@ -41,7 +43,7 @@
         <button type="button" class="accent-orange" data-pick="en" lang="en"><i class="dot" aria-hidden="true"></i><span class="big" data-i="lang_en_name"></span><span class="code" aria-hidden="true" data-i="welcome_code_en"></span></button>
       </div>
       <div class="welcome-music">
-        <button type="button" class="switch" role="switch" aria-checked="false" aria-disabled="true" aria-labelledby="welcome-music-label"></button>
+        <button type="button" class="switch" data-music aria-pressed="false" aria-labelledby="welcome-music-label"></button>
         <span id="welcome-music-label" class="welcome-label" data-i="welcome_music"></span>
       </div>
       <div class="welcome-hints">
@@ -132,6 +134,8 @@
       <button type="button" data-lang="ru" lang="ru" aria-pressed="false"><span data-i="lang_ru"></span> <span class="visually-hidden" data-i="lang_ru_name"></span></button>
       <button type="button" data-lang="en" lang="en" aria-pressed="false"><span data-i="lang_en"></span> <span class="visually-hidden" data-i="lang_en_name"></span></button>
     </div>
+    <button type="button" class="music-toggle" data-music aria-pressed="false"><span data-i="welcome_music"></span> <span data-music-state></span></button>
+    <button type="button" class="icon-button stealth-toggle" data-stealth aria-pressed="false" data-i-label="stealth_label" data-i-title="stealth_label"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 12c2.5-5 5-5 7.5 0s5 5 7.5 0c1.2-2.4 2.6-3.4 5-2"/><path d="M4 20 20 4"/></svg></button>
     <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="site-nav" data-i="nav_label"></button>
     <nav id="site-nav" data-i-label="nav_label">
       <ul>
@@ -139,6 +143,7 @@
         <li><a class="pill accent-purple" href="#projects"><span class="dot" aria-hidden="true"></span><span data-i="nav2"></span></a></li>
         <li><a class="pill accent-red" href="#experience"><span class="dot" aria-hidden="true"></span><span data-i="nav3"></span></a></li>
         <li><a class="pill accent-orange" href="#beyond"><span class="dot" aria-hidden="true"></span><span data-i="nav4"></span></a></li>
+        <li class="stealth-menu-item"><button type="button" class="pill stealth-in-menu" data-stealth aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 12c2.5-5 5-5 7.5 0s5 5 7.5 0c1.2-2.4 2.6-3.4 5-2"/><path d="M4 20 20 4"/></svg><span data-i="stealth_label"></span></button></li>
       </ul>
     </nav>
   </header>
@@ -381,6 +386,21 @@
       <li><a class="button" href="https://www.linkedin.com/in/dana-kairat/" target="_blank" rel="noopener"><span data-i="contact_linkedin"></span> <span class="visually-hidden" data-i="new_tab"></span><svg aria-hidden="true"><use href="#arrow"/></svg></a></li>
       <li><a class="button" href="mailto:qairatdana@gmail.com"><span class="visually-hidden" data-i="contact_email"></span> <span data-i="contact_address"></span><svg aria-hidden="true"><use href="#arrow"/></svg></a></li>
     </ul>
+    <div class="manhole-note" role="status"><p hidden data-i="manhole_message"></p></div>
+    <p class="privacy" data-i="privacy"></p>
+    <button type="button" class="manhole" data-i-label="manhole_label">
+        <svg viewBox="0 0 100 100" aria-hidden="true">
+          <defs><radialGradient id="manhole-glow"><stop offset="0.45" stop-color="#2ee6a6" stop-opacity="0.95"/><stop offset="0.75" stop-color="#2ee6a6" stop-opacity="0.45"/><stop offset="1" stop-color="#2ee6a6" stop-opacity="0"/></radialGradient></defs>
+          <circle class="manhole-ring" cx="50" cy="50" r="48"/>
+          <circle class="manhole-hole" cx="50" cy="50" r="38"/>
+          <circle class="manhole-glow" cx="50" cy="50" r="64"/>
+          <g class="manhole-lid">
+            <circle cx="50" cy="50" r="40"/>
+            <circle class="manhole-groove" cx="50" cy="50" r="31"/>
+            <path class="manhole-groove" d="M50 19v62M19 50h62M28 28l44 44M72 28 28 72"/>
+          </g>
+        </svg>
+      </button>
   </footer>
   </div>
 </body>

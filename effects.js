@@ -183,15 +183,14 @@ window.app = window.app || {};
   let rimFront = 0;
   let rimColor = null;
 
-  const accentRgb = (element) => {
-    const hex = getComputedStyle(element).getPropertyValue('--accent').trim().replace('#', '');
+  const hexToRgb = (value) => {
+    const hex = value.trim().replace('#', '');
     return [0, 2, 4].map((i) => parseInt(hex.slice(i, i + 2), 16)).join(',');
   };
 
   // Two sets of orbs crossfade by opacity: the hidden set takes the new colour, then the sets swap.
   // Without motion the colour simply changes.
-  app.setRim = (element) => {
-    const color = accentRgb(element);
+  const applyRim = (color) => {
     if (color === rimColor) return;
     const first = rimColor === null;
     rimColor = color;
@@ -205,6 +204,9 @@ window.app = window.app || {};
     window.gsap.to(rimSets[rimFront], { opacity: 0, duration: RIM_FADE_SECONDS, ease: 'power2.inOut', overwrite: true });
     rimFront = 1 - rimFront;
   };
+
+  app.setRim = (element) => applyRim(hexToRgb(getComputedStyle(element).getPropertyValue('--accent')));
+  app.setRimHex = (hex) => applyRim(hexToRgb(hex));
 
   const driftOrbs = () => {
     [['.o1', -10, 8, 9], ['.o2', 12, -9, 11], ['.o3', -30, 20, 13]].forEach(([selector, xPercent, yPercent, duration]) => {
@@ -222,18 +224,26 @@ window.app = window.app || {};
   };
 
   // Spotlight card borders and magnetic buttons follow the cursor; touch screens get neither.
+  // Rebuilt when Stealth mode is switched off, because stopping it kills the tweens the magnets use.
+  let cards = [];
+  let magnets = [];
+  let pending = 0;
+  let pointer = null;
+  let listening = false;
+
   const followPointer = () => {
-    const cards = [...document.querySelectorAll('.card')];
-    const magnets = [...document.querySelectorAll('.brand, .pill, .button')].map((element) => ({
+    cards = [...document.querySelectorAll('.card')];
+    magnets = [...document.querySelectorAll('.brand, .pill, .button')].map((element) => ({
       element,
       moveX: window.gsap.quickTo(element, 'x', { duration: 0.7, ease: 'power3' }),
       moveY: window.gsap.quickTo(element, 'y', { duration: 0.7, ease: 'power3' }),
     }));
-    let pending = 0;
-    let pointer = null;
+    if (listening) return;
+    listening = true;
 
     const update = () => {
       pending = 0;
+      if (!app.canAnimate()) return;
       cards.forEach((card) => {
         const box = card.getBoundingClientRect();
         if (box.bottom < 0 || box.top > window.innerHeight) return;
@@ -256,7 +266,7 @@ window.app = window.app || {};
 
     document.addEventListener('pointermove', (event) => {
       pointer = event;
-      if (!pending) pending = requestAnimationFrame(update);
+      if (app.canAnimate() && !pending) pending = requestAnimationFrame(update);
     }, { passive: true });
   };
 
@@ -266,6 +276,18 @@ window.app = window.app || {};
     driftOrbs();
     swayTails();
     if (window.matchMedia(FINE_POINTER).matches) followPointer();
+  };
+
+  // Stealth mode: stop every running tween and put the moved elements back.
+  app.stopEffects = () => {
+    if (!window.gsap) return;
+    const moved = window.gsap.utils.toArray('.o1, .o2, .o3, .tails, .brand, .pill, .button');
+    window.gsap.killTweensOf(moved);
+    window.gsap.set(moved, { clearProps: 'transform' });
+    // A colour crossfade cut short must not leave both sets half visible.
+    window.gsap.set(rimSets[rimFront], { opacity: 1 });
+    window.gsap.set(rimSets[1 - rimFront], { opacity: 0 });
+    magnets = [];
   };
 
   app.random = random;

@@ -28,6 +28,7 @@ test('US-07, AC-07.1, NFR-04: Tab reaches skip link, languages, navigation, repo
     '#main',
     '#top',
     'lang:kk', 'lang:ru', 'lang:en',
+    'button', 'button',
     '#education', '#projects', '#experience', '#beyond',
     '#education',
     'https://github.com/ddanakr/mma-analytics-platform',
@@ -36,6 +37,7 @@ test('US-07, AC-07.1, NFR-04: Tab reaches skip link, languages, navigation, repo
     'https://github.com/ddanakr',
     'https://www.linkedin.com/in/dana-kairat/',
     'mailto:qairatdana@gmail.com',
+    'button',
   ]);
   expect(stops.filter((stop) => !stop.outline).map((stop) => stop.name), 'stops without a 2px outline').toEqual([]);
   expect(stops.filter((stop) => !stop.onScreen).map((stop) => stop.name), 'stops scrolled out of sight').toEqual([]);
@@ -123,6 +125,8 @@ const CASES = [
 for (const [section, label, selector] of CASES) {
   test(`NFR-03, AC-07.3: contrast of ${label} is at least 4.5:1 [${section}]`, async ({ page }) => {
     await openSite(page);
+    // The pointer rests where the language button was; it must not hover the element being measured.
+    await page.mouse.move(1, 1);
     const element = page.locator(selector).first();
     const color = await element.evaluate((node) => getComputedStyle(node).color);
     const background = await worstBackground(page, element);

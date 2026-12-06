@@ -41,6 +41,8 @@
   app.trackSections();
   app.watchHeader();
   app.bindMenu();
+  app.bindMusic();
+  app.bindEggs();
 
   document.querySelectorAll('[data-pick]').forEach((button) => {
     button.addEventListener('click', () => choose(button.dataset.pick));
