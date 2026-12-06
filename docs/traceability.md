@@ -1,15 +1,15 @@
 # Test traceability matrix
 
-Every automated test is named after the requirement IDs it proves (`ID, ID: what is checked`). Tests that run once per language, viewport or section are grouped into one row with their number of variants. Requirement IDs come from `SPECS.md`; an acceptance criterion also lists its user story and the requirements that story covers. Run all tests with `npm test`.
+Every automated test is named after the requirement IDs it proves (`ID, ID: what is checked`). Tests that run once per language, viewport or section are grouped into one row with their number of variants. Requirement IDs come from `SPECS.md`; an acceptance criterion also lists its user story and the requirements that story covers, so the requirement column can list more IDs than the test name carries; such a requirement is only covered as far as that criterion goes. Run all tests with `npm test`; this file is regenerated from the test names and the last results with `npm run trace`.
 
-Status as of the last run: **112 pass, 0 fail, 0 known issues**. Not yet covered because the features are not built: welcome screen and intro (FR-01, FR-03, FR-04, US-02), music (FR-12, US-08), hidden interactions (FR-13, US-09), accent colour scrolling (FR-11), the soundtrack link (FR-15), performance numbers (NFR-01, NFR-02). The step counter has no requirement of its own and is filed under FR-06 (Education section). The requirement column is derived from the traceability in `SPECS.md` (an acceptance criterion also lists its user story and the requirements of that story), so it can list more IDs than the test name carries.
+Status as of the last run: **143 pass, 0 fail, 0 skipped**. No test name mentions these requirements or acceptance criteria (the feature is not built, it is covered only through the acceptance criteria of its story, or it can only be checked by hand): FR-02, FR-07, FR-08, FR-10, FR-11, FR-12, FR-13, NFR-02, NFR-09, AC-08.1, AC-08.2, AC-09.1, AC-09.2, AC-09.3. The step counter has no requirement of its own and is filed under FR-06 (Education section).
 
 | Test name | File | Requirement IDs (FR / NFR / US / AC) | Status |
 | --- | --- | --- | --- |
-| US-07, AC-07.1, NFR-04: Tab reaches skip link, languages, navigation, repositories and contacts in order with a visible focus ring | tests/accessibility.spec.js | NFR-04, US-07, AC-07.1 | pass |
+| US-07, AC-07.1, NFR-04: Tab reaches skip link, languages, navigation, repositories and contacts in order with a visible focus ring | tests/accessibility.spec.js | NFR-03, NFR-04, US-07, AC-07.1 | pass |
 | NFR-04: the skip link is hidden until focused, then moves focus to the main content | tests/accessibility.spec.js | NFR-04 | pass |
-| AC-07.2: Enter and Space switch the language | tests/accessibility.spec.js | NFR-04, US-07, AC-07.2 | pass |
-| AC-07.2: Enter on a navigation link scrolls to its section | tests/accessibility.spec.js | NFR-04, US-07, AC-07.2 | pass |
+| AC-07.2: Enter and Space switch the language | tests/accessibility.spec.js | NFR-03, NFR-04, US-07, AC-07.2 | pass |
+| AC-07.2: Enter on a navigation link scrolls to its section | tests/accessibility.spec.js | NFR-03, NFR-04, US-07, AC-07.2 | pass |
 | NFR-04: icon-only decorations are hidden from assistive technology and links have names | tests/accessibility.spec.js | NFR-04 | pass |
 | NFR-03, AC-07.3: contrast of header navigation pill is at least 4.5:1 | tests/accessibility.spec.js | NFR-03, NFR-04, US-07, AC-07.3 | pass |
 | NFR-03, AC-07.3: contrast of header inactive language is at least 4.5:1 | tests/accessibility.spec.js | NFR-03, NFR-04, US-07, AC-07.3 | pass |
@@ -38,11 +38,11 @@ Status as of the last run: **112 pass, 0 fail, 0 known issues**. Not yet covered
 | AC-03.2, AC-03.3: Education shows university, school and three groups under "Main courses" (3 variants) | tests/content.spec.js | FR-05, FR-06, US-03, AC-03.2, AC-03.3 | pass |
 | AC-04.1: five projects, each with title, description and technologies (3 variants) | tests/content.spec.js | FR-07, US-04, AC-04.1 | pass |
 | AC-05.1: three experience entries, each with title, period and role or result (3 variants) | tests/content.spec.js | FR-08, US-05, AC-05.1 | pass |
-| AC-05.2, AC-06.3: items classified as omitted never appear (3 variants) | tests/content.spec.js | FR-08, FR-10, US-05, US-06, AC-05.2, AC-06.3 | pass |
+| AC-05.2, AC-06.3: items classified as omitted never appear (3 variants) | tests/content.spec.js | FR-08, FR-10, NFR-07, US-05, US-06, AC-05.2, AC-06.3 | pass |
 | AC-05.2: source files contain no omitted items | tests/content.spec.js | FR-08, US-05, AC-05.2 | pass |
 | AC-04.2, AC-04.3: exactly three repository links open in a new tab with noopener; Knee and Billboard have none | tests/content.spec.js | FR-07, US-04, AC-04.2, AC-04.3 | pass |
-| AC-06.1, AC-06.2: footer has an email link and GitHub and LinkedIn links in a new tab | tests/content.spec.js | FR-10, US-06, AC-06.1, AC-06.2 | pass |
-| AC-06.3: no form, input fields, photo or raster image anywhere | tests/content.spec.js | FR-10, US-06, AC-06.3 | pass |
+| AC-06.1, AC-06.2: footer has an email link and GitHub and LinkedIn links in a new tab | tests/content.spec.js | FR-10, NFR-07, US-06, AC-06.1, AC-06.2 | pass |
+| AC-06.3: no form, input fields, photo or raster image anywhere | tests/content.spec.js | FR-10, NFR-07, US-06, AC-06.3 | pass |
 | AC-01.2, NFR-08: choosing kk sets lang, title and every visible text | tests/i18n.spec.js | FR-01, FR-02, NFR-08, US-01, AC-01.2 | pass |
 | AC-01.2, NFR-08: choosing ru sets lang, title and every visible text | tests/i18n.spec.js | FR-01, FR-02, NFR-08, US-01, AC-01.2 | pass |
 | AC-01.2, NFR-08: choosing en sets lang, title and every visible text | tests/i18n.spec.js | FR-01, FR-02, NFR-08, US-01, AC-01.2 | pass |
@@ -55,7 +55,7 @@ Status as of the last run: **112 pass, 0 fail, 0 known issues**. Not yet covered
 | NFR-08: Kazakh letters are covered by the self-hosted fonts | tests/i18n.spec.js | NFR-08 | pass |
 | AC-03.1, FR-05: name and role are visible without scrolling (12 variants) | tests/layout.spec.js | FR-05, FR-06, US-03, AC-03.1 | pass |
 | NFR-06: no horizontal scroll (15 variants) | tests/layout.spec.js | NFR-06 | pass |
-| AC-01.3: switching language keeps the current section in view (4 variants) | tests/navigation.spec.js | FR-01, FR-02, US-01, AC-01.3 | pass |
+| AC-01.3: switching language keeps the current section in view (4 variants) | tests/navigation.spec.js | FR-01, FR-02, NFR-08, US-01, AC-01.3 | pass |
 | FR-14: clicking the header link scrolls to the section and marks it current (4 variants) | tests/navigation.spec.js | FR-14 | pass |
 | FR-14: no link is marked current on the hero | tests/navigation.spec.js | FR-14 | pass |
 | FR-14: the link of the section at the end of the page stays current | tests/navigation.spec.js | FR-14 | pass |
@@ -70,3 +70,24 @@ Status as of the last run: **112 pass, 0 fail, 0 known issues**. Not yet covered
 | NFR-04: the Sections button is named in every language | tests/navigation.spec.js | NFR-04 | pass |
 | NFR-07: only the site and the allowed CDNs are requested; no cookies or storage | tests/privacy.spec.js | NFR-07 | pass |
 | NFR-07: the page loads without console errors or warnings | tests/privacy.spec.js | NFR-07 | pass |
+| AC-01.1, FR-01: on load only the welcome screen is visible and interactive | tests/welcome-intro.spec.js | FR-01, FR-02, NFR-08, US-01, AC-01.1 | pass |
+| AC-01.1, NFR-07: the welcome screen stores nothing and is shown again on every load | tests/welcome-intro.spec.js | FR-01, FR-02, NFR-07, NFR-08, US-01, AC-01.1 | pass |
+| AC-01.2, FR-01: choosing kk on the welcome screen sets lang, text and the intro skip label | tests/welcome-intro.spec.js | FR-01, FR-02, NFR-08, US-01, AC-01.2 | pass |
+| AC-01.2, FR-01: choosing ru on the welcome screen sets lang, text and the intro skip label | tests/welcome-intro.spec.js | FR-01, FR-02, NFR-08, US-01, AC-01.2 | pass |
+| AC-01.2, FR-01: choosing en on the welcome screen sets lang, text and the intro skip label | tests/welcome-intro.spec.js | FR-01, FR-02, NFR-08, US-01, AC-01.2 | pass |
+| AC-01.2, AC-07.2: Enter and Space choose a language on the welcome screen | tests/welcome-intro.spec.js | FR-01, FR-02, NFR-03, NFR-04, NFR-08, US-01, US-07, AC-01.2, AC-07.2 | pass |
+| AC-02.1, FR-04: the Skip button ends the intro and shows the hero within 1 second | tests/welcome-intro.spec.js | FR-03, FR-04, NFR-05, US-02, AC-02.1 | pass |
+| AC-02.1, FR-04: Esc ends the intro and shows the hero within 1 second | tests/welcome-intro.spec.js | FR-03, FR-04, NFR-05, US-02, AC-02.1 | pass |
+| AC-02.1: the intro is page-locked while it plays | tests/welcome-intro.spec.js | FR-03, FR-04, NFR-05, US-02, AC-02.1 | pass |
+| AC-02.2, NFR-05, FR-04: with reduced motion no intro plays and the hero appears at once | tests/welcome-intro.spec.js | FR-03, FR-04, NFR-05, US-02, AC-02.2 | pass |
+| AC-02.3, FR-03: the intro ends on its own after about 5 seconds, shows the hero and enables scrolling | tests/welcome-intro.spec.js | FR-03, FR-04, NFR-05, US-02, AC-02.3 | pass |
+| FR-03, NFR-10: the test hook draws frames from code only and is absent without ?test | tests/welcome-intro.spec.js | FR-03, NFR-10 | pass |
+| NFR-01, NFR-10: the welcome screen and intro load under 1.5 MB with no raster image or media | tests/welcome-intro.spec.js | NFR-01, NFR-10 | pass |
+| FR-03, NFR-07: welcome, intro and skip log no console errors or warnings | tests/welcome-intro.spec.js | FR-03, NFR-07 | pass |
+| AC-08.3, FR-15: the welcome screen shows the approved hint texts, each with one plain link | tests/welcome-intro.spec.js | FR-12, FR-15, US-08, AC-08.3 | pass |
+| AC-08.3, FR-15: nothing from YouTube is embedded or requested before the click; the click opens a new tab | tests/welcome-intro.spec.js | FR-12, FR-15, US-08, AC-08.3 | pass |
+| AC-08.3, FR-15: the music switch on the welcome screen is visual only and stays off | tests/welcome-intro.spec.js | FR-12, FR-15, US-08, AC-08.3 | pass |
+| FR-09: Beyond code & Next shows the hobbies and the plans (3 variants) | tests/welcome-intro.spec.js | FR-09 | pass |
+| FR-05, NFR-10: the hero skyline is inline, decorative, drawn in code and holds no image | tests/welcome-intro.spec.js | FR-05, NFR-10 | pass |
+| NFR-03, AC-07.3: hero text keeps its contrast over the city skyline (9 variants) | tests/welcome-intro.spec.js | NFR-03, NFR-04, US-07, AC-07.3 | pass |
+| AC-01.1, NFR-03: welcome screen text keeps 4.5:1 | tests/welcome-intro.spec.js | FR-01, FR-02, NFR-03, NFR-08, US-01, AC-01.1 | pass |

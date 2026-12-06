@@ -31,14 +31,14 @@ fonts/              self-hosted Fira fonts
 main.js             boot and application state (welcome, intro, site)
 i18n.js             setLang(), lang attribute, document title
 translations.js     KK / RU / EN dictionary
-intro.js            intro scene and skip handling
+intro.js            intro scene (canvas and SVG, one render(t) per frame), skip and Esc handling
 scroll.js           current section, header height, step counter, position on language switch; later smooth scroll, reveals, section colours
 menu.js             "Sections" dropdown on narrow screens
-effects.js          section bands, grain, rim light, spotlight borders, magnetic buttons
+effects.js          section bands, city skyline generator (hero and intro), later grain, rim light, spotlight borders, magnetic buttons
 audio.js            synthesized music loop
 eggs.js             hidden interactions
 docs/               UML sources (Mermaid), design notes and the test traceability matrix
-tests/              Playwright end-to-end tests (never deployed)
+tests/              Playwright end-to-end tests and the traceability script (never deployed)
 package.json        test tooling only (@playwright/test)
 playwright.config.js  test runner settings
 prototype/          approved visual prototype, reference only
@@ -69,7 +69,7 @@ npx playwright install chromium
 npm test
 ```
 
-`npm run test:headed` runs the same tests in a visible browser. Every test is named after the requirement IDs it proves; `docs/traceability.md` maps tests to requirements. The tests are not part of the deployment.
+`npm run test:headed` runs the same tests in a visible browser. Opening the page with `?test` exposes `app.test.render(t)` and `app.test.finish()`, which draw one intro frame and end the intro; without that flag the hook does not exist. `npm run trace` regenerates `docs/traceability.md` from the test names and the last results (run `npm test` first). Every test is named after the requirement IDs it proves; `docs/traceability.md` maps tests to requirements. The tests are not part of the deployment.
 
 ## Deploy to InfinityFree
 
