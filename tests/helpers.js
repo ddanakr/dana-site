@@ -20,10 +20,22 @@ const DICTIONARY = loadDictionary();
 
 const settle = (page) => page.evaluate(() => document.fonts.ready.then(() => undefined));
 
-const openSite = async (page, lang = 'en') => {
-  await page.goto('/');
+// Opens the page and stops at the welcome screen. `?test` also exposes app.test, the intro frame hook.
+const openWelcome = async (page) => {
+  await page.goto('/?test');
   await settle(page);
-  if (lang !== 'en') await setLanguage(page, lang);
+};
+
+const waitForSite = (page) => expect.poll(() => page.evaluate(() => document.getElementById('site').inert)).toBe(false);
+
+// Opens the site past the welcome screen. Reduced motion skips the intro, so content tests start at once.
+const openSite = async (page, lang = 'en') => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await openWelcome(page);
+  await page.locator(`[data-pick="${lang}"]`).click();
+  await waitForSite(page);
+  await expect(page.locator('html')).toHaveAttribute('lang', lang);
+  await settle(page);
 };
 
 const setLanguage = async (page, lang) => {
@@ -31,6 +43,15 @@ const setLanguage = async (page, lang) => {
   await expect(page.locator('html')).toHaveAttribute('lang', lang);
   await settle(page);
 };
+
+// After the intro, focus sits on the main heading. A keyboard pass of the whole page starts at the top again.
+const restartTabOrder = (page) => page.evaluate(() => {
+  const start = document.createElement('div');
+  start.tabIndex = -1;
+  document.body.prepend(start);
+  start.focus();
+  start.remove();
+});
 
 const scrollToSection = (page, id) => page.evaluate((target) => document.getElementById(target).scrollIntoView({ block: 'start' }), id);
 
@@ -99,5 +120,5 @@ const worstBackground = async (page, locator) => {
 };
 
 module.exports = {
-  DICTIONARY, LANGS, SECTIONS, readSource, openSite, setLanguage, scrollToSection, currentSection, expectCurrentSection, rgb, contrastRatio, worstBackground,
+  DICTIONARY, LANGS, SECTIONS, readSource, openWelcome, waitForSite, openSite, restartTabOrder, setLanguage, scrollToSection, currentSection, expectCurrentSection, rgb, contrastRatio, worstBackground,
 };

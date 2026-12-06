@@ -1,5 +1,5 @@
 const { test, expect } = require('@playwright/test');
-const { openSite, rgb, contrastRatio, worstBackground } = require('./helpers');
+const { openSite, restartTabOrder, rgb, contrastRatio, worstBackground } = require('./helpers');
 
 test.use({ viewport: { width: 1280, height: 800 } });
 
@@ -15,6 +15,7 @@ const describeFocus = (element) => {
 
 test('US-07, AC-07.1, NFR-04: Tab reaches skip link, languages, navigation, repositories and contacts in order with a visible focus ring', async ({ page }) => {
   await openSite(page);
+  await restartTabOrder(page);
   const stops = [];
   for (let i = 0; i < 30; i += 1) {
     await page.keyboard.press('Tab');
@@ -42,6 +43,7 @@ test('US-07, AC-07.1, NFR-04: Tab reaches skip link, languages, navigation, repo
 
 test('NFR-04: the skip link is hidden until focused, then moves focus to the main content', async ({ page }) => {
   await openSite(page);
+  await restartTabOrder(page);
   const skip = page.locator('.skip-link');
   expect((await skip.boundingBox()).y + (await skip.boundingBox()).height).toBeLessThanOrEqual(0);
 
@@ -80,7 +82,7 @@ test('NFR-04: icon-only decorations are hidden from assistive technology and lin
   await openSite(page);
   await expect(page.locator('svg:not([aria-hidden="true"], [aria-hidden="true"] svg)')).toHaveCount(0);
   const unnamed = await page.evaluate(() => [...document.querySelectorAll('a, button')]
-    .filter((element) => !element.textContent.trim() && !element.getAttribute('aria-label'))
+    .filter((element) => !element.textContent.trim() && !element.getAttribute('aria-label') && !element.getAttribute('aria-labelledby'))
     .map((element) => element.outerHTML.slice(0, 80)));
   expect(unnamed).toEqual([]);
   await expect(page.locator('h1')).toHaveCount(1);

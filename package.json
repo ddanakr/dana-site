@@ -4,7 +4,8 @@
   "description": "End-to-end tests for the static site. Not deployed.",
   "scripts": {
     "test": "playwright test",
-    "test:headed": "playwright test --headed"
+    "test:headed": "playwright test --headed",
+    "trace": "node tests/trace.js"
   },
   "devDependencies": {
     "@playwright/test": "^1.49.0"

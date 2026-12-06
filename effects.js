@@ -101,4 +101,77 @@ window.app = window.app || {};
       band.append(cloth(index + 1), knot(index + 1));
     });
   };
+
+  // Original night city: rows of seeded rectangles with lit windows, neon signs and rooftop details.
+  // Windows sit on a regular grid strictly inside each building, centred, with equal margins and pitch.
+  // The numbers are hand-tuned artwork from the approved prototype; every visit and both the intro and
+  // the hero draw the same buildings.
+  const WINDOW_COLORS = ['#ffd59a', '#ffcf8a', '#9fd0ff', '#ffe9c4'];
+  const NEON_COLORS = ['#2B6CB0', '#9a7bff', '#ff4d5d', '#ff9a3d'];
+  const DETAIL_PROBABILITY = 0.38;
+  const SIDE_MARGIN = 8;
+  const TOP_MARGIN = 14;
+  const BOTTOM_MARGIN = 12;
+
+  const box = (x, y, width, height, attributes) => create('rect', {
+    x: x.toFixed(1), y: y.toFixed(1), width: width.toFixed(1), height: height.toFixed(1), ...attributes,
+  });
+
+  const grid = (start, length, size, pitch) => {
+    const count = Math.max(0, Math.floor((length - size) / pitch) + 1);
+    const offset = start + (length - ((count - 1) * pitch + size)) / 2;
+    return Array.from({ length: count }, (_, i) => Math.round(offset + i * pitch));
+  };
+
+  app.skyline = (group, o) => {
+    const next = random(o.seed);
+    const parts = [];
+    let x = -30;
+    while (x < o.width + 40) {
+      const width = o.wmin + next() * (o.wmax - o.wmin);
+      const height = o.hmin + next() * (o.hmax - o.hmin);
+      const top = o.base - height;
+      parts.push(box(x, top, width, (o.bottom || o.base + 4) - top, { fill: o.fill }));
+      if (o.neon && next() < o.neon) {
+        const color = NEON_COLORS[(next() * 4) | 0];
+        const nx = x + SIDE_MARGIN + 5 + next() * (width - 2 * SIDE_MARGIN - 13);
+        const ny = top + 22 + next() * (height * 0.5);
+        const nh = 14 + next() * 26;
+        parts.push(box(nx - 5, ny - 4, 13, nh + 8, { fill: color, opacity: 0.16 }), box(nx, ny, 3, nh, { fill: color, opacity: 0.95 }));
+      }
+      if (o.rim) parts.push(box(x, top, width, 1.6, { class: 'rim', opacity: 0.7 }));
+      if (o.detail && next() < DETAIL_PROBABILITY) {
+        if (next() < 0.5) {
+          parts.push(box(x + width * 0.45, top - o.detail * 1.6, 1.6, o.detail * 1.6, { fill: o.fill }));
+        } else {
+          parts.push(box(x + width * 0.2, top - o.detail, width * 0.3, o.detail, { fill: o.fill }), box(x + width * 0.22, top - o.detail - 6, width * 0.26, 6, { fill: o.fill }));
+        }
+      }
+      const columns = grid(x + SIDE_MARGIN, width - 2 * SIDE_MARGIN, o.windowWidth, o.columnStep);
+      const rows = grid(top + TOP_MARGIN, o.base - BOTTOM_MARGIN - (top + TOP_MARGIN), o.windowHeight, o.rowStep);
+      rows.forEach((wy) => {
+        columns.forEach((wx) => {
+          if (next() < o.lit) {
+            const fill = WINDOW_COLORS[(next() * WINDOW_COLORS.length) | 0];
+            parts.push(box(wx, wy, o.windowWidth, o.windowHeight, { fill, opacity: (0.25 + next() * 0.6).toFixed(2) }));
+          }
+        });
+      });
+      x += width + next() * o.gap;
+    }
+    group.replaceChildren(...parts);
+  };
+
+  const HERO_LAYERS = [
+    ['sky-far', { seed: 41, width: 1600, bottom: 700, base: 560, hmin: 60, hmax: 190, wmin: 34, wmax: 80, gap: 8, fill: '#0f1838', lit: 0.08, rowStep: 16, columnStep: 13, windowWidth: 3, windowHeight: 5 }],
+    ['sky-mid', { seed: 51, width: 1600, bottom: 700, base: 640, hmin: 90, hmax: 260, wmin: 50, wmax: 110, gap: 5, neon: 0.2, fill: '#0a1029', lit: 0.14, rowStep: 20, columnStep: 16, windowWidth: 4, windowHeight: 7, detail: 14 }],
+    ['sky-near', { seed: 61, width: 1600, bottom: 700, base: 720, hmin: 120, hmax: 330, wmin: 64, wmax: 140, gap: 10, neon: 0.28, fill: '#04060c', lit: 0.2, rowStep: 24, columnStep: 20, windowWidth: 5, windowHeight: 8, detail: 20, rim: true }],
+  ];
+
+  app.drawHeroSkyline = () => {
+    HERO_LAYERS.forEach(([id, options]) => app.skyline(document.getElementById(id), options));
+  };
+
+  app.random = random;
+  app.svgNode = create;
 })(window.app);

@@ -23,7 +23,7 @@ A static trilingual (KK, RU, EN) personal website for Dana Kairat, deployed to I
 - Colours: blue `#2B6CB0` (Education), purple `#6B46C1` (Projects), red `#C53030` (Experience), orange `#DD6B20` (Beyond). Use lightened tints for text so contrast stays at 4.5:1 or better.
 - Fonts: Fira Sans (body), Fira Sans Extra Condensed (headings), Fira Mono (tags). Do not replace them; they cover all Kazakh letters.
 - JavaScript: ES2020, no frameworks, small single-purpose modules (see the structure in `README.md`), no globals except the translation dictionary and one app object. No `eval`, no `innerHTML` with untrusted strings.
-- CSS: custom properties for colour and spacing; animate only `transform` and `opacity`.
+- CSS: custom properties for colour and spacing; animate only `transform` and `opacity`. Only the intro reveal may animate a mask (under one second); everything else animates transform and opacity.
 - Accessibility: semantic landmarks, one `h1`, visible focus ring, keyboard access for every control, `aria-label` on icon-only buttons, `lang` attribute updated on language change, `prefers-reduced-motion` turns off the intro, smooth scroll, parallax and sound.
 - Performance budget: first screen under 1.5 MB transferred, no video, no raster images in the intro.
 - Music is **off by default** and starts only after a click.

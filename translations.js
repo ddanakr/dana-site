@@ -7,6 +7,10 @@ window.TRANSLATIONS = (() => {
     lang_kk_name: 'Қазақша',
     lang_ru_name: 'Русский',
     lang_en_name: 'English',
+    welcome_title: 'Dana Kairat — Choose language · Тілді таңдаңыз · Выберите язык',
+    welcome_code_kk: 'KK',
+    welcome_code_ru: 'RU',
+    welcome_code_en: 'EN',
 
     course_csci1103: 'Principles of Programming I',
     course_csci1204: 'Principles of Programming II',
@@ -73,6 +77,10 @@ window.TRANSLATIONS = (() => {
     nav_label: 'Sections',
     lang_label: 'Language',
     new_tab: '(opens in a new tab)',
+    welcome_music: 'Music',
+    intro_skip: 'Skip intro',
+    hint_text: 'Best with headphones. Want the 2012 series intro theme in the background? Open it in a new tab and mute the site music.',
+    hint_link: 'Open on YouTube',
 
     hero_name: 'Dana Kairat',
     hero_eyebrow: 'Information Systems — KBTU · 2024–2028',
@@ -135,6 +143,10 @@ window.TRANSLATIONS = (() => {
     nav_label: 'Разделы',
     lang_label: 'Язык',
     new_tab: '(откроется в новой вкладке)',
+    welcome_music: 'Музыка',
+    intro_skip: 'Пропустить',
+    hint_text: 'Лучше в наушниках. Хотите на фоне заставку сериала 2012 года? Откройте её в новой вкладке и отключите музыку сайта.',
+    hint_link: 'Открыть на YouTube',
 
     hero_name: 'Дана Кайрат',
     hero_eyebrow: 'Информационные системы — КБТУ · 2024–2028',
@@ -197,6 +209,10 @@ window.TRANSLATIONS = (() => {
     nav_label: 'Бөлімдер',
     lang_label: 'Тіл',
     new_tab: '(жаңа қойындыда ашылады)',
+    welcome_music: 'Музыка',
+    intro_skip: 'Өткізіп жіберу',
+    hint_text: 'Құлаққаппен жақсы. Фонда 2012 жылғы сериалдың басты әуені болсын ба? Оны жаңа қойындыда ашып, сайт музыкасын өшіріңіз.',
+    hint_link: 'YouTube-та ашу',
 
     hero_name: 'Дана Кайрат',
     hero_eyebrow: 'Ақпараттық жүйелер — ҚБТУ · 2024–2028',
