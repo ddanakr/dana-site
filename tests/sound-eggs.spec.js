@@ -173,6 +173,20 @@ test('AC-09.1: the keys are ignored with modifier keys and inside text fields', 
   await page.evaluate(() => document.getElementById('probe').remove());
 });
 
+test('AC-09.1: the keys are ignored while focus is on a control and while Stealth mode is on', async ({ page }) => {
+  await openSite(page);
+  await page.keyboard.press('3');
+  await expect.poll(() => frontRimColor(page)).toBe(RIM[3]);
+  await page.locator('[data-lang="en"]').focus();
+  await page.keyboard.press('2');
+  expect(await frontRimColor(page)).toBe(RIM[3]);
+  await page.evaluate(() => document.getElementById('hero-name').focus());
+  await stealthSwitch(page).click();
+  await page.evaluate(() => document.getElementById('hero-name').focus());
+  await page.keyboard.press('2');
+  expect(await frontRimColor(page)).toBe(RIM[3]);
+});
+
 test('AC-09.1: the keys do nothing on the welcome screen', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await openWelcome(page);

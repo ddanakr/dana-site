@@ -5,7 +5,8 @@ window.app = window.app || {};
 ((app) => {
   const ACCENTS = { 1: '#2B6CB0', 2: '#6B46C1', 3: '#C53030', 4: '#DD6B20' };
   const MANHOLE_CLICKS = 3;
-  const TEXT_FIELDS = 'input, textarea, select, [contenteditable]';
+  // The keys act only when focus is on the page itself, never on a control or a text field (WCAG 2.1.4).
+  const CONTROLS = 'input, textarea, select, [contenteditable], button, a, summary, [role]';
   const REPOSITORY = 'https://github.com/ddanakr';
 
   const bindKeys = () => {
@@ -13,7 +14,7 @@ window.app = window.app || {};
     document.addEventListener('keydown', (event) => {
       const accent = ACCENTS[event.key];
       const modified = event.ctrlKey || event.metaKey || event.altKey || event.shiftKey;
-      if (!accent || modified || event.repeat || site.inert || event.target.closest(TEXT_FIELDS)) return;
+      if (!accent || modified || event.repeat || site.inert || app.stealth || event.target.closest(CONTROLS)) return;
       app.setRimHex(accent);
     });
   };

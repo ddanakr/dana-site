@@ -2,7 +2,7 @@
 
 Every automated test is named after the requirement IDs it proves (`ID, ID: what is checked`). Tests that run once per language, viewport or section are grouped into one row with their number of variants. Requirement IDs come from `SPECS.md`; an acceptance criterion also lists its user story and the requirements that story covers, so the requirement column can list more IDs than the test name carries; such a requirement is only covered as far as that criterion goes. Run all tests with `npm test`; this file is regenerated from the test names and the last results with `npm run trace`.
 
-Status as of the last run: **199 pass, 0 fail, 0 skipped**. No test name mentions these requirements or acceptance criteria (the feature is not built, it is covered only through the acceptance criteria of its story, or it can only be checked by hand): FR-02, FR-07, FR-08, FR-10, NFR-09. The step counter has no requirement of its own and is filed under FR-06 (Education section).
+Status as of the last run: **200 pass, 0 fail, 0 skipped**. No test name mentions these requirements or acceptance criteria (the feature is not built, it is covered only through the acceptance criteria of its story, or it can only be checked by hand): FR-02, FR-07, FR-08, FR-10, NFR-09. The step counter has no requirement of its own and is filed under FR-06 (Education section).
 
 | Test name | File | Requirement IDs (FR / NFR / US / AC) | Status |
 | --- | --- | --- | --- |
@@ -98,6 +98,7 @@ Status as of the last run: **199 pass, 0 fail, 0 skipped**. No test name mention
 | AC-07.2: the header music and Stealth buttons and the manhole are in the tab order and show focus | tests/sound-eggs.spec.js | NFR-03, NFR-04, US-07, AC-07.2 | pass |
 | AC-09.1: keys 1 to 4 set the rim light to blue, purple, red and orange | tests/sound-eggs.spec.js | FR-13, US-09, AC-09.1 | pass |
 | AC-09.1: the keys are ignored with modifier keys and inside text fields | tests/sound-eggs.spec.js | FR-13, US-09, AC-09.1 | pass |
+| AC-09.1: the keys are ignored while focus is on a control and while Stealth mode is on | tests/sound-eggs.spec.js | FR-13, US-09, AC-09.1 | pass |
 | AC-09.1: the keys do nothing on the welcome screen | tests/sound-eggs.spec.js | FR-13, US-09, AC-09.1 | pass |
 | AC-09.2: three clicks on the manhole button open it and show the message | tests/sound-eggs.spec.js | FR-13, US-09, AC-09.2 | pass |
 | AC-09.2: the hidden message and the manhole label are shown in the current language (3 variants) | tests/sound-eggs.spec.js | FR-13, US-09, AC-09.2 | pass |
