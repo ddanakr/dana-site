@@ -47,11 +47,13 @@ test('NFR-04: the skip link is hidden until focused, then moves focus to the mai
   await openSite(page);
   await restartTabOrder(page);
   const skip = page.locator('.skip-link');
-  expect((await skip.boundingBox()).y + (await skip.boundingBox()).height).toBeLessThanOrEqual(0);
+  await expect(skip).not.toBeFocused();
+  const hidden = await skip.evaluate((element) => ({ box: element.getBoundingClientRect().width * element.getBoundingClientRect().height, clip: getComputedStyle(element).clipPath }));
+  expect(hidden).toEqual({ box: 1, clip: 'inset(50%)' });
 
   await page.keyboard.press('Tab');
   await expect(skip).toBeFocused();
-  expect((await skip.boundingBox()).y).toBeGreaterThanOrEqual(0);
+  expect((await skip.boundingBox()).width).toBeGreaterThan(40);
   await page.keyboard.press('Enter');
   await expect(page.locator('main')).toBeFocused();
 });

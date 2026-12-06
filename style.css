@@ -247,14 +247,19 @@ h4 { color: var(--accent-text); font-size: 20px; font-weight: 600; letter-spacin
   top: var(--space-s);
   left: var(--space-s);
   z-index: 3;
-  padding: var(--space-s) var(--space-m);
+  padding: 0;
   border-radius: 8px;
   background: var(--text);
   color: var(--bg);
   font-weight: 600;
-  transform: translateY(-200%);
+  /* Visually hidden until keyboard focus; clipped, not just moved off screen, so no browser can show it. */
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
-.skip-link:focus { transform: none; }
+.skip-link:focus-visible { width: auto; height: auto; padding: var(--space-s) var(--space-m); overflow: visible; clip-path: none; }
 
 .top {
   position: fixed;
@@ -264,7 +269,7 @@ h4 { color: var(--accent-text); font-size: 20px; font-weight: 600; letter-spacin
   flex-wrap: wrap;
   align-items: center;
   gap: var(--space-s) var(--space-m);
-  padding: var(--space-m) clamp(16px, 3vw, 48px) var(--space-s);
+  padding: calc(var(--space-m) + env(safe-area-inset-top)) max(clamp(16px, 3vw, 48px), env(safe-area-inset-right)) var(--space-s) max(clamp(16px, 3vw, 48px), env(safe-area-inset-left));
   border-bottom: 1px solid var(--line);
   background: var(--bg);
 }
@@ -320,6 +325,9 @@ h4 { color: var(--accent-text); font-size: 20px; font-weight: 600; letter-spacin
   white-space: nowrap;
   cursor: pointer;
 }
+.music-icon { display: none; }
+.music-off-slash { display: none; }
+.music-toggle[aria-pressed='false'] .music-off-slash { display: inline; }
 .music-toggle [data-music-state]::before { content: '· '; }
 .music-toggle:hover { color: var(--text); }
 .music-toggle[aria-pressed='true'] { border-color: var(--emerald); color: var(--emerald); }
@@ -402,6 +410,7 @@ nav ul { display: flex; flex-wrap: wrap; gap: var(--space-s); padding: 4px 0; }
   align-content: start;
   gap: var(--space-l) clamp(24px, 5vw, 90px);
   min-height: 80vh;
+  min-height: 80svh;
   padding: var(--band-clearance) var(--gutter) var(--space-xl);
   background: radial-gradient(60% 520px at 100% 0%, color-mix(in srgb, var(--accent) 22%, transparent), transparent 75%);
   counter-increment: section;
@@ -616,10 +625,23 @@ html.stealth *, html.stealth *::before, html.stealth *::after { animation: none 
 
 /* The dropdown breakpoint must match NARROW_SCREEN in menu.js. */
 @media (max-width: 600px) {
-  .top { gap: var(--space-s); padding: 12px 12px var(--space-s); }
+  /* One compact row on phones: brand, languages, music icon, Sections. */
+  .top {
+    flex-wrap: nowrap;
+    gap: 6px;
+    padding: calc(8px + env(safe-area-inset-top)) max(10px, env(safe-area-inset-right)) 8px max(10px, env(safe-area-inset-left));
+  }
+  .brand { flex: none; gap: 6px; padding: 2px; font-size: 17px; }
+  .brand svg { width: 18px; height: 21px; }
+  .langs { flex: none; padding: 2px; }
+  .langs button { padding: 7px 6px; letter-spacing: 0; }
+  .music-toggle { display: inline-flex; flex: none; align-items: center; justify-content: center; width: 36px; height: 36px; padding: 0; }
+  .music-icon { display: block; width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+  .music-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   .menu-toggle {
     display: block;
-    padding: 9px 11px;
+    flex: none;
+    padding: 9px;
     border: 1px solid var(--line);
     border-radius: 999px;
     background: transparent;
@@ -741,3 +763,22 @@ button[aria-pressed='true'] > .switch::after, .switch[aria-pressed='true']::afte
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; scroll-behavior: auto !important; transition: none !important; }
 }
+
+/* 404 page: the three languages are shown at once, like the welcome screen. */
+.notfound {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: clamp(22px, 6vw, 90px);
+  background:
+    radial-gradient(900px 520px at 70% 10%, rgba(197, 48, 48, 0.28), transparent 70%),
+    radial-gradient(700px 500px at 0% 100%, rgba(107, 70, 193, 0.18), transparent 70%),
+    var(--bg);
+}
+.notfound-title { display: flex; flex-direction: column; margin-bottom: clamp(22px, 5vh, 56px); font: 800 clamp(38px, 8vw, 104px)/1.05 var(--font-display); text-transform: uppercase; }
+.notfound-title span:first-child { color: var(--accent-text); }
+.notfound-links { display: flex; flex-direction: column; gap: var(--space-s); }
+.notfound-links a { align-self: flex-start; color: var(--accent-text); font: 400 clamp(16px, 2vw, 20px)/1.5 var(--font-mono); text-underline-offset: 4px; }
+.notfound-links a:hover { color: var(--text); }

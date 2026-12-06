@@ -22,7 +22,11 @@ http.createServer((request, response) => {
   }
   fs.readFile(file, (error, data) => {
     if (error) {
-      response.writeHead(404).end();
+      // Like the Apache ErrorDocument in .htaccess: unknown paths get 404.html with status 404.
+      fs.readFile(path.join(ROOT, '404.html'), (missing, page) => {
+        response.writeHead(404, { 'Content-Type': TYPES['.html'], 'Cache-Control': 'no-store' });
+        response.end(missing ? undefined : page);
+      });
       return;
     }
     response.writeHead(200, { 'Content-Type': TYPES[path.extname(file)] || 'application/octet-stream', 'Cache-Control': 'no-store' });

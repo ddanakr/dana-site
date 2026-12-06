@@ -140,7 +140,9 @@ window.TRANSLATIONS = (() => {
     manhole_label: 'Manhole cover',
     manhole_message: 'You found the hidden way down. Thanks for looking this closely.',
     stealth_label: 'Stealth mode',
-    privacy: 'Privacy: this site sets no cookies, uses no analytics and stores no data about visitors. External links open services with their own privacy policies.',
+    privacy: 'Privacy: the site itself uses no analytics and stores no data about visitors. The free hosting sets one technical cookie to protect against bots. External links open services with their own privacy policies.',
+    notfound_title: 'Page not found',
+    notfound_home: 'Back to the home page',
   };
 
   const ru = {
@@ -213,7 +215,9 @@ window.TRANSLATIONS = (() => {
     manhole_label: 'Люк',
     manhole_message: 'Вы нашли тайный ход. Спасибо, что смотрите так внимательно.',
     stealth_label: 'Режим невидимки',
-    privacy: 'Приватность: сайт не использует cookies и аналитику и не хранит данные посетителей. Внешние ссылки ведут на сервисы со своими правилами конфиденциальности.',
+    privacy: 'Приватность: сам сайт не использует аналитику и не хранит данные посетителей. Бесплатный хостинг ставит одну техническую cookie для защиты от ботов. Внешние ссылки ведут на сервисы со своими правилами конфиденциальности.',
+    notfound_title: 'Страница не найдена',
+    notfound_home: 'Вернуться на главную',
   };
 
   const kk = {
@@ -286,7 +290,9 @@ window.TRANSLATIONS = (() => {
     manhole_label: 'Люк',
     manhole_message: 'Сіз жасырын жолды таптыңыз. Осылай мұқият қарағаныңызға рахмет.',
     stealth_label: 'Жасырын режим',
-    privacy: 'Құпиялық: сайт cookie мен аналитиканы пайдаланбайды және келушілер туралы деректерді сақтамайды. Сыртқы сілтемелер жеке құпиялық саясаты бар сервистерге бағыттайды.',
+    privacy: 'Құпиялық: сайттың өзі аналитиканы пайдаланбайды және келушілер туралы деректерді сақтамайды. Тегін хостинг боттардан қорғау үшін бір техникалық cookie орнатады. Сыртқы сілтемелер жеке құпиялық саясаты бар сервистерге бағыттайды.',
+    notfound_title: 'Бет табылмады',
+    notfound_home: 'Басты бетке оралу',
   };
 
   return {

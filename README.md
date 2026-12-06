@@ -4,7 +4,7 @@ A static, trilingual (Kazakh, Russian, English) personal website with a cinemati
 
 Built for the Software Engineering course (TSIS 01, "Vibe-Coded Personal Website"). The code was written with Claude Code under the rules in `AGENTS.md`; every change goes through a pull request and a separate PR-reviewer agent.
 
-**Live site:** _add the InfinityFree URL after deployment_
+**Live site:** https://danakairat.freedev.app
 
 ## Features
 
@@ -36,11 +36,15 @@ scroll.js           current section, header height, step counter, position on la
 menu.js             "Sections" dropdown on narrow screens
 effects.js          section bands, city skyline generator (hero and intro), later grain, rim light, spotlight borders, magnetic buttons
 audio.js            synthesized music loop
+notfound.js         404 page texts
+404.html            error page (Apache ErrorDocument)
+.htaccess           Apache rules: error page, charset, https, compression, caching
 eggs.js             hidden interactions
 docs/               UML sources (Mermaid), design notes and the test traceability matrix
-tests/              Playwright end-to-end tests and the traceability script (never deployed)
+tests/              Playwright end-to-end tests, deployed-site checks (tests/live), the traceability and packaging scripts (never deployed)
 package.json        test tooling only (@playwright/test)
 playwright.config.js  test runner settings
+playwright.live.config.js  deployed-site test settings (BASE_URL)
 prototype/          approved visual prototype, reference only
 SPECS.md            requirements, content, design decisions
 AGENTS.md           rules for coding agents
@@ -61,21 +65,23 @@ python3 -m http.server 8000
 
 ## Testing
 
-End-to-end tests use Playwright (Chromium only) and need Node.js 18 or newer. The runner starts its own static server on port 4173.
+End-to-end tests use Playwright (Chromium, plus WebKit with an iPhone 13 profile for the phone header, skip link, welcome screen and music) and need Node.js 18 or newer. The runner starts its own static server on port 4173.
 
 ```bash
 npm install
-npx playwright install chromium
+npx playwright install chromium webkit
 npm test
 ```
 
-`npm run test:headed` runs the same tests in a visible browser. Opening the page with `?test` exposes `app.test.render(t)` and `app.test.finish()`, which draw one intro frame and end the intro; without that flag the hook does not exist. `npm run trace` regenerates `docs/traceability.md` from the test names and the last results (run `npm test` first). Every test is named after the requirement IDs it proves; `docs/traceability.md` maps tests to requirements. The tests are not part of the deployment.
+`npm run test:headed` runs the same tests in a visible browser. Opening the page with `?test` exposes `app.test.render(t)` and `app.test.finish()`, which draw one intro frame and end the intro; without that flag the hook does not exist. `npm run package` builds the upload folder `deploy/`; `npm run test:live` checks the deployed site. `npm run trace` regenerates `docs/traceability.md` from the test names and the last results (run `npm test` first). Every test is named after the requirement IDs it proves; `docs/traceability.md` maps tests to requirements. The tests are not part of the deployment.
 
 ## Deploy to InfinityFree
 
 1. Create a free hosting account and a free subdomain, and enable the free SSL certificate.
-2. Upload only these files and folders to `htdocs`: `index.html`, `style.css`, `main.js`, `i18n.js`, `translations.js`, `intro.js`, `scroll.js`, `effects.js`, `menu.js`, `audio.js`, `eggs.js` and `fonts/`. Do not upload anything else, in particular `.git/`, `.env` files, editor folders, documentation or tooling. Use the online file manager or FTP.
-3. Open the HTTPS address and check all three languages, the intro skip and the footer links.
+2. Upload only these files and folders to `htdocs`: `index.html`, `style.css`, `main.js`, `i18n.js`, `translations.js`, `intro.js`, `scroll.js`, `effects.js`, `menu.js`, `audio.js`, `eggs.js`, `notfound.js`, `404.html`, `.htaccess` and `fonts/`. Do not upload anything else, in particular `.git/`, `.env` files, editor folders, documentation or tooling. Use the online file manager or FTP. `npm run package` copies exactly these files into the git-ignored `deploy/` folder and lists them with sizes; upload the contents of `deploy/`. `.htaccess` is a hidden file (leading dot): enable "show hidden files" in the file manager or use an FTP client that shows dotfiles.
+3. Open the HTTPS address and check all three languages, the intro skip and the footer links; open an unknown path to see the 404 page. `npm run test:live` runs the deployed-site checks against `BASE_URL` (default: the live address).
+
+Notes: InfinityFree's free hosting sends first-time visitors a small browser-check page that sets its own `__test` cookie; the site itself sets no cookies, and the footer privacy text discloses the host's cookie (see NFR-07 and C-24 in `SPECS.md`). The 404 page uses root-absolute paths, so the site must be served from the domain root.
 
 ## Documentation
 

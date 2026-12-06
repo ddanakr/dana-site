@@ -36,7 +36,7 @@ A single-author portfolio in three languages (KK, RU, EN) with a cinematic intro
 | NFR-04 | Accessibility | Every interactive element is keyboard-reachable with a visible focus ring; meaningful images and icons have text alternatives. | Keyboard pass, Lighthouse accessibility ≥ 90 |
 | NFR-05 | Accessibility | With `prefers-reduced-motion` the intro, smooth scroll and parallax are off; sound never starts without an explicit click. | OS setting test |
 | NFR-06 | Compatibility | Current Chrome, Firefox, Safari and Edge; 360–1920 px width without horizontal scrolling. | Manual pass at 360, 768, 1280, 1920 px |
-| NFR-07 | Security and privacy | HTTPS, no analytics or trackers, no visitor data stored, only items classified Public are published. | Network review, content inventory |
+| NFR-07 | Security and privacy | HTTPS, no analytics or trackers, no visitor data stored, only items classified Public are published. The site's own code sets no cookies; InfinityFree's free hosting answers a first visit with a browser-check page that sets one technical `__test` cookie, which the privacy statement (C-24) discloses. | Network review, content inventory |
 | NFR-08 | Internationalisation | KK, RU and EN render with full glyph coverage (ә ғ қ ң ө ұ ү һ і); no text outside the dictionary. | Visual check in three languages, code search |
 | NFR-09 | Maintainability | Plain HTML/CSS/JS, no build step; the site files are uploaded to InfinityFree as they are. | Deployment dry run |
 | NFR-10 | Legal | No copied frames, characters, logos or music from third-party franchises; every asset is original or has a recorded licence. | Asset table below |
@@ -194,18 +194,19 @@ Beyond code & Next:
 Other content:
 
 - C-23 Welcome-screen hint (link `https://youtu.be/LNXDORibqkE`, no tracking parameters): EN "Best with headphones. Want the 2012 series intro theme in the background? Open it in a new tab and mute the site music." Link label "Open on YouTube". RU "Лучше в наушниках. Хотите на фоне заставку сериала 2012 года? Откройте её в новой вкладке и отключите музыку сайта." Label "Открыть на YouTube". KK "Құлаққаппен жақсы. Фонда 2012 жылғы сериалдың басты әуені болсын ба? Оны жаңа қойындыда ашып, сайт музыкасын өшіріңіз." Label "YouTube-та ашу".
-- C-24 Privacy statement (footer, near the contacts, key `privacy`): EN "Privacy: this site sets no cookies, uses no analytics and stores no data about visitors. External links open services with their own privacy policies." RU "Приватность: сайт не использует cookies и аналитику и не хранит данные посетителей. Внешние ссылки ведут на сервисы со своими правилами конфиденциальности." KK "Құпиялық: сайт cookie мен аналитиканы пайдаланбайды және келушілер туралы деректерді сақтамайды. Сыртқы сілтемелер жеке құпиялық саясаты бар сервистерге бағыттайды."
+- C-24 Privacy statement (footer, near the contacts, key `privacy`): EN "Privacy: the site itself uses no analytics and stores no data about visitors. The free hosting sets one technical cookie to protect against bots. External links open services with their own privacy policies." RU "Приватность: сам сайт не использует аналитику и не хранит данные посетителей. Бесплатный хостинг ставит одну техническую cookie для защиты от ботов. Внешние ссылки ведут на сервисы со своими правилами конфиденциальности." KK "Құпиялық: сайттың өзі аналитиканы пайдаланбайды және келушілер туралы деректерді сақтамайды. Тегін хостинг боттардан қорғау үшін бір техникалық cookie орнатады. Сыртқы сілтемелер жеке құпиялық саясаты бар сервистерге бағыттайды."
 - FR-13 texts (keys `music_on`, `music_off`, `manhole_label`, `manhole_message`, `stealth_label`): music state EN on/off, RU вкл/выкл, KK қосулы/өшірулі; manhole label EN "Manhole cover", RU "Люк", KK "Люк"; message EN "You found the hidden way down. Thanks for looking this closely.", RU "Вы нашли тайный ход. Спасибо, что смотрите так внимательно.", KK "Сіз жасырын жолды таптыңыз. Осылай мұқият қарағаныңызға рахмет."; Stealth mode switch EN "Stealth mode", RU "Режим невидимки", KK "Жасырын режим".
+- C-25 404 page (keys `notfound_title`, `notfound_home`; all three languages shown at once, link to `/`): EN "Page not found" / "Back to the home page"; RU "Страница не найдена" / "Вернуться на главную"; KK "Бет табылмады" / "Басты бетке оралу".
 - C-22 footer heading: EN "Say hello", RU "Давайте на связь", KK "Хабарласайық". Assistive technology also hears "Contact" / "Контакты" / "Байланыс".
 - C-22 Contacts: GitHub `https://github.com/ddanakr`, LinkedIn `https://www.linkedin.com/in/dana-kairat/`, email `qairatdana@gmail.com`.
 
-Translate every text of C-05…C-21, C-23 and C-24 into the three languages in `translations.js`, keeping the wording of the entries above.
+Translate every text of C-05…C-21 and C-23…C-25 into the three languages in `translations.js`, keeping the wording of the entries above.
 
 Deliberately omitted: owner photo, phone, address, date of birth, ID numbers, grades, master's plans, RBK IT School, certificate images, teammate names, hackathon case name and result.
 
 ## 7. Architecture
 
-One static page. Files: `index.html`, `style.css`, `fonts/`, `main.js` (state: welcome → intro → site), `i18n.js`, `translations.js`, `intro.js`, `scroll.js`, `effects.js`, `menu.js`, `audio.js`, `eggs.js`. Libraries from CDN: GSAP + ScrollTrigger 3.12.5 (cdnjs), Lenis 1.1.13 (jsDelivr), exact URLs with integrity hashes, placed after the site's own scripts; motion is prepared on `DOMContentLoaded` and only if they loaded. UML sources: `docs/uml-sequence.mmd`, `docs/uml-state.mmd`.
+One static page. Files: `index.html`, `style.css`, `fonts/`, `main.js` (state: welcome → intro → site), `i18n.js`, `translations.js`, `intro.js`, `scroll.js`, `effects.js`, `menu.js`, `audio.js`, `eggs.js`, `notfound.js`, `404.html` (error page, Apache `ErrorDocument`) and `.htaccess` (error page, UTF-8, https redirect, compression, caching; every module block wrapped in `<IfModule>`). Libraries from CDN: GSAP + ScrollTrigger 3.12.5 (cdnjs), Lenis 1.1.13 (jsDelivr), exact URLs with integrity hashes, placed after the site's own scripts; motion is prepared on `DOMContentLoaded` and only if they loaded. UML sources: `docs/uml-sequence.mmd`, `docs/uml-state.mmd`.
 
 ## 8. Design decisions
 
@@ -219,6 +220,8 @@ One static page. Files: `index.html`, `style.css`, `fonts/`, `main.js` (state: w
 | DD-06 | Fira family, self-hosted | Syne, Space Grotesk, JetBrains Mono | NFR-08, NFR-03 |
 | DD-07 | Section colours via one CSS custom property and a scroll trigger | Separate stylesheets per colour | FR-11, FR-13, NFR-03 |
 | DD-08 | Card reveals use an opaque curtain panel that shrinks by `transform`; the rim-light colour changes by crossfading two orb sets with `opacity` | `clip-path` curtains; animating the colour of one gradient | FR-11, NFR-05 |
+
+Defects found in device testing on iOS Safari (fixed in the deployment PR; they refine NFR-04, NFR-06 and FR-12): D-12 the skip link was visible without focus; D-13 the phone header was two rows and not pinned to the top edge; D-14 the music was silent on iOS.
 
 ## 9. Assets and licences
 
