@@ -2,7 +2,7 @@
 
 Every automated test is named after the requirement IDs it proves (`ID, ID: what is checked`). Tests that run once per language, viewport or section are grouped into one row with their number of variants. Requirement IDs come from `SPECS.md`; an acceptance criterion also lists its user story and the requirements that story covers, so the requirement column can list more IDs than the test name carries; such a requirement is only covered as far as that criterion goes. Run all tests with `npm test`; this file is regenerated from the test names and the last results with `npm run trace`.
 
-Status as of the last run: **200 pass, 0 fail, 0 skipped**. No test name mentions these requirements or acceptance criteria (the feature is not built, it is covered only through the acceptance criteria of its story, or it can only be checked by hand): FR-02, FR-07, FR-08, FR-10, NFR-09. The step counter has no requirement of its own and is filed under FR-06 (Education section).
+Status as of the last run: **201 pass, 0 fail, 0 skipped**. No test name mentions these requirements or acceptance criteria (the feature is not built, it is covered only through the acceptance criteria of its story, or it can only be checked by hand): FR-02, FR-07, FR-08, FR-10, NFR-09. The step counter has no requirement of its own and is filed under FR-06 (Education section).
 
 | Test name | File | Requirement IDs (FR / NFR / US / AC) | Status |
 | --- | --- | --- | --- |
@@ -85,6 +85,7 @@ Status as of the last run: **200 pass, 0 fail, 0 skipped**. No test name mention
 | NFR-04: a click outside closes the menu and returns focus to the button | tests/navigation.spec.js | NFR-04 | pass |
 | FR-14: choosing a link in the menu scrolls to the section and closes the menu | tests/navigation.spec.js | FR-14 | pass |
 | NFR-04: the Sections button is named in every language | tests/navigation.spec.js | NFR-04 | pass |
+| C-25, NFR-07: the 404 page shows all three languages, a link home and nothing else, at any path depth | tests/notfound.spec.js | NFR-07 | pass |
 | NFR-07: only the site and the three pinned library files are requested; no cookies or storage | tests/privacy.spec.js | NFR-07 | pass |
 | NFR-07: the page loads without console errors or warnings | tests/privacy.spec.js | NFR-07 | pass |
 | AC-08.1, NFR-05: with reduced motion nothing creates an AudioContext or plays before a click, and the music switches stay enabled | tests/sound-eggs.spec.js | FR-12, NFR-05, US-08, AC-08.1 | pass |

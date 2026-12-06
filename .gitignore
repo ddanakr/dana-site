@@ -22,3 +22,6 @@ $RECYCLE.BIN/
 node_modules/
 test-results/
 playwright-report/
+
+# Upload folder built by npm run package
+deploy/

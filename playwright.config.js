@@ -1,10 +1,11 @@
 const { defineConfig, devices } = require('@playwright/test');
 
-const PORT = 4173;
+const PORT = Number(process.env.TEST_PORT) || 4173;
 
 module.exports = defineConfig({
   testDir: './tests',
   testMatch: '**/*.spec.js',
+  testIgnore: '**/live/**',
   fullyParallel: true,
   workers: 4,
   reporter: [['list'], ['html', { open: 'never' }], ['json', { outputFile: 'test-results/results.json' }]],

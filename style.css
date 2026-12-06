@@ -741,3 +741,21 @@ button[aria-pressed='true'] > .switch::after, .switch[aria-pressed='true']::afte
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; scroll-behavior: auto !important; transition: none !important; }
 }
+
+/* 404 page: the three languages are shown at once, like the welcome screen. */
+.notfound {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 100vh;
+  padding: clamp(22px, 6vw, 90px);
+  background:
+    radial-gradient(900px 520px at 70% 10%, rgba(197, 48, 48, 0.28), transparent 70%),
+    radial-gradient(700px 500px at 0% 100%, rgba(107, 70, 193, 0.18), transparent 70%),
+    var(--bg);
+}
+.notfound-title { display: flex; flex-direction: column; margin-bottom: clamp(22px, 5vh, 56px); font: 800 clamp(38px, 8vw, 104px)/1.05 var(--font-display); text-transform: uppercase; }
+.notfound-title span:first-child { color: var(--accent-text); }
+.notfound-links { display: flex; flex-direction: column; gap: var(--space-s); }
+.notfound-links a { align-self: flex-start; color: var(--accent-text); font: 400 clamp(16px, 2vw, 20px)/1.5 var(--font-mono); text-underline-offset: 4px; }
+.notfound-links a:hover { color: var(--text); }

@@ -196,16 +196,17 @@ Other content:
 - C-23 Welcome-screen hint (link `https://youtu.be/LNXDORibqkE`, no tracking parameters): EN "Best with headphones. Want the 2012 series intro theme in the background? Open it in a new tab and mute the site music." Link label "Open on YouTube". RU "Лучше в наушниках. Хотите на фоне заставку сериала 2012 года? Откройте её в новой вкладке и отключите музыку сайта." Label "Открыть на YouTube". KK "Құлаққаппен жақсы. Фонда 2012 жылғы сериалдың басты әуені болсын ба? Оны жаңа қойындыда ашып, сайт музыкасын өшіріңіз." Label "YouTube-та ашу".
 - C-24 Privacy statement (footer, near the contacts, key `privacy`): EN "Privacy: this site sets no cookies, uses no analytics and stores no data about visitors. External links open services with their own privacy policies." RU "Приватность: сайт не использует cookies и аналитику и не хранит данные посетителей. Внешние ссылки ведут на сервисы со своими правилами конфиденциальности." KK "Құпиялық: сайт cookie мен аналитиканы пайдаланбайды және келушілер туралы деректерді сақтамайды. Сыртқы сілтемелер жеке құпиялық саясаты бар сервистерге бағыттайды."
 - FR-13 texts (keys `music_on`, `music_off`, `manhole_label`, `manhole_message`, `stealth_label`): music state EN on/off, RU вкл/выкл, KK қосулы/өшірулі; manhole label EN "Manhole cover", RU "Люк", KK "Люк"; message EN "You found the hidden way down. Thanks for looking this closely.", RU "Вы нашли тайный ход. Спасибо, что смотрите так внимательно.", KK "Сіз жасырын жолды таптыңыз. Осылай мұқият қарағаныңызға рахмет."; Stealth mode switch EN "Stealth mode", RU "Режим невидимки", KK "Жасырын режим".
+- C-25 404 page (keys `notfound_title`, `notfound_home`; all three languages shown at once, link to `/`): EN "Page not found" / "Back to the home page"; RU "Страница не найдена" / "Вернуться на главную"; KK "Бет табылмады" / "Басты бетке оралу".
 - C-22 footer heading: EN "Say hello", RU "Давайте на связь", KK "Хабарласайық". Assistive technology also hears "Contact" / "Контакты" / "Байланыс".
 - C-22 Contacts: GitHub `https://github.com/ddanakr`, LinkedIn `https://www.linkedin.com/in/dana-kairat/`, email `qairatdana@gmail.com`.
 
-Translate every text of C-05…C-21, C-23 and C-24 into the three languages in `translations.js`, keeping the wording of the entries above.
+Translate every text of C-05…C-21 and C-23…C-25 into the three languages in `translations.js`, keeping the wording of the entries above.
 
 Deliberately omitted: owner photo, phone, address, date of birth, ID numbers, grades, master's plans, RBK IT School, certificate images, teammate names, hackathon case name and result.
 
 ## 7. Architecture
 
-One static page. Files: `index.html`, `style.css`, `fonts/`, `main.js` (state: welcome → intro → site), `i18n.js`, `translations.js`, `intro.js`, `scroll.js`, `effects.js`, `menu.js`, `audio.js`, `eggs.js`. Libraries from CDN: GSAP + ScrollTrigger 3.12.5 (cdnjs), Lenis 1.1.13 (jsDelivr), exact URLs with integrity hashes, placed after the site's own scripts; motion is prepared on `DOMContentLoaded` and only if they loaded. UML sources: `docs/uml-sequence.mmd`, `docs/uml-state.mmd`.
+One static page. Files: `index.html`, `style.css`, `fonts/`, `main.js` (state: welcome → intro → site), `i18n.js`, `translations.js`, `intro.js`, `scroll.js`, `effects.js`, `menu.js`, `audio.js`, `eggs.js`, `notfound.js`, `404.html` (error page, Apache `ErrorDocument`) and `.htaccess` (error page, UTF-8, https redirect, compression, caching; every module block wrapped in `<IfModule>`). Libraries from CDN: GSAP + ScrollTrigger 3.12.5 (cdnjs), Lenis 1.1.13 (jsDelivr), exact URLs with integrity hashes, placed after the site's own scripts; motion is prepared on `DOMContentLoaded` and only if they loaded. UML sources: `docs/uml-sequence.mmd`, `docs/uml-state.mmd`.
 
 ## 8. Design decisions
 
