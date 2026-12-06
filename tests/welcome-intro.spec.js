@@ -241,16 +241,13 @@ test('AC-08.3, FR-15: nothing from YouTube is embedded or requested before the c
   await expect(page.locator('#welcome')).toBeVisible();
 });
 
-test('AC-08.3, FR-15: the music switch on the welcome screen is visual only and stays off', async ({ page }) => {
+test('AC-08.3, FR-15: the welcome screen has a labelled music switch that is off by default and embeds no player', async ({ page }) => {
   await openWelcome(page);
-  const toggle = page.locator('#welcome [role="switch"]');
+  const toggle = page.locator('#welcome [data-music]');
   await expect(toggle).toHaveAccessibleName(DICTIONARY.en.welcome_music);
-  await expect(toggle).toHaveAttribute('aria-checked', 'false');
-  await toggle.click({ force: true });
-  await page.keyboard.press('Space');
-  await expect(toggle).toHaveAttribute('aria-checked', 'false');
+  await expect(toggle).toHaveAttribute('aria-pressed', 'false');
   await expect(page.locator('#welcome')).toBeVisible();
-  await expect(page.locator('audio')).toHaveCount(0);
+  await expect(page.locator('audio, iframe')).toHaveCount(0);
 });
 
 for (const lang of LANGS) {

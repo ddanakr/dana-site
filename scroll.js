@@ -108,8 +108,10 @@ window.app = window.app || {};
   const CARD_RISE_PIXELS = 70;
   const ANCHOR_SECONDS = 1.6;
   let lenis = null;
+  let lenisFrame = null;
 
-  app.canAnimate = () => !reducedMotion.matches && Boolean(window.gsap && window.ScrollTrigger);
+  app.stealth = false;
+  app.canAnimate = () => !reducedMotion.matches && !app.stealth && Boolean(window.gsap && window.ScrollTrigger);
 
   const splitWords = (element) => {
     const nodes = [];
@@ -171,6 +173,7 @@ window.app = window.app || {};
       window.ScrollTrigger.create({ trigger: card, start: CARD_START, once: true, onEnter: reveal, onLeave: reveal });
     });
     document.addEventListener('langchange', () => {
+      if (!app.canAnimate()) return;
       headings.forEach(hideHeading);
       window.ScrollTrigger.refresh();
     });
@@ -181,11 +184,12 @@ window.app = window.app || {};
     lenis = new window.Lenis({ lerp: 0.085, smoothWheel: true });
     lenis.stop();
     lenis.on('scroll', window.ScrollTrigger.update);
-    window.gsap.ticker.add((time) => lenis.raf(time * 1000));
+    lenisFrame = (time) => lenis.raf(time * 1000);
+    window.gsap.ticker.add(lenisFrame);
     window.gsap.ticker.lagSmoothing(0);
     document.addEventListener('click', (event) => {
       const link = event.target.closest('a[href^="#"]');
-      if (!link || link.classList.contains('skip-link') || event.defaultPrevented) return;
+      if (!lenis || !link || link.classList.contains('skip-link') || event.defaultPrevented) return;
       const target = link.hash === '#top' ? 0 : document.querySelector(link.hash);
       if (target === null) return;
       event.preventDefault();
@@ -214,6 +218,18 @@ window.app = window.app || {};
       throw error;
     }
     document.fonts.ready.then(() => window.ScrollTrigger.refresh());
+  };
+
+  // Stealth mode: reveals are finished at once and scrolling becomes the browser's own.
+  app.stopScroll = () => {
+    if (!window.gsap || !window.ScrollTrigger) return;
+    window.ScrollTrigger.getAll().forEach((trigger) => trigger.kill());
+    window.gsap.ticker.remove(lenisFrame);
+    if (lenis) lenis.destroy();
+    lenis = null;
+    // Reveals that are still running would keep writing their values after the reset, so every tween ends here.
+    window.gsap.globalTimeline.clear();
+    showEverything();
   };
 
   // Smooth scroll begins only when the intro has ended and the page is unlocked.
