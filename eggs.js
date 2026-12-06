@@ -6,7 +6,7 @@ window.app = window.app || {};
   const ACCENTS = { 1: '#2B6CB0', 2: '#6B46C1', 3: '#C53030', 4: '#DD6B20' };
   const MANHOLE_CLICKS = 3;
   const TEXT_FIELDS = 'input, textarea, select, [contenteditable]';
-  const REPOSITORY = 'https://github.com/ddanakr/dana-site';
+  const REPOSITORY = 'https://github.com/ddanakr';
 
   const bindKeys = () => {
     const site = document.getElementById('site');

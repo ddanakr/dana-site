@@ -272,5 +272,5 @@ test('FR-12, FR-13, NFR-07: music, the manhole, Stealth mode and the keys cause 
   expect([...external].sort()).toEqual(LIBRARIES);
   expect(media).toEqual([]);
   expect(problems).toEqual([]);
-  expect(infos.filter((text) => text.includes('github.com/ddanakr/dana-site') && text.includes('1'))).toHaveLength(1);
+  expect(infos.filter((text) => text.includes('github.com/ddanakr') && text.includes('1'))).toHaveLength(1);
 });
