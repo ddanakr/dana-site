@@ -4,7 +4,7 @@ A static, trilingual (Kazakh, Russian, English) personal website with a cinemati
 
 Built for the Software Engineering course (TSIS 01, "Vibe-Coded Personal Website"). The code was written with Claude Code under the rules in `AGENTS.md`; every change goes through a pull request and a separate PR-reviewer agent.
 
-**Live site:** _add the InfinityFree URL after deployment_
+**Live site:** https://danakairat.freedev.app
 
 ## Features
 

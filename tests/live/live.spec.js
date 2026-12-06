@@ -8,13 +8,23 @@ const ALLOWED_EXTERNAL = [
   'https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js',
 ];
 
-test('NFR-07: the site is served over https and http redirects to it', async ({ page, baseURL, request }) => {
+// InfinityFree answers a first visit with a small JavaScript check that sets its own __test cookie and reloads the
+// page. A real browser passes it; every test therefore starts by loading the home page once and waiting for the site.
+const HOST_CHECK_COOKIE = '__test';
+
+test.beforeEach(async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('#welcome')).toBeAttached({ timeout: 20000 });
+});
+
+test('NFR-07: the site is served over https and http redirects to it', async ({ page, baseURL }) => {
   expect(new URL(baseURL).protocol).toBe('https:');
   const response = await page.goto('/');
   expect(response.status()).toBe(200);
   expect(page.url().startsWith('https://')).toBe(true);
-  const plain = await request.get(baseURL.replace('https://', 'http://'), { maxRedirects: 0 }).catch(() => null);
-  if (plain) expect([301, 302, 307, 308]).toContain(plain.status());
+  const plain = await page.context().request.get(baseURL.replace('https://', 'http://'), { maxRedirects: 0 });
+  expect([301, 302, 307, 308]).toContain(plain.status());
+  expect(plain.headers().location).toMatch(/^https:\/\//);
 });
 
 test('AC-01.1, FR-01: the welcome screen is shown with three language choices', async ({ page }) => {
@@ -75,7 +85,7 @@ test('NFR-07: no console problems and no third-party requests except the pinned 
 
   expect(problems).toEqual([]);
   expect([...external].sort()).toEqual(ALLOWED_EXTERNAL);
-  expect(await context.cookies()).toEqual([]);
+  expect((await context.cookies()).filter((cookie) => cookie.name !== HOST_CHECK_COOKIE)).toEqual([]);
 });
 
 test('NFR-07, C-24: the privacy statement is shown in every language', async ({ page }) => {
