@@ -32,10 +32,12 @@ for (const width of WIDTHS) {
         page: document.documentElement.scrollWidth - document.documentElement.clientWidth,
         body: document.body.scrollWidth - document.documentElement.clientWidth,
       }));
-      expect(await overflow()).toEqual({ page: 0, body: 0 });
+      // A reserved scrollbar gutter (scrollbar-gutter) can make the difference negative; only a positive one is overflow.
+      const fits = async () => Object.values(await overflow()).every((excess) => excess <= 0);
+      expect(await fits()).toBe(true);
 
       await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
-      expect(await overflow()).toEqual({ page: 0, body: 0 });
+      expect(await fits()).toBe(true);
       expect(await page.evaluate(() => window.scrollX)).toBe(0);
     });
   }

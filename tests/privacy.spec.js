@@ -1,12 +1,18 @@
 const { test, expect } = require('@playwright/test');
 const { LANGS, openSite, setLanguage } = require('./helpers');
 
-const ALLOWED_HOSTS = ['localhost', 'cdnjs.cloudflare.com', 'cdn.jsdelivr.net'];
+// The only requests that may leave the site: the three pinned library files (SPECS.md, assets A-07 and A-08).
+const ALLOWED_EXTERNAL = [
+  'https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js',
+  'https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js',
+  'https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js',
+];
 
-test('NFR-07: only the site and the allowed CDNs are requested; no cookies or storage', async ({ page, context }) => {
-  const hosts = new Set();
+test('NFR-07: only the site and the three pinned library files are requested; no cookies or storage', async ({ page, context }) => {
+  const external = new Set();
   page.on('request', (request) => {
-    if (!request.url().startsWith('data:')) hosts.add(new URL(request.url()).hostname);
+    const { protocol, hostname } = new URL(request.url());
+    if (protocol !== 'data:' && hostname !== 'localhost') external.add(request.url());
   });
 
   await openSite(page);
@@ -14,7 +20,7 @@ test('NFR-07: only the site and the allowed CDNs are requested; no cookies or st
   await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
   await page.waitForLoadState('networkidle');
 
-  expect([...hosts].filter((host) => !ALLOWED_HOSTS.includes(host))).toEqual([]);
+  expect([...external].sort()).toEqual(ALLOWED_EXTERNAL);
   expect(await context.cookies()).toEqual([]);
   const stored = await page.evaluate(async () => ({
     cookie: document.cookie,

@@ -2,7 +2,7 @@
 
 Every automated test is named after the requirement IDs it proves (`ID, ID: what is checked`). Tests that run once per language, viewport or section are grouped into one row with their number of variants. Requirement IDs come from `SPECS.md`; an acceptance criterion also lists its user story and the requirements that story covers, so the requirement column can list more IDs than the test name carries; such a requirement is only covered as far as that criterion goes. Run all tests with `npm test`; this file is regenerated from the test names and the last results with `npm run trace`.
 
-Status as of the last run: **149 pass, 0 fail, 0 skipped**. No test name mentions these requirements or acceptance criteria (the feature is not built, it is covered only through the acceptance criteria of its story, or it can only be checked by hand): FR-02, FR-07, FR-08, FR-10, FR-11, FR-12, FR-13, NFR-02, NFR-09, AC-08.1, AC-08.2, AC-09.1, AC-09.2, AC-09.3. The step counter has no requirement of its own and is filed under FR-06 (Education section).
+Status as of the last run: **166 pass, 0 fail, 0 skipped**. No test name mentions these requirements or acceptance criteria (the feature is not built, it is covered only through the acceptance criteria of its story, or it can only be checked by hand): FR-02, FR-07, FR-08, FR-10, FR-12, FR-13, NFR-09, AC-08.1, AC-08.2, AC-09.1, AC-09.2, AC-09.3. The step counter has no requirement of its own and is filed under FR-06 (Education section).
 
 | Test name | File | Requirement IDs (FR / NFR / US / AC) | Status |
 | --- | --- | --- | --- |
@@ -55,6 +55,23 @@ Status as of the last run: **149 pass, 0 fail, 0 skipped**. No test name mention
 | NFR-08: Kazakh letters are covered by the self-hosted fonts | tests/i18n.spec.js | NFR-08 | pass |
 | AC-03.1, FR-05: name and role are visible without scrolling (12 variants) | tests/layout.spec.js | FR-05, FR-06, US-03, AC-03.1 | pass |
 | NFR-06: no horizontal scroll (15 variants) | tests/layout.spec.js | NFR-06 | pass |
+| FR-11: the rim light changes colour with each section, blue to purple to red to orange | tests/motion.spec.js | FR-11 | pass |
+| FR-11, NFR-05: with reduced motion the rim light still follows the section, without a fade | tests/motion.spec.js | FR-11, NFR-05 | pass |
+| FR-11: the two orb sets crossfade by opacity, so a section change is never an abrupt jump | tests/motion.spec.js | FR-11 | pass |
+| NFR-02, NFR-05: film grain sits at about 3% opacity and moves only when motion is allowed | tests/motion.spec.js | NFR-02, NFR-05 | pass |
+| FR-11, NFR-01: the libraries come from the pinned URLs with a hash, deferred, and Lenis waits for the intro | tests/motion.spec.js | FR-11, NFR-01 | pass |
+| NFR-07: a library file that does not match its hash is refused, and the page still shows everything | tests/motion.spec.js | NFR-07 | pass |
+| FR-11, NFR-05: with the CDN scripts blocked all content stays visible and the page still works | tests/motion.spec.js | FR-11, NFR-05 | pass |
+| FR-11, NFR-05: with reduced motion nothing is transformed, split or hidden and all content is visible | tests/motion.spec.js | FR-11, NFR-05 | pass |
+| FR-11: headings and cards start hidden, are revealed by scrolling, and only transform and opacity are animated | tests/motion.spec.js | FR-11 | pass |
+| FR-11, NFR-05: jumping straight to the end of the page leaves no heading or card hidden | tests/motion.spec.js | FR-11, NFR-05 | pass |
+| FR-11: a language switch keeps headings visible once revealed and hides the unrevealed ones again | tests/motion.spec.js | FR-11 | pass |
+| FR-14, FR-06: with smooth scroll, the header links, the wheel and the step counter keep working | tests/motion.spec.js | FR-06, FR-14 | pass |
+| FR-11: the band tails sway while their band is on screen | tests/motion.spec.js | FR-11 | pass |
+| FR-11: spotlight borders and magnetic buttons follow a fine pointer | tests/motion.spec.js | FR-11 | pass |
+| NFR-02: layout shift stays under 0.1 from load through the intro to the end of the page | tests/motion.spec.js | NFR-02 | pass |
+| NFR-02: the scrollbar gutter stays reserved, so unlocking scroll after the intro does not move the page | tests/motion.spec.js | NFR-02 | pass |
+| FR-11: a coarse pointer gets neither the spotlight nor magnetic buttons, but still the reveals | tests/motion.spec.js | FR-11 | pass |
 | AC-01.3: switching language keeps the current section in view (4 variants) | tests/navigation.spec.js | FR-01, FR-02, NFR-08, US-01, AC-01.3 | pass |
 | FR-14: clicking the header link scrolls to the section and marks it current (4 variants) | tests/navigation.spec.js | FR-14 | pass |
 | FR-14: no link is marked current on the hero | tests/navigation.spec.js | FR-14 | pass |
@@ -68,7 +85,7 @@ Status as of the last run: **149 pass, 0 fail, 0 skipped**. No test name mention
 | NFR-04: a click outside closes the menu and returns focus to the button | tests/navigation.spec.js | NFR-04 | pass |
 | FR-14: choosing a link in the menu scrolls to the section and closes the menu | tests/navigation.spec.js | FR-14 | pass |
 | NFR-04: the Sections button is named in every language | tests/navigation.spec.js | NFR-04 | pass |
-| NFR-07: only the site and the allowed CDNs are requested; no cookies or storage | tests/privacy.spec.js | NFR-07 | pass |
+| NFR-07: only the site and the three pinned library files are requested; no cookies or storage | tests/privacy.spec.js | NFR-07 | pass |
 | NFR-07: the page loads without console errors or warnings | tests/privacy.spec.js | NFR-07 | pass |
 | AC-01.1, FR-01: on load only the welcome screen is visible and interactive | tests/welcome-intro.spec.js | FR-01, FR-02, NFR-08, US-01, AC-01.1 | pass |
 | AC-01.1, NFR-07: the welcome screen stores nothing and is shown again on every load | tests/welcome-intro.spec.js | FR-01, FR-02, NFR-07, NFR-08, US-01, AC-01.1 | pass |
