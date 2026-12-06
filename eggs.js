@@ -31,19 +31,21 @@ window.app = window.app || {};
   };
 
   const bindStealth = () => {
-    const toggle = document.querySelector('[data-stealth]');
-    toggle.addEventListener('click', () => {
-      const stealth = toggle.getAttribute('aria-pressed') !== 'true';
-      toggle.setAttribute('aria-pressed', String(stealth));
+    // Two buttons share one state: the header icon, and the entry in the Sections menu on phones.
+    const toggles = document.querySelectorAll('[data-stealth]');
+    toggles.forEach((toggle) => toggle.addEventListener('click', () => {
+      const stealth = !app.stealth;
+      toggles.forEach((other) => other.setAttribute('aria-pressed', String(stealth)));
       document.documentElement.classList.toggle('stealth', stealth);
       app.stealth = stealth;
       if (stealth) {
         app.stopScroll();
         app.stopEffects();
       } else {
+        app.resumeScroll();
         app.startEffects();
       }
-    });
+    }));
   };
 
   app.bindEggs = () => {

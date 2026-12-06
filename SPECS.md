@@ -34,7 +34,7 @@ A single-author portfolio in three languages (KK, RU, EN) with a cinematic intro
 | NFR-02 | Performance | LCP under 2.5 s and layout shift under 0.1 on throttled Fast 4G. | Lighthouse mobile |
 | NFR-03 | Accessibility | Body text contrast at least 4.5:1, large text at least 3:1 on every section background. | Contrast audit per accent |
 | NFR-04 | Accessibility | Every interactive element is keyboard-reachable with a visible focus ring; meaningful images and icons have text alternatives. | Keyboard pass, Lighthouse accessibility ≥ 90 |
-| NFR-05 | Accessibility | With `prefers-reduced-motion` the intro, smooth scroll, parallax and sound are off. | OS setting test |
+| NFR-05 | Accessibility | With `prefers-reduced-motion` the intro, smooth scroll and parallax are off; sound never starts without an explicit click. | OS setting test |
 | NFR-06 | Compatibility | Current Chrome, Firefox, Safari and Edge; 360–1920 px width without horizontal scrolling. | Manual pass at 360, 768, 1280, 1920 px |
 | NFR-07 | Security and privacy | HTTPS, no analytics or trackers, no visitor data stored, only items classified Public are published. | Network review, content inventory |
 | NFR-08 | Internationalisation | KK, RU and EN render with full glyph coverage (ә ғ қ ң ө ұ ү һ і); no text outside the dictionary. | Visual check in three languages, code search |

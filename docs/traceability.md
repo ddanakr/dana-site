@@ -2,7 +2,7 @@
 
 Every automated test is named after the requirement IDs it proves (`ID, ID: what is checked`). Tests that run once per language, viewport or section are grouped into one row with their number of variants. Requirement IDs come from `SPECS.md`; an acceptance criterion also lists its user story and the requirements that story covers, so the requirement column can list more IDs than the test name carries; such a requirement is only covered as far as that criterion goes. Run all tests with `npm test`; this file is regenerated from the test names and the last results with `npm run trace`.
 
-Status as of the last run: **189 pass, 0 fail, 0 skipped**. No test name mentions these requirements or acceptance criteria (the feature is not built, it is covered only through the acceptance criteria of its story, or it can only be checked by hand): FR-02, FR-07, FR-08, FR-10, NFR-09. The step counter has no requirement of its own and is filed under FR-06 (Education section).
+Status as of the last run: **199 pass, 0 fail, 0 skipped**. No test name mentions these requirements or acceptance criteria (the feature is not built, it is covered only through the acceptance criteria of its story, or it can only be checked by hand): FR-02, FR-07, FR-08, FR-10, NFR-09. The step counter has no requirement of its own and is filed under FR-06 (Education section).
 
 | Test name | File | Requirement IDs (FR / NFR / US / AC) | Status |
 | --- | --- | --- | --- |
@@ -87,12 +87,15 @@ Status as of the last run: **189 pass, 0 fail, 0 skipped**. No test name mention
 | NFR-04: the Sections button is named in every language | tests/navigation.spec.js | NFR-04 | pass |
 | NFR-07: only the site and the three pinned library files are requested; no cookies or storage | tests/privacy.spec.js | NFR-07 | pass |
 | NFR-07: the page loads without console errors or warnings | tests/privacy.spec.js | NFR-07 | pass |
-| AC-08.1: nothing creates an AudioContext or plays before a click, also after language choice and scrolling | tests/sound-eggs.spec.js | FR-12, US-08, AC-08.1 | pass |
+| AC-08.1, NFR-05: with reduced motion nothing creates an AudioContext or plays before a click, and the music switches stay enabled | tests/sound-eggs.spec.js | FR-12, NFR-05, US-08, AC-08.1 | pass |
+| FR-12, NFR-10: music variant 1 starts only after a click and runs without errors | tests/sound-eggs.spec.js | FR-12, NFR-10 | pass |
+| FR-12, NFR-10: music variant 2 starts only after a click and runs without errors | tests/sound-eggs.spec.js | FR-12, NFR-10 | pass |
+| FR-12, NFR-10: music variant 3 starts only after a click and runs without errors | tests/sound-eggs.spec.js | FR-12, NFR-10 | pass |
 | AC-08.2: the welcome switch and the header switch share one state and start and stop one AudioContext | tests/sound-eggs.spec.js | FR-12, US-08, AC-08.2 | pass |
 | AC-08.2: the header music label follows the language (3 variants) | tests/sound-eggs.spec.js | FR-12, US-08, AC-08.2 | pass |
 | AC-08.2: the music label is translated when the language changes while the music is on | tests/sound-eggs.spec.js | FR-12, US-08, AC-08.2 | pass |
 | AC-07.2: the music and Stealth switches work with Enter and Space | tests/sound-eggs.spec.js | NFR-03, NFR-04, US-07, AC-07.2 | pass |
-| AC-07.2: the header music switch, the manhole and the Stealth switch are in the tab order and show focus | tests/sound-eggs.spec.js | NFR-03, NFR-04, US-07, AC-07.2 | pass |
+| AC-07.2: the header music and Stealth buttons and the manhole are in the tab order and show focus | tests/sound-eggs.spec.js | NFR-03, NFR-04, US-07, AC-07.2 | pass |
 | AC-09.1: keys 1 to 4 set the rim light to blue, purple, red and orange | tests/sound-eggs.spec.js | FR-13, US-09, AC-09.1 | pass |
 | AC-09.1: the keys are ignored with modifier keys and inside text fields | tests/sound-eggs.spec.js | FR-13, US-09, AC-09.1 | pass |
 | AC-09.1: the keys do nothing on the welcome screen | tests/sound-eggs.spec.js | FR-13, US-09, AC-09.1 | pass |
@@ -101,6 +104,11 @@ Status as of the last run: **189 pass, 0 fail, 0 skipped**. No test name mention
 | AC-09.2: the opened message follows a language change | tests/sound-eggs.spec.js | FR-13, US-09, AC-09.2 | pass |
 | AC-09.2: the lid opens with transform only | tests/sound-eggs.spec.js | FR-13, US-09, AC-09.2 | pass |
 | AC-09.3: Stealth mode stops animation, hides grain and orbs and keeps the content readable | tests/sound-eggs.spec.js | FR-13, US-09, AC-09.3 | pass |
+| AC-09.3, AC-07.2: on a phone the Stealth switch lives in the Sections menu (3 variants) | tests/sound-eggs.spec.js | FR-13, NFR-03, NFR-04, US-07, US-09, AC-07.2, AC-09.3 | pass |
+| NFR-06: the header with the music and Stealth buttons does not overflow at 360px in Kazakh | tests/sound-eggs.spec.js | NFR-06 | pass |
+| NFR-06: the header with the music and Stealth buttons does not overflow at 768px in Kazakh | tests/sound-eggs.spec.js | NFR-06 | pass |
+| NFR-06: the header with the music and Stealth buttons does not overflow at 1280px in Kazakh | tests/sound-eggs.spec.js | NFR-06 | pass |
+| AC-09.3: switching Stealth mode off restores smooth scroll, keeps content visible and keeps it visible after a language change | tests/sound-eggs.spec.js | FR-13, US-09, AC-09.3 | pass |
 | AC-09.3: anchor links still work after Stealth mode | tests/sound-eggs.spec.js | FR-13, US-09, AC-09.3 | pass |
 | C-24: the privacy statement is in the footer (3 variants) | tests/sound-eggs.spec.js |  | pass |
 | FR-12, FR-13, NFR-07: music, the manhole, Stealth mode and the keys cause no new network requests and no console problems | tests/sound-eggs.spec.js | FR-12, FR-13, NFR-07 | pass |

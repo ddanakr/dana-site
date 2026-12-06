@@ -32,10 +32,10 @@ const frontRimColor = (page) => page.evaluate(() => {
 const headerMusic = (page) => page.locator('header [data-music]');
 const welcomeMusic = (page) => page.locator('#welcome [data-music]');
 const headerState = (page) => page.locator('header [data-music-state]');
-const stealthSwitch = (page) => page.locator('[data-stealth]');
+const stealthSwitch = (page) => page.locator('.stealth-toggle');
 const manhole = (page) => page.locator('.manhole');
 
-test('AC-08.1: nothing creates an AudioContext or plays before a click, also after language choice and scrolling', async ({ page }) => {
+test('AC-08.1, NFR-05: with reduced motion nothing creates an AudioContext or plays before a click, and the music switches stay enabled', async ({ page }) => {
   await spyOnAudio(page);
   await openSite(page);
   await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
@@ -43,7 +43,30 @@ test('AC-08.1: nothing creates an AudioContext or plays before a click, also aft
   expect(await contexts(page)).toEqual([]);
   await expect(page.locator('audio, video')).toHaveCount(0);
   await expect(headerMusic(page)).toHaveAttribute('aria-pressed', 'false');
+  await expect(headerMusic(page)).toBeEnabled();
+  await headerMusic(page).click();
+  expect(await contexts(page)).toEqual(['running']);
 });
+
+for (const variant of [1, 2, 3]) {
+  test(`FR-12, NFR-10: music variant ${variant} starts only after a click and runs without errors`, async ({ page }) => {
+    const problems = [];
+    page.on('console', (message) => {
+      if (['error', 'warning'].includes(message.type())) problems.push(message.text());
+    });
+    page.on('pageerror', (error) => problems.push(error.message));
+    await spyOnAudio(page);
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto(`/?test&music=${variant}`);
+    expect(await contexts(page)).toEqual([]);
+    await welcomeMusic(page).click();
+    await page.waitForTimeout(2500);
+    expect(await contexts(page)).toEqual(['running']);
+    await welcomeMusic(page).click();
+    await expect.poll(() => contexts(page)).toEqual(['suspended']);
+    expect(problems).toEqual([]);
+  });
+}
 
 test('AC-08.2: the welcome switch and the header switch share one state and start and stop one AudioContext', async ({ page }) => {
   await spyOnAudio(page);
@@ -104,7 +127,7 @@ test('AC-07.2: the music and Stealth switches work with Enter and Space', async 
   }
 });
 
-test('AC-07.2: the header music switch, the manhole and the Stealth switch are in the tab order and show focus', async ({ page }) => {
+test('AC-07.2: the header music and Stealth buttons and the manhole are in the tab order and show focus', async ({ page }) => {
   await openSite(page);
   await restartTabOrder(page);
   const seen = new Set();
@@ -228,6 +251,60 @@ test('AC-09.3: Stealth mode stops animation, hides grain and orbs and keeps the 
   await expect(page.locator('#grain')).toBeVisible();
 });
 
+for (const lang of LANGS) {
+  test(`AC-09.3, AC-07.2: on a phone the Stealth switch lives in the Sections menu [${lang}]`, async ({ page }) => {
+    await page.setViewportSize({ width: 360, height: 740 });
+    await openSite(page, lang);
+    await expect(stealthSwitch(page)).toBeHidden();
+    await page.locator('.menu-toggle').click();
+    const inMenu = page.locator('.stealth-in-menu');
+    await expect(inMenu).toBeVisible();
+    await expect(inMenu).toHaveAccessibleName(DICTIONARY[lang].stealth_label);
+    await inMenu.focus();
+    await page.keyboard.press('Enter');
+    await expect(inMenu).toHaveAttribute('aria-pressed', 'true');
+    await expect(page.locator('html')).toHaveClass(/stealth/);
+    await page.keyboard.press('Space');
+    await expect(inMenu).toHaveAttribute('aria-pressed', 'false');
+    await expect(page.locator('html')).not.toHaveClass(/stealth/);
+  });
+}
+
+for (const width of [360, 768, 1280]) {
+  test(`NFR-06: the header with the music and Stealth buttons does not overflow at ${width}px in Kazakh`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 740 });
+    await openSite(page, 'kk');
+    const fits = await page.evaluate(() => {
+      const header = document.querySelector('header');
+      const box = header.getBoundingClientRect();
+      const inside = [...header.querySelectorAll('.brand, .langs, .music-toggle, .stealth-toggle, .menu-toggle')]
+        .filter((element) => element.getClientRects().length)
+        .every((element) => element.getBoundingClientRect().right <= box.right + 1);
+      return { inside, page: document.documentElement.scrollWidth <= window.innerWidth };
+    });
+    expect(fits).toEqual({ inside: true, page: true });
+  });
+}
+
+test('AC-09.3: switching Stealth mode off restores smooth scroll, keeps content visible and keeps it visible after a language change', async ({ page }) => {
+  await openWelcome(page);
+  await page.evaluate(() => window.app.test.finish());
+  await waitForSite(page);
+  await expect(page.locator('html')).toHaveClass(/lenis/);
+  await stealthSwitch(page).click();
+  await expect(page.locator('html')).not.toHaveClass(/lenis/);
+  await stealthSwitch(page).click();
+  await expect(page.locator('html')).toHaveClass(/lenis/);
+  await setLanguage(page, 'ru');
+  const hidden = await page.evaluate(() => [...document.querySelectorAll('.card, [data-words] .word-inner, .curtain')].filter((element) => element.matches('.curtain') || Number(getComputedStyle(element).opacity) < 1 || !['none', 'matrix(1, 0, 0, 1, 0, 0)'].includes(getComputedStyle(element).transform)).length);
+  expect(hidden).toBe(0);
+  await page.mouse.move(640, 400);
+  await page.mouse.wheel(0, 600);
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(100);
+  await page.locator('nav a[href="#projects"]').click();
+  await expect.poll(() => page.evaluate(() => document.getElementById('projects').getBoundingClientRect().top), { timeout: 6000 }).toBeLessThan(200);
+});
+
 test('AC-09.3: anchor links still work after Stealth mode', async ({ page }) => {
   await openWelcome(page);
   await page.evaluate(() => window.app.test.finish());
@@ -241,7 +318,8 @@ for (const lang of LANGS) {
   test(`C-24: the privacy statement is in the footer [${lang}]`, async ({ page }) => {
     await openSite(page, lang);
     await expect(page.locator('footer .privacy')).toHaveText(DICTIONARY[lang].privacy);
-    await expect(stealthSwitch(page)).toContainText(DICTIONARY[lang].stealth_label);
+    await expect(stealthSwitch(page)).toHaveAccessibleName(DICTIONARY[lang].stealth_label);
+    await expect(stealthSwitch(page)).toHaveAttribute('title', DICTIONARY[lang].stealth_label);
   });
 }
 

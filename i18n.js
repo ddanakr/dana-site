@@ -14,6 +14,9 @@ window.app = window.app || {};
     document.querySelectorAll('[data-i-label]').forEach((element) => {
       element.setAttribute('aria-label', text[element.dataset.iLabel]);
     });
+    document.querySelectorAll('[data-i-title]').forEach((element) => {
+      element.setAttribute('title', text[element.dataset.iTitle]);
+    });
     document.querySelectorAll('[data-lang]').forEach((button) => {
       button.setAttribute('aria-pressed', String(button.dataset.lang === lang));
     });

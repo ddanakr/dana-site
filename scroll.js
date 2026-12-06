@@ -179,14 +179,11 @@ window.app = window.app || {};
     });
   };
 
-  const createLenis = () => {
-    if (!window.Lenis) return;
-    lenis = new window.Lenis({ lerp: 0.085, smoothWheel: true });
-    lenis.stop();
-    lenis.on('scroll', window.ScrollTrigger.update);
-    lenisFrame = (time) => lenis.raf(time * 1000);
-    window.gsap.ticker.add(lenisFrame);
-    window.gsap.ticker.lagSmoothing(0);
+  let anchorsBound = false;
+
+  const bindAnchors = () => {
+    if (anchorsBound) return;
+    anchorsBound = true;
     document.addEventListener('click', (event) => {
       const link = event.target.closest('a[href^="#"]');
       if (!lenis || !link || link.classList.contains('skip-link') || event.defaultPrevented) return;
@@ -205,6 +202,17 @@ window.app = window.app || {};
         },
       });
     });
+  };
+
+  const createLenis = () => {
+    if (!window.Lenis) return;
+    lenis = new window.Lenis({ lerp: 0.085, smoothWheel: true });
+    lenis.stop();
+    lenis.on('scroll', window.ScrollTrigger.update);
+    lenisFrame = (time) => lenis.raf(time * 1000);
+    window.gsap.ticker.add(lenisFrame);
+    window.gsap.ticker.lagSmoothing(0);
+    bindAnchors();
   };
 
   app.prepareScroll = () => {
@@ -227,9 +235,20 @@ window.app = window.app || {};
     window.gsap.ticker.remove(lenisFrame);
     if (lenis) lenis.destroy();
     lenis = null;
+    // Content stays visible: every heading counts as revealed, so a later language change does not hide it again.
+    document.querySelectorAll('[data-words]').forEach((heading) => { heading.dataset.revealed = 'true'; });
     // Reveals that are still running would keep writing their values after the reset, so every tween ends here.
     window.gsap.globalTimeline.clear();
     showEverything();
+  };
+
+  // Stealth mode off: smooth scroll returns; the reveals already ran and stay finished.
+  app.resumeScroll = () => {
+    if (!app.canAnimate()) return;
+    window.gsap.registerPlugin(window.ScrollTrigger);
+    createLenis();
+    if (lenis) lenis.start();
+    window.ScrollTrigger.refresh();
   };
 
   // Smooth scroll begins only when the intro has ended and the page is unlocked.
