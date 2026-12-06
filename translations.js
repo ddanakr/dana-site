@@ -134,6 +134,13 @@ window.TRANSLATIONS = (() => {
     contact_h: 'Contact',
     contact_hello: 'Say hello',
     contact_email: 'Email',
+
+    music_on: 'on',
+    music_off: 'off',
+    manhole_label: 'Manhole cover',
+    manhole_message: 'You found the hidden way down. Thanks for looking this closely.',
+    stealth_label: 'Stealth mode',
+    privacy: 'Privacy: this site sets no cookies, uses no analytics and stores no data about visitors. External links open services with their own privacy policies.',
   };
 
   const ru = {
@@ -200,6 +207,13 @@ window.TRANSLATIONS = (() => {
     contact_h: 'Контакты',
     contact_hello: 'Давайте на связь',
     contact_email: 'Эл. почта',
+
+    music_on: 'вкл',
+    music_off: 'выкл',
+    manhole_label: 'Люк',
+    manhole_message: 'Вы нашли тайный ход. Спасибо, что смотрите так внимательно.',
+    stealth_label: 'Режим невидимки',
+    privacy: 'Приватность: сайт не использует cookies и аналитику и не хранит данные посетителей. Внешние ссылки ведут на сервисы со своими правилами конфиденциальности.',
   };
 
   const kk = {
@@ -266,6 +280,13 @@ window.TRANSLATIONS = (() => {
     contact_h: 'Байланыс',
     contact_hello: 'Хабарласайық',
     contact_email: 'Эл. пошта',
+
+    music_on: 'қосулы',
+    music_off: 'өшірулі',
+    manhole_label: 'Люк',
+    manhole_message: 'Сіз жасырын жолды таптыңыз. Осылай мұқият қарағаныңызға рахмет.',
+    stealth_label: 'Жасырын режим',
+    privacy: 'Құпиялық: сайт cookie мен аналитиканы пайдаланбайды және келушілер туралы деректерді сақтамайды. Сыртқы сілтемелер жеке құпиялық саясаты бар сервистерге бағыттайды.',
   };
 
   return {
