@@ -101,4 +101,67 @@ window.app = window.app || {};
       band.append(cloth(index + 1), knot(index + 1));
     });
   };
+
+  // Original night city: rows of seeded rectangles with lit windows, neon signs and rooftop details.
+  // The numbers are hand-tuned artwork from the approved prototype; the order of random draws is part of
+  // the artwork, so every visit and both the intro and the hero draw the same buildings.
+  const WINDOW_COLORS = ['#ffd59a', '#ffcf8a', '#9fd0ff', '#ffe9c4'];
+  const NEON_COLORS = ['#2B6CB0', '#9a7bff', '#ff4d5d', '#ff9a3d'];
+  const DETAIL_PROBABILITY = 0.38;
+
+  const box = (x, y, width, height, attributes) => create('rect', {
+    x: x.toFixed(1), y: y.toFixed(1), width: width.toFixed(1), height: height.toFixed(1), ...attributes,
+  });
+
+  app.skyline = (group, o) => {
+    const next = random(o.seed);
+    // The hero dims its lights (light < 1) so the large name keeps 3:1 over any window.
+    const light = o.light ?? 1;
+    const parts = [];
+    let x = -30;
+    while (x < o.width + 40) {
+      const width = o.wmin + next() * (o.wmax - o.wmin);
+      const height = o.hmin + next() * (o.hmax - o.hmin);
+      const top = o.base - height;
+      parts.push(box(x, top, width, (o.bottom || o.base + 4) - top, { fill: o.fill }));
+      if (o.neon && next() < o.neon) {
+        const color = NEON_COLORS[(next() * 4) | 0];
+        const nx = x + 6 + next() * (width - 18);
+        const ny = top + 22 + next() * (height * 0.5);
+        const nh = 14 + next() * 26;
+        parts.push(box(nx - 5, ny - 4, 13, nh + 8, { fill: color, opacity: (0.16 * light).toFixed(3) }), box(nx, ny, 3, nh, { fill: color, opacity: (0.95 * light).toFixed(3) }));
+      }
+      if (o.rim) parts.push(box(x, top, width, 1.6, { class: 'rim', opacity: 0.7 }));
+      if (o.detail && next() < DETAIL_PROBABILITY) {
+        if (next() < 0.5) {
+          parts.push(box(x + width * 0.45, top - o.detail * 1.6, 1.6, o.detail * 1.6, { fill: o.fill }));
+        } else {
+          parts.push(box(x + width * 0.2, top - o.detail, width * 0.3, o.detail, { fill: o.fill }), box(x + width * 0.22, top - o.detail - 6, width * 0.26, 6, { fill: o.fill }));
+        }
+      }
+      for (let wy = top + 14; wy < o.base - 10; wy += o.rowStep) {
+        for (let wx = x + 8; wx < x + width - 10; wx += o.columnStep) {
+          if (next() < o.lit) {
+            const fill = WINDOW_COLORS[(next() * WINDOW_COLORS.length) | 0];
+            parts.push(box(wx, wy, o.windowWidth, o.windowHeight, { fill, opacity: ((0.25 + next() * 0.6) * light).toFixed(2) }));
+          }
+        }
+      }
+      x += width + next() * o.gap;
+    }
+    group.replaceChildren(...parts);
+  };
+
+  const HERO_LAYERS = [
+    ['sky-far', { seed: 41, width: 1600, bottom: 700, base: 560, hmin: 60, hmax: 190, wmin: 34, wmax: 80, gap: 8, fill: '#0f1838', light: 0.65, lit: 0.08, rowStep: 16, columnStep: 13, windowWidth: 3, windowHeight: 5 }],
+    ['sky-mid', { seed: 51, width: 1600, bottom: 700, base: 640, hmin: 90, hmax: 260, wmin: 50, wmax: 110, gap: 5, neon: 0.2, fill: '#0a1029', light: 0.65, lit: 0.14, rowStep: 20, columnStep: 16, windowWidth: 4, windowHeight: 7, detail: 14 }],
+    ['sky-near', { seed: 61, width: 1600, bottom: 700, base: 720, hmin: 120, hmax: 330, wmin: 64, wmax: 140, gap: 10, neon: 0.28, fill: '#04060c', light: 0.65, lit: 0.2, rowStep: 24, columnStep: 20, windowWidth: 5, windowHeight: 8, detail: 20, rim: true }],
+  ];
+
+  app.drawHeroSkyline = () => {
+    HERO_LAYERS.forEach(([id, options]) => app.skyline(document.getElementById(id), options));
+  };
+
+  app.random = random;
+  app.svgNode = create;
 })(window.app);

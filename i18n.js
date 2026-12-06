@@ -7,8 +7,9 @@ window.app = window.app || {};
 
     document.documentElement.lang = lang;
     document.title = text.meta_title;
+    // data-i-in pins an element to one language, for text that is shown before a language is chosen.
     document.querySelectorAll('[data-i]').forEach((element) => {
-      element.textContent = text[element.dataset.i];
+      element.textContent = (dictionary[element.dataset.iIn] || text)[element.dataset.i];
     });
     document.querySelectorAll('[data-i-label]').forEach((element) => {
       element.setAttribute('aria-label', text[element.dataset.iLabel]);
