@@ -52,7 +52,7 @@ for (const width of [320, 360, 390, 430]) {
     expect(atTop).toMatchObject({ top: 0, oneRow: true, inside: true, noSideScroll: true });
     expect(atTop.height).toBeLessThanOrEqual(64);
     await page.evaluate(() => document.getElementById('experience').scrollIntoView({ block: 'start' }));
-    await page.waitForTimeout(1500);
+    await expect.poll(() => page.evaluate(() => Math.round(document.getElementById('experience').getBoundingClientRect().top)), { timeout: 6000 }).toBeLessThanOrEqual(120);
     expect(await measure()).toMatchObject({ top: 0, oneRow: true, inside: true, noSideScroll: true });
   });
 }

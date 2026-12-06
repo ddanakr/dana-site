@@ -356,12 +356,13 @@ window.app = window.app || {};
 
   // iOS plays Web Audio as "ambient", which the ringer switch mutes. Safari 16.4+ lets the page ask for "playback";
   // older versions are unlocked by playing a silent <audio> element inside the same click.
+  let unlock = null;
   const allowSoundOnSilentSwitch = () => {
     if (navigator.audioSession) {
       navigator.audioSession.type = 'playback';
       return;
     }
-    const unlock = new Audio(SILENT_WAV);
+    if (!unlock) unlock = new Audio(SILENT_WAV);
     unlock.play().catch(() => {});
   };
 
@@ -382,6 +383,8 @@ window.app = window.app || {};
 
   const stop = () => {
     on = false;
+    // Give the audio session back so the page does not interrupt other apps' sound while the music is off.
+    if (navigator.audioSession) navigator.audioSession.type = 'auto';
     const ending = run;
     run = null;
     if (!ending) return;

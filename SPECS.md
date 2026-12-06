@@ -36,7 +36,7 @@ A single-author portfolio in three languages (KK, RU, EN) with a cinematic intro
 | NFR-04 | Accessibility | Every interactive element is keyboard-reachable with a visible focus ring; meaningful images and icons have text alternatives. | Keyboard pass, Lighthouse accessibility ≥ 90 |
 | NFR-05 | Accessibility | With `prefers-reduced-motion` the intro, smooth scroll and parallax are off; sound never starts without an explicit click. | OS setting test |
 | NFR-06 | Compatibility | Current Chrome, Firefox, Safari and Edge; 360–1920 px width without horizontal scrolling. | Manual pass at 360, 768, 1280, 1920 px |
-| NFR-07 | Security and privacy | HTTPS, no analytics or trackers, no visitor data stored, only items classified Public are published. | Network review, content inventory |
+| NFR-07 | Security and privacy | HTTPS, no analytics or trackers, no visitor data stored, only items classified Public are published. Known host limitation: InfinityFree's free hosting answers a first visit with a browser-check page that sets its own `__test` cookie; the site's code sets no cookies. | Network review, content inventory |
 | NFR-08 | Internationalisation | KK, RU and EN render with full glyph coverage (ә ғ қ ң ө ұ ү һ і); no text outside the dictionary. | Visual check in three languages, code search |
 | NFR-09 | Maintainability | Plain HTML/CSS/JS, no build step; the site files are uploaded to InfinityFree as they are. | Deployment dry run |
 | NFR-10 | Legal | No copied frames, characters, logos or music from third-party franchises; every asset is original or has a recorded licence. | Asset table below |
@@ -220,6 +220,8 @@ One static page. Files: `index.html`, `style.css`, `fonts/`, `main.js` (state: w
 | DD-06 | Fira family, self-hosted | Syne, Space Grotesk, JetBrains Mono | NFR-08, NFR-03 |
 | DD-07 | Section colours via one CSS custom property and a scroll trigger | Separate stylesheets per colour | FR-11, FR-13, NFR-03 |
 | DD-08 | Card reveals use an opaque curtain panel that shrinks by `transform`; the rim-light colour changes by crossfading two orb sets with `opacity` | `clip-path` curtains; animating the colour of one gradient | FR-11, NFR-05 |
+
+Defects found in device testing on iOS Safari (fixed in the deployment PR; they refine NFR-04, NFR-06 and FR-12): D-12 the skip link was visible without focus; D-13 the phone header was two rows and not pinned to the top edge; D-14 the music was silent on iOS.
 
 ## 9. Assets and licences
 

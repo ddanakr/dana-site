@@ -641,7 +641,7 @@ html.stealth *, html.stealth *::before, html.stealth *::after { animation: none 
   .menu-toggle {
     display: block;
     flex: none;
-    padding: 9px 9px;
+    padding: 9px;
     border: 1px solid var(--line);
     border-radius: 999px;
     background: transparent;

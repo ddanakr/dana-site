@@ -81,6 +81,8 @@ npm test
 2. Upload only these files and folders to `htdocs`: `index.html`, `style.css`, `main.js`, `i18n.js`, `translations.js`, `intro.js`, `scroll.js`, `effects.js`, `menu.js`, `audio.js`, `eggs.js`, `notfound.js`, `404.html`, `.htaccess` and `fonts/`. Do not upload anything else, in particular `.git/`, `.env` files, editor folders, documentation or tooling. Use the online file manager or FTP. `npm run package` copies exactly these files into the git-ignored `deploy/` folder and lists them with sizes; upload the contents of `deploy/`. `.htaccess` is a hidden file (leading dot): enable "show hidden files" in the file manager or use an FTP client that shows dotfiles.
 3. Open the HTTPS address and check all three languages, the intro skip and the footer links; open an unknown path to see the 404 page. `npm run test:live` runs the deployed-site checks against `BASE_URL` (default: the live address).
 
+Notes: InfinityFree's free hosting sends first-time visitors a small browser-check page that sets its own `__test` cookie; the site itself sets no cookies (see NFR-07 in `SPECS.md`). The 404 page uses root-absolute paths, so the site must be served from the domain root.
+
 ## Documentation
 
 - `SPECS.md` — functional and non-functional requirements, user stories, content inventory, design decisions
