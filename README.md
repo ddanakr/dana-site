@@ -37,7 +37,10 @@ menu.js             "Sections" dropdown on narrow screens
 effects.js          section bands, grain, rim light, spotlight borders, magnetic buttons
 audio.js            synthesized music loop
 eggs.js             hidden interactions
-docs/               UML sources (Mermaid) and design notes
+docs/               UML sources (Mermaid), design notes and the test traceability matrix
+tests/              Playwright end-to-end tests (never deployed)
+package.json        test tooling only (@playwright/test)
+playwright.config.js  test runner settings
 prototype/          approved visual prototype, reference only
 SPECS.md            requirements, content, design decisions
 AGENTS.md           rules for coding agents
@@ -56,6 +59,18 @@ python3 -m http.server 8000
 # open http://localhost:8000
 ```
 
+## Testing
+
+End-to-end tests use Playwright (Chromium only) and need Node.js 18 or newer. The runner starts its own static server on port 4173.
+
+```bash
+npm install
+npx playwright install chromium
+npm test
+```
+
+`npm run test:headed` runs the same tests in a visible browser. Every test is named after the requirement IDs it proves; `docs/traceability.md` maps tests to requirements. The tests are not part of the deployment.
+
 ## Deploy to InfinityFree
 
 1. Create a free hosting account and a free subdomain, and enable the free SSL certificate.
@@ -66,6 +81,7 @@ python3 -m http.server 8000
 
 - `SPECS.md` — functional and non-functional requirements, user stories, content inventory, design decisions
 - `docs/uml-sequence.mmd` and `docs/uml-state.mmd` — UML diagrams in Mermaid
+- `docs/traceability.md` — which test proves which requirement
 - `AGENTS.md` — conventions, definition of done and review rules
 
 ## Credits and licences

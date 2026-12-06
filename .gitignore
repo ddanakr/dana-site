@@ -17,3 +17,8 @@ $RECYCLE.BIN/
 .env
 .env.*
 .claude/settings.local.json
+
+# Test tooling
+node_modules/
+test-results/
+playwright-report/
