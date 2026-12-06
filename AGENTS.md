@@ -38,7 +38,7 @@ A static trilingual (KK, RU, EN) personal website for Dana Kairat, deployed to I
 
 ### Review loop
 
-After /review-pr, fix every finding yourself without asking, re-run the review, and repeat until the verdict is APPROVE with no Blocker or Major. Ask the author first only when a fix would change visible texts or content, requirements in SPECS.md, the visual design direction, dependencies or the PR scope; for those, stop and present options. Log every finding in the PR description as accepted, corrected, deferred or rejected, with a one-line reason. Visually check screenshots yourself before every review, because the reviewer does not run a browser.
+Run /review-pr at most twice per PR. After the first review, fix every Blocker and Major, and any Minor that takes a few minutes; defer Nits, polish and suggestions to a later PR. Run the second review, fix only new Blockers or Majors, then stop and report even if Minor findings remain. Fix without asking unless the fix changes visible texts or content, requirements in SPECS.md, the visual design direction, dependencies or the PR scope. Log every finding in the PR description as accepted, corrected, deferred or rejected with a one-line reason. Check screenshots yourself before each review; the reviewer does not run a browser.
 
 ## 5. Definition of done (every PR)
 
