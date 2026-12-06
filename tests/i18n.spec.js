@@ -23,9 +23,10 @@ for (const lang of LANGS) {
     await expect(page.locator('nav a .dot + span')).toHaveText(EXPECTED[lang].nav);
     await expect(page.locator(`[data-lang="${lang}"]`)).toHaveAttribute('aria-pressed', 'true');
 
-    const mismatches = await page.evaluate((text) => [...document.querySelectorAll('[data-i]')]
-      .filter((element) => element.textContent !== text[element.dataset.i])
-      .map((element) => element.dataset.i), DICTIONARY[lang]);
+    // Elements with data-i-in are pinned to one language (the welcome screen hints).
+    const mismatches = await page.evaluate(({ dictionary, current }) => [...document.querySelectorAll('[data-i]')]
+      .filter((element) => element.textContent !== (dictionary[element.dataset.iIn] || dictionary[current])[element.dataset.i])
+      .map((element) => element.dataset.i), { dictionary: DICTIONARY, current: lang });
     expect(mismatches).toEqual([]);
 
     const labels = await page.evaluate((text) => [...document.querySelectorAll('[data-i-label]')]

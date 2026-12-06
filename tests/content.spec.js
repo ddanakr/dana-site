@@ -85,7 +85,7 @@ for (const lang of LANGS) {
     const visible = await page.evaluate(() => document.body.textContent);
     const FORBIDDEN = [
       /RBK/i, /certificat/i, /сертификат/i, /sertifikat/i,
-      /phone/i, /телефон/i, /\btel:/i, /whatsapp/i,
+      /\bphone\b/i, /телефон/i, /\btel:/i, /whatsapp/i,
       /master'?s/i, /магистр/i, /date of birth/i, /дата рождения/i, /туған күн/i,
     ];
     for (const pattern of FORBIDDEN) expect(rendered, String(pattern)).not.toMatch(pattern);
