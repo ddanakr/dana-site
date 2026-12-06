@@ -242,6 +242,7 @@ window.app = window.app || {};
       });
       magnets.forEach(({ element, moveX, moveY }) => {
         const box = element.getBoundingClientRect();
+        if (box.bottom < 0 || box.top > window.innerHeight) return;
         const centerX = box.left + box.width / 2 - window.gsap.getProperty(element, 'x');
         const centerY = box.top + box.height / 2 - window.gsap.getProperty(element, 'y');
         const dx = pointer.clientX - centerX;

@@ -189,7 +189,17 @@ window.app = window.app || {};
       const target = link.hash === '#top' ? 0 : document.querySelector(link.hash);
       if (target === null) return;
       event.preventDefault();
-      lenis.scrollTo(target, { offset: -parseFloat(document.documentElement.style.getPropertyValue('--header-offset')), duration: ANCHOR_SECONDS });
+      const destination = target === 0 ? document.getElementById('top') : target;
+      lenis.scrollTo(target, {
+        offset: -parseFloat(document.documentElement.style.getPropertyValue('--header-offset')),
+        duration: ANCHOR_SECONDS,
+        // Like a native jump: the address shows the section and keyboard focus continues from it.
+        onComplete: () => {
+          destination.tabIndex = -1;
+          destination.focus({ preventScroll: true });
+          window.history.pushState(null, '', link.hash);
+        },
+      });
     });
   };
 

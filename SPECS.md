@@ -216,6 +216,7 @@ One static page. Files: `index.html`, `style.css`, `fonts/`, `main.js` (state: w
 | DD-05 | Contact by links only | Contact form; form service | FR-10, NFR-07, NFR-09 |
 | DD-06 | Fira family, self-hosted | Syne, Space Grotesk, JetBrains Mono | NFR-08, NFR-03 |
 | DD-07 | Section colours via one CSS custom property and a scroll trigger | Separate stylesheets per colour | FR-11, FR-13, NFR-03 |
+| DD-08 | Card reveals use an opaque curtain panel that shrinks by `transform`; the rim-light colour changes by crossfading two orb sets with `opacity` | `clip-path` curtains; animating the colour of one gradient | FR-11, NFR-05 |
 
 ## 9. Assets and licences
 

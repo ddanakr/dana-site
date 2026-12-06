@@ -183,7 +183,7 @@ body {
 a { color: inherit; }
 ul { list-style: none; }
 :focus-visible { outline: 2px solid var(--accent-text); outline-offset: 3px; }
-main:focus, h1[tabindex='-1']:focus { outline: none; }
+main:focus, h1[tabindex='-1']:focus, section[tabindex='-1']:focus, .hero[tabindex='-1']:focus { outline: none; }
 body.lock { overflow: hidden; }
 /* Every text comes from main.js. The welcome screen is not painted before its texts are in place, and the site, which the
    opaque welcome screen covers, is not painted before a language is chosen; this avoids layout shifts while loading. */
@@ -212,7 +212,7 @@ html.atmosphere #rim, html.atmosphere #grain { display: block; }
   opacity: 0.03;
   pointer-events: none;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  animation: grain 0.9s steps(1) infinite;
+  animation: grain 1.8s steps(1) infinite;
 }
 @keyframes grain {
   0% { transform: translate(0, 0); }

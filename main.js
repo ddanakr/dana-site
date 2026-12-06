@@ -52,7 +52,6 @@
     });
   });
 
-
   // The libraries are deferred after the site's own scripts, so the texts appear without waiting for the network.
   // DOMContentLoaded comes after every deferred script has run or failed; only then is motion prepared.
   document.addEventListener('DOMContentLoaded', () => {
