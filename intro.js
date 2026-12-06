@@ -502,7 +502,10 @@ window.app = window.app || {};
     const flood = segment(t, 4.45, DURATION);
     const radius = easeInOut(flood) * Math.hypot(window.innerWidth, window.innerHeight) * 0.62;
     const hudAlpha = (1 - segment(t, 4.3, 4.5)).toFixed(3);
-    hud.forEach((element) => { element.style.opacity = hudAlpha; });
+    hud.forEach((element) => {
+      element.style.opacity = hudAlpha;
+      element.style.visibility = hudAlpha > 0 ? 'visible' : 'hidden';
+    });
     intro.classList.toggle('masking', flood > 0);
     if (flood > 0) intro.style.setProperty('--r', `${radius.toFixed(1)}px`);
     ring.hidden = radius <= 2;
