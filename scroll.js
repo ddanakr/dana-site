@@ -18,6 +18,8 @@ window.app = window.app || {};
   const markCurrent = () => {
     // The footer can push the last section out of the band, so the end of the page selects it.
     current = atEnd ? sections[sections.length - 1] : sections.find((section) => visible.has(section)) || null;
+    // The light of the page follows the section; on the hero it is the hero's own colour.
+    app.setRim(current || document.getElementById('top'));
     document.querySelectorAll('nav a').forEach((link) => {
       if (current !== null && link.hash === `#${current.id}`) link.setAttribute('aria-current', 'location');
       else link.removeAttribute('aria-current');
@@ -94,6 +96,120 @@ window.app = window.app || {};
     VISITOR_INPUT.forEach((type) => {
       window.addEventListener(type, () => { inputs += 1; }, { capture: true, passive: true });
     });
+  };
+
+  // ---- smooth scroll and reveals ----
+  // Everything below is progressive enhancement: the hidden-before-reveal states are applied only here, after
+  // GSAP and ScrollTrigger are known to be loaded, so a blocked CDN or reduced motion leaves all content visible.
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const HEADING_START = 'top 88%';
+  const CARD_START = 'top 90%';
+  const WORD_HIDDEN_PERCENT = 118;
+  const CARD_RISE_PIXELS = 70;
+  const ANCHOR_SECONDS = 1.6;
+  let lenis = null;
+
+  app.canAnimate = () => !reducedMotion.matches && Boolean(window.gsap && window.ScrollTrigger);
+
+  const splitWords = (element) => {
+    const nodes = [];
+    element.textContent.trim().split(/\s+/).forEach((word, index) => {
+      const inner = document.createElement('span');
+      inner.className = 'word-inner';
+      inner.textContent = word;
+      const outer = document.createElement('span');
+      outer.className = 'word';
+      outer.append(inner);
+      if (index) nodes.push(document.createTextNode(' '));
+      nodes.push(outer);
+    });
+    element.replaceChildren(...nodes);
+    return element.querySelectorAll('.word-inner');
+  };
+
+  const hideHeading = (element) => {
+    if (!element.dataset.revealed) window.gsap.set(splitWords(element), { yPercent: WORD_HIDDEN_PERCENT });
+  };
+
+  const revealHeading = (element) => {
+    if (element.dataset.revealed) return;
+    element.dataset.revealed = 'true';
+    window.gsap.to(element.querySelectorAll('.word-inner'), { yPercent: 0, duration: 1.25, ease: 'power4.out', stagger: 0.06 });
+  };
+
+  // The curtain is an opaque panel that shrinks away (transform only); the card itself rises and fades in.
+  const hideCard = (card) => {
+    const curtain = document.createElement('i');
+    curtain.className = 'curtain';
+    curtain.setAttribute('aria-hidden', 'true');
+    card.append(curtain);
+    window.gsap.set(card, { opacity: 0, y: CARD_RISE_PIXELS });
+    return curtain;
+  };
+
+  const revealCard = (card, curtain) => {
+    window.gsap.to(card, { opacity: 1, y: 0, duration: 1.1, ease: 'power4.out', clearProps: 'opacity,transform' });
+    window.gsap.fromTo(curtain, { scaleY: 1 }, { scaleY: 0, duration: 1.4, ease: 'power4.out', onComplete: () => curtain.remove() });
+  };
+
+  const showEverything = () => {
+    document.querySelectorAll('.curtain').forEach((curtain) => curtain.remove());
+    window.gsap.set('.card, .word-inner', { clearProps: 'all' });
+  };
+
+  const createReveals = () => {
+    const headings = [...document.querySelectorAll('[data-words]')];
+    headings.forEach((heading) => {
+      hideHeading(heading);
+      // A jump past the heading fires onLeave without a visible onEnter, so both reveal it.
+      const reveal = () => revealHeading(heading);
+      window.ScrollTrigger.create({ trigger: heading, start: HEADING_START, once: true, onEnter: reveal, onLeave: reveal });
+    });
+    document.querySelectorAll('.card').forEach((card) => {
+      const curtain = hideCard(card);
+      const reveal = () => revealCard(card, curtain);
+      window.ScrollTrigger.create({ trigger: card, start: CARD_START, once: true, onEnter: reveal, onLeave: reveal });
+    });
+    document.addEventListener('langchange', () => {
+      headings.forEach(hideHeading);
+      window.ScrollTrigger.refresh();
+    });
+  };
+
+  const createLenis = () => {
+    if (!window.Lenis) return;
+    lenis = new window.Lenis({ lerp: 0.085, smoothWheel: true });
+    lenis.stop();
+    lenis.on('scroll', window.ScrollTrigger.update);
+    window.gsap.ticker.add((time) => lenis.raf(time * 1000));
+    window.gsap.ticker.lagSmoothing(0);
+    document.addEventListener('click', (event) => {
+      const link = event.target.closest('a[href^="#"]');
+      if (!link || link.classList.contains('skip-link') || event.defaultPrevented) return;
+      const target = link.hash === '#top' ? 0 : document.querySelector(link.hash);
+      if (target === null) return;
+      event.preventDefault();
+      lenis.scrollTo(target, { offset: -parseFloat(document.documentElement.style.getPropertyValue('--header-offset')), duration: ANCHOR_SECONDS });
+    });
+  };
+
+  app.prepareScroll = () => {
+    if (!app.canAnimate()) return;
+    window.gsap.registerPlugin(window.ScrollTrigger);
+    try {
+      createReveals();
+      createLenis();
+    } catch (error) {
+      showEverything();
+      throw error;
+    }
+    document.fonts.ready.then(() => window.ScrollTrigger.refresh());
+  };
+
+  // Smooth scroll begins only when the intro has ended and the page is unlocked.
+  app.startScroll = () => {
+    if (lenis) lenis.start();
+    if (app.canAnimate()) window.ScrollTrigger.refresh();
   };
 
   // Text length differs between languages, so restore the reading position inside the current section.

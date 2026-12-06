@@ -88,7 +88,7 @@ window.app = window.app || {};
       create('defs', {}, [
         gradient(`tail-shade-${id}`, { x2: 1, y2: 0 }, [[0, '#000', 0.5], [0.3, '#fff', 0.22], [0.6, '#000', 0.1], [1, '#000', 0.5]]),
       ]),
-      ...TAILS.flatMap((d) => [create('path', { class: 'dyed', d }), create('path', { fill: shade, d })]),
+      create('g', { class: 'tails' }, TAILS.flatMap((d) => [create('path', { class: 'dyed', d }), create('path', { fill: shade, d })])),
       create('rect', { class: 'dyed', ...block }),
       create('rect', { fill: shade, ...block }),
       create('path', { d: 'M40 33c12-7 28-7 40 0M40 42c12 6 28 6 40 0', fill: 'none', stroke: '#000', 'stroke-opacity': 0.35, 'stroke-width': 2.2, 'stroke-linecap': 'round' }),
@@ -170,6 +170,101 @@ window.app = window.app || {};
 
   app.drawHeroSkyline = () => {
     HERO_LAYERS.forEach(([id, options]) => app.skyline(document.getElementById(id), options));
+  };
+
+  // ---- atmosphere and pointer effects ----
+  const FINE_POINTER = '(hover: hover) and (pointer: fine)';
+  const RIM_FADE_SECONDS = 1.5;
+  const MAGNET_PULL = 0.32;
+  const MAGNET_REACH = 0.85;
+  const SWAY_DEGREES = 4;
+  const TAIL_PIVOT = '60 44';
+  const rimSets = [...document.querySelectorAll('.rim-set')];
+  let rimFront = 0;
+  let rimColor = null;
+
+  const accentRgb = (element) => {
+    const hex = getComputedStyle(element).getPropertyValue('--accent').trim().replace('#', '');
+    return [0, 2, 4].map((i) => parseInt(hex.slice(i, i + 2), 16)).join(',');
+  };
+
+  // Two sets of orbs crossfade by opacity: the hidden set takes the new colour, then the sets swap.
+  // Without motion the colour simply changes.
+  app.setRim = (element) => {
+    const color = accentRgb(element);
+    if (color === rimColor) return;
+    const first = rimColor === null;
+    rimColor = color;
+    if (first || !app.canAnimate()) {
+      rimSets[rimFront].style.setProperty('--rim-rgb', color);
+      return;
+    }
+    const back = rimSets[1 - rimFront];
+    back.style.setProperty('--rim-rgb', color);
+    window.gsap.to(back, { opacity: 1, duration: RIM_FADE_SECONDS, ease: 'power2.inOut', overwrite: true });
+    window.gsap.to(rimSets[rimFront], { opacity: 0, duration: RIM_FADE_SECONDS, ease: 'power2.inOut', overwrite: true });
+    rimFront = 1 - rimFront;
+  };
+
+  const driftOrbs = () => {
+    [['.o1', -10, 8, 9], ['.o2', 12, -9, 11], ['.o3', -30, 20, 13]].forEach(([selector, xPercent, yPercent, duration]) => {
+      window.gsap.to(selector, { xPercent, yPercent, duration, yoyo: true, repeat: -1, ease: 'sine.inOut' });
+    });
+  };
+
+  // The band tails sway while their band is on screen.
+  const swayTails = () => {
+    document.querySelectorAll('.tails').forEach((tails, index) => {
+      const sway = window.gsap.to(tails, { rotation: SWAY_DEGREES, svgOrigin: TAIL_PIVOT, yoyo: true, repeat: -1, duration: 2.4, ease: 'sine.inOut', paused: true });
+      sway.progress((index * 0.23) % 1);
+      window.ScrollTrigger.create({ trigger: tails.closest('.band'), start: 'top bottom', end: 'bottom top', onToggle: ({ isActive }) => sway.paused(!isActive) });
+    });
+  };
+
+  // Spotlight card borders and magnetic buttons follow the cursor; touch screens get neither.
+  const followPointer = () => {
+    const cards = [...document.querySelectorAll('.card')];
+    const magnets = [...document.querySelectorAll('.brand, .pill, .button')].map((element) => ({
+      element,
+      moveX: window.gsap.quickTo(element, 'x', { duration: 0.7, ease: 'power3' }),
+      moveY: window.gsap.quickTo(element, 'y', { duration: 0.7, ease: 'power3' }),
+    }));
+    let pending = 0;
+    let pointer = null;
+
+    const update = () => {
+      pending = 0;
+      cards.forEach((card) => {
+        const box = card.getBoundingClientRect();
+        if (box.bottom < 0 || box.top > window.innerHeight) return;
+        card.style.setProperty('--mx', `${pointer.clientX - box.left}px`);
+        card.style.setProperty('--my', `${pointer.clientY - box.top}px`);
+      });
+      magnets.forEach(({ element, moveX, moveY }) => {
+        const box = element.getBoundingClientRect();
+        const centerX = box.left + box.width / 2 - window.gsap.getProperty(element, 'x');
+        const centerY = box.top + box.height / 2 - window.gsap.getProperty(element, 'y');
+        const dx = pointer.clientX - centerX;
+        const dy = pointer.clientY - centerY;
+        const near = Math.hypot(dx, dy) < Math.max(box.width, box.height) * MAGNET_REACH;
+        moveX(near ? dx * MAGNET_PULL : 0);
+        moveY(near ? dy * MAGNET_PULL : 0);
+      });
+      window.gsap.to('.o3', { x: (pointer.clientX / window.innerWidth - 0.5) * 80, y: (pointer.clientY / window.innerHeight - 0.5) * 60, duration: 1.6, ease: 'power3.out', overwrite: 'auto' });
+    };
+
+    document.addEventListener('pointermove', (event) => {
+      pointer = event;
+      if (!pending) pending = requestAnimationFrame(update);
+    }, { passive: true });
+  };
+
+  app.startEffects = () => {
+    if (!app.canAnimate()) return;
+    window.gsap.registerPlugin(window.ScrollTrigger);
+    driftOrbs();
+    swayTails();
+    if (window.matchMedia(FINE_POINTER).matches) followPointer();
   };
 
   app.random = random;
