@@ -351,9 +351,24 @@ window.app = window.app || {};
     });
   };
 
+  // One silent sample (44.1 kHz, 16-bit mono WAV).
+  const SILENT_WAV = 'data:audio/wav;base64,UklGRiYAAAAAVkFWRWZtdCAQAAAAAQABAESsAAAIsQIAAgAQAGRhdGEEAAAAAAAAAA==';
+
+  // iOS plays Web Audio as "ambient", which the ringer switch mutes. Safari 16.4+ lets the page ask for "playback";
+  // older versions are unlocked by playing a silent <audio> element inside the same click.
+  const allowSoundOnSilentSwitch = () => {
+    if (navigator.audioSession) {
+      navigator.audioSession.type = 'playback';
+      return;
+    }
+    const unlock = new Audio(SILENT_WAV);
+    unlock.play().catch(() => {});
+  };
+
   const start = () => {
     const Context = window.AudioContext || window.webkitAudioContext;
     if (!Context) return;
+    allowSoundOnSilentSwitch();
     window.clearTimeout(stopTimer);
     if (cleanup) cleanup();
     if (!context) {
@@ -405,6 +420,10 @@ window.app = window.app || {};
       if (!context || !on) return;
       if (document.hidden) context.suspend();
       else context.resume();
+    });
+    // Safari restores a page from its back-forward cache with the context suspended.
+    window.addEventListener('pageshow', () => {
+      if (context && on && !document.hidden) context.resume();
     });
     syncUi();
   };

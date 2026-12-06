@@ -65,11 +65,11 @@ python3 -m http.server 8000
 
 ## Testing
 
-End-to-end tests use Playwright (Chromium only) and need Node.js 18 or newer. The runner starts its own static server on port 4173.
+End-to-end tests use Playwright (Chromium, plus WebKit with an iPhone 13 profile for the phone header, skip link, welcome screen and music) and need Node.js 18 or newer. The runner starts its own static server on port 4173.
 
 ```bash
 npm install
-npx playwright install chromium
+npx playwright install chromium webkit
 npm test
 ```
 

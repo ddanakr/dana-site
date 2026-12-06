@@ -392,3 +392,35 @@ test('FR-12, FR-13, NFR-07: music, the manhole, Stealth mode and the keys cause 
   expect(problems).toEqual([]);
   expect(infos.filter((text) => text.includes('github.com/ddanakr') && text.includes('1'))).toHaveLength(1);
 });
+
+test('FR-12, D-14: a click asks for the playback audio session; without that API a silent clip unlocks audio in the same click', async ({ page }) => {
+  await page.addInitScript(() => {
+    window.sessionTypes = [];
+    window.silentPlays = 0;
+    let type = 'auto';
+    Object.defineProperty(navigator, 'audioSession', { configurable: true, get: () => ({ get type() { return type; }, set type(value) { type = value; window.sessionTypes.push(value); } }) });
+    HTMLMediaElement.prototype.play = function play() { window.silentPlays += 1; return Promise.resolve(); };
+  });
+  await openWelcome(page);
+  expect(await page.evaluate(() => window.sessionTypes)).toEqual([]);
+  await welcomeMusic(page).click();
+  expect(await page.evaluate(() => ({ types: window.sessionTypes, plays: window.silentPlays }))).toEqual({ types: ['playback'], plays: 0 });
+
+  await page.addInitScript(() => Object.defineProperty(navigator, 'audioSession', { configurable: true, get: () => undefined }));
+  await page.reload();
+  await page.evaluate(() => { window.silentPlays = 0; HTMLMediaElement.prototype.play = function play() { window.silentPlays += 1; return Promise.resolve(); }; });
+  await welcomeMusic(page).click();
+  expect(await page.evaluate(() => window.silentPlays)).toBe(1);
+});
+
+test('FR-12, D-14: a restored page (pageshow) resumes a suspended context only while the music is on', async ({ page }) => {
+  await spyOnAudio(page);
+  await openWelcome(page);
+  await page.evaluate(() => window.dispatchEvent(new PageTransitionEvent('pageshow')));
+  expect(await contexts(page)).toEqual([]);
+  await welcomeMusic(page).click();
+  await page.evaluate(() => window.audioContexts[0].suspend());
+  await expect.poll(() => contexts(page)).toEqual(['suspended']);
+  await page.evaluate(() => window.dispatchEvent(new PageTransitionEvent('pageshow')));
+  await expect.poll(() => contexts(page)).toEqual(['running']);
+});

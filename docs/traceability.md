@@ -2,7 +2,7 @@
 
 Every automated test is named after the requirement IDs it proves (`ID, ID: what is checked`). Tests that run once per language, viewport or section are grouped into one row with their number of variants. Requirement IDs come from `SPECS.md`; an acceptance criterion also lists its user story and the requirements that story covers, so the requirement column can list more IDs than the test name carries; such a requirement is only covered as far as that criterion goes. Run all tests with `npm test`; this file is regenerated from the test names and the last results with `npm run trace`.
 
-Status as of the last run: **201 pass, 0 fail, 0 skipped**. No test name mentions these requirements or acceptance criteria (the feature is not built, it is covered only through the acceptance criteria of its story, or it can only be checked by hand): FR-02, FR-07, FR-08, FR-10, NFR-09. The step counter has no requirement of its own and is filed under FR-06 (Education section).
+Status as of the last run: **210 pass, 0 fail, 1 skipped**. No test name mentions these requirements or acceptance criteria (the feature is not built, it is covered only through the acceptance criteria of its story, or it can only be checked by hand): FR-02, FR-07, FR-08, FR-10, NFR-09. The step counter has no requirement of its own and is filed under FR-06 (Education section).
 
 | Test name | File | Requirement IDs (FR / NFR / US / AC) | Status |
 | --- | --- | --- | --- |
@@ -114,6 +114,8 @@ Status as of the last run: **201 pass, 0 fail, 0 skipped**. No test name mention
 | AC-09.3: anchor links still work after Stealth mode | tests/sound-eggs.spec.js | FR-13, US-09, AC-09.3 | pass |
 | C-24: the privacy statement is in the footer (3 variants) | tests/sound-eggs.spec.js |  | pass |
 | FR-12, FR-13, NFR-07: music, the manhole, Stealth mode and the keys cause no new network requests and no console problems | tests/sound-eggs.spec.js | FR-12, FR-13, NFR-07 | pass |
+| FR-12, D-14: a click asks for the playback audio session; without that API a silent clip unlocks audio in the same click | tests/sound-eggs.spec.js | FR-12 | pass |
+| FR-12, D-14: a restored page (pageshow) resumes a suspended context only while the music is on | tests/sound-eggs.spec.js | FR-12 | pass |
 | AC-01.1, FR-01: on load only the welcome screen is visible and interactive | tests/welcome-intro.spec.js | FR-01, FR-02, NFR-08, US-01, AC-01.1 | pass |
 | AC-01.1, NFR-07: the welcome screen stores nothing and is shown again on every load | tests/welcome-intro.spec.js | FR-01, FR-02, NFR-07, NFR-08, US-01, AC-01.1 | pass |
 | AC-01.2, FR-01: choosing kk on the welcome screen sets lang, text and the intro skip label | tests/welcome-intro.spec.js | FR-01, FR-02, NFR-08, US-01, AC-01.2 | pass |
@@ -138,3 +140,11 @@ Status as of the last run: **201 pass, 0 fail, 0 skipped**. No test name mention
 | AC-02.1, AC-02.3: when the intro ends, by itself, by Skip or by Esc, nothing of it is left over the site | tests/welcome-intro.spec.js | FR-03, FR-04, NFR-05, US-02, AC-02.1, AC-02.3 | pass |
 | AC-02.3, FR-03: the label, progress bars and Skip button fade out before the light flood reaches the header | tests/welcome-intro.spec.js | FR-03, FR-04, NFR-05, US-02, AC-02.3 | pass |
 | AC-01.1: language rows share one left edge and show no selection box | tests/welcome-intro.spec.js | FR-01, FR-02, NFR-08, US-01, AC-01.1 | pass |
+| AC-01.1, FR-01: the welcome screen fits an iPhone and offers three languages | tests/mobile.spec.js | FR-01, FR-02, NFR-08, US-01, AC-01.1 | pass |
+| NFR-04, D-12: the skip link is clipped away on load and after the intro, and appears only on keyboard focus | tests/mobile.spec.js | NFR-04 | pass |
+| NFR-06, D-13: the phone header is one compact row pinned to the top and nothing overflows at 320px in Kazakh | tests/mobile.spec.js | NFR-06 | pass |
+| NFR-06, D-13: the phone header is one compact row pinned to the top and nothing overflows at 360px in Kazakh | tests/mobile.spec.js | NFR-06 | pass |
+| NFR-06, D-13: the phone header is one compact row pinned to the top and nothing overflows at 390px in Kazakh | tests/mobile.spec.js | NFR-06 | pass |
+| NFR-06, D-13: the phone header is one compact row pinned to the top and nothing overflows at 430px in Kazakh | tests/mobile.spec.js | NFR-06 | pass |
+| NFR-04, D-13: on a phone the music control is an icon button with a translated name and a pressed state | tests/mobile.spec.js | NFR-04 | pass |
+| FR-12, D-14: after a tap the audio context is running and the session is set to playback | tests/mobile.spec.js | FR-12 | skipped |
