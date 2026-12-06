@@ -2,7 +2,7 @@
 
 Every automated test is named after the requirement IDs it proves (`ID, ID: what is checked`). Tests that run once per language, viewport or section are grouped into one row with their number of variants. Requirement IDs come from `SPECS.md`; an acceptance criterion also lists its user story and the requirements that story covers, so the requirement column can list more IDs than the test name carries; such a requirement is only covered as far as that criterion goes. Run all tests with `npm test`; this file is regenerated from the test names and the last results with `npm run trace`.
 
-Status as of the last run: **143 pass, 0 fail, 0 skipped**. No test name mentions these requirements or acceptance criteria (the feature is not built, it is covered only through the acceptance criteria of its story, or it can only be checked by hand): FR-02, FR-07, FR-08, FR-10, FR-11, FR-12, FR-13, NFR-02, NFR-09, AC-08.1, AC-08.2, AC-09.1, AC-09.2, AC-09.3. The step counter has no requirement of its own and is filed under FR-06 (Education section).
+Status as of the last run: **146 pass, 0 fail, 0 skipped**. No test name mentions these requirements or acceptance criteria (the feature is not built, it is covered only through the acceptance criteria of its story, or it can only be checked by hand): FR-02, FR-07, FR-08, FR-10, FR-11, FR-12, FR-13, NFR-02, NFR-09, AC-08.1, AC-08.2, AC-09.1, AC-09.2, AC-09.3. The step counter has no requirement of its own and is filed under FR-06 (Education section).
 
 | Test name | File | Requirement IDs (FR / NFR / US / AC) | Status |
 | --- | --- | --- | --- |
@@ -89,5 +89,5 @@ Status as of the last run: **143 pass, 0 fail, 0 skipped**. No test name mention
 | AC-08.3, FR-15: the music switch on the welcome screen is visual only and stays off | tests/welcome-intro.spec.js | FR-12, FR-15, US-08, AC-08.3 | pass |
 | FR-09: Beyond code & Next shows the hobbies and the plans (3 variants) | tests/welcome-intro.spec.js | FR-09 | pass |
 | FR-05, NFR-10: the hero skyline is inline, decorative, drawn in code and holds no image | tests/welcome-intro.spec.js | FR-05, NFR-10 | pass |
-| NFR-03, AC-07.3: hero text keeps its contrast over the city skyline (9 variants) | tests/welcome-intro.spec.js | NFR-03, NFR-04, US-07, AC-07.3 | pass |
+| NFR-03, AC-07.3: hero text keeps its contrast over the city skyline (12 variants) | tests/welcome-intro.spec.js | NFR-03, NFR-04, US-07, AC-07.3 | pass |
 | AC-01.1, NFR-03: welcome screen text keeps 4.5:1 | tests/welcome-intro.spec.js | FR-01, FR-02, NFR-03, NFR-08, US-01, AC-01.1 | pass |

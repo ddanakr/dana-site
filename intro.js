@@ -5,10 +5,10 @@ window.app = window.app || {};
   // (1.95-3.05), night city (2.7-4.0), street and manhole (3.3-4.6), light flood into the hero (4.45-5.2).
   // The constants below are timings and artwork tuned by eye in the approved prototype.
   const DURATION = 5.2;
-  const SKIP_TARGET = 4.5;
+  const SKIP_TARGET = 4.6;
   const STAR_COUNT = 950;
   const STAR_COLORS = [[255, 255, 255], [150, 195, 255], [196, 160, 255], [140, 232, 240]];
-  const TWO_PI = 6.2832;
+  const TWO_PI = Math.PI * 2;
   const MAX_DPR = 1.5;
 
   const HORIZON_LAYERS = [
@@ -487,7 +487,8 @@ window.app = window.app || {};
     // The street seen from above slides in, zooms to the manhole, and the lid opens.
     const zoom = easeInOut(segment(t, 3.78, 4.6));
     street.style.visibility = t < 3.3 ? 'hidden' : 'visible';
-    // The street breathes between 40% and 100% brightness (as in the approved prototype).
+    // The street breathes between 40% and 100% brightness. The prototype applied the beacon's blink to the
+    // whole street by mistake; it is kept on purpose to match the approved look, and the beacon stays still.
     streetPlane.setAttribute('opacity', (0.4 + 0.6 * Math.abs(Math.sin(t * 5))).toFixed(2));
     street.style.transform = `translateY(${(1 - tilt) * 100}%) scale(${(1 + 3.6 * zoom * zoom).toFixed(4)})`;
     const lift = easeOut(segment(t, 3.95, 4.45));
@@ -567,14 +568,17 @@ window.app = window.app || {};
       show();
       render(t);
     },
-    finish,
   };
 
   skipButton.addEventListener('click', skip);
   document.addEventListener('keydown', (event) => {
     if (event.key === 'Escape') skip();
   });
+  let resizing = 0;
   window.addEventListener('resize', () => {
-    if (!intro.hidden && intro.isConnected) size();
+    cancelAnimationFrame(resizing);
+    resizing = requestAnimationFrame(() => {
+      if (!intro.hidden && intro.isConnected) size();
+    });
   });
 })(window.app);

@@ -275,7 +275,7 @@ test('FR-05, NFR-10: the hero skyline is inline, decorative, drawn in code and h
   expect(await sky.evaluate((element) => getComputedStyle(element).pointerEvents)).toBe('none');
 });
 
-const HERO_SCREENS = [[1280, 800], [360, 740], [1920, 1080]];
+const HERO_SCREENS = [[1280, 800], [768, 1024], [360, 740], [1920, 1080]];
 // Small text must reach 4.5:1 against the brightest pixel behind it; the name is large text (3:1).
 const HERO_TEXT = [['eyebrow', '.hero .eyebrow', 4.5], ['role', '.hero .role', 4.5], ['tagline', '.hero .tagline', 4.5], ['name', '.hero h1', 3]];
 
