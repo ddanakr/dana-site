@@ -16,7 +16,7 @@ const TYPES = {
 http.createServer((request, response) => {
   const urlPath = decodeURIComponent(new URL(request.url, 'http://localhost').pathname);
   const file = path.join(ROOT, urlPath === '/' ? 'index.html' : urlPath);
-  if (!file.startsWith(ROOT)) {
+  if (!file.startsWith(ROOT + path.sep)) {
     response.writeHead(403).end();
     return;
   }
@@ -28,4 +28,4 @@ http.createServer((request, response) => {
     response.writeHead(200, { 'Content-Type': TYPES[path.extname(file)] || 'application/octet-stream', 'Cache-Control': 'no-store' });
     response.end(data);
   });
-}).listen(PORT);
+}).listen(PORT, '127.0.0.1');

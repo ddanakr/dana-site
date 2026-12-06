@@ -2,7 +2,7 @@
 
 Every automated test is named after the requirement IDs it proves (`ID, ID: what is checked`). Tests that run once per language, viewport or section are grouped into one row with their number of variants. Requirement IDs come from `SPECS.md`; an acceptance criterion also lists its user story and the requirements that story covers. Run all tests with `npm test`.
 
-Status as of the last run: **112 pass, 0 fail, 0 known issues**. Not yet covered because the features are not built: welcome screen and intro (FR-01, FR-03, FR-04, US-02), music (FR-12, US-08), hidden interactions (FR-13, US-09), accent colour scrolling (FR-11), the soundtrack link (FR-15), performance numbers (NFR-01, NFR-02). The step counter has no requirement of its own and is filed under FR-06.
+Status as of the last run: **112 pass, 0 fail, 0 known issues**. Not yet covered because the features are not built: welcome screen and intro (FR-01, FR-03, FR-04, US-02), music (FR-12, US-08), hidden interactions (FR-13, US-09), accent colour scrolling (FR-11), the soundtrack link (FR-15), performance numbers (NFR-01, NFR-02). The step counter has no requirement of its own and is filed under FR-06 (Education section). The requirement column is derived from the traceability in `SPECS.md` (an acceptance criterion also lists its user story and the requirements of that story), so it can list more IDs than the test name carries.
 
 | Test name | File | Requirement IDs (FR / NFR / US / AC) | Status |
 | --- | --- | --- | --- |
