@@ -48,25 +48,23 @@ test('AC-08.1, NFR-05: with reduced motion nothing creates an AudioContext or pl
   expect(await contexts(page)).toEqual(['running']);
 });
 
-for (const variant of [1, 2, 3]) {
-  test(`FR-12, NFR-10: music variant ${variant} starts only after a click and runs without errors`, async ({ page }) => {
-    const problems = [];
-    page.on('console', (message) => {
-      if (['error', 'warning'].includes(message.type())) problems.push(message.text());
-    });
-    page.on('pageerror', (error) => problems.push(error.message));
-    await spyOnAudio(page);
-    await page.emulateMedia({ reducedMotion: 'reduce' });
-    await page.goto(`/?test&music=${variant}`);
-    expect(await contexts(page)).toEqual([]);
-    await welcomeMusic(page).click();
-    await page.waitForTimeout(2500);
-    expect(await contexts(page)).toEqual(['running']);
-    await welcomeMusic(page).click();
-    await expect.poll(() => contexts(page)).toEqual(['suspended']);
-    expect(problems).toEqual([]);
+test('FR-12, NFR-10: the music starts only after a click, runs without errors and stops', async ({ page }) => {
+  const problems = [];
+  page.on('console', (message) => {
+    if (['error', 'warning'].includes(message.type())) problems.push(message.text());
   });
-}
+  page.on('pageerror', (error) => problems.push(error.message));
+  await spyOnAudio(page);
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await openWelcome(page);
+  expect(await contexts(page)).toEqual([]);
+  await welcomeMusic(page).click();
+  await page.waitForTimeout(2500);
+  expect(await contexts(page)).toEqual(['running']);
+  await welcomeMusic(page).click();
+  await expect.poll(() => contexts(page)).toEqual(['suspended']);
+  expect(problems).toEqual([]);
+});
 
 test('AC-08.2: the welcome switch and the header switch share one state and start and stop one AudioContext', async ({ page }) => {
   await spyOnAudio(page);
@@ -173,18 +171,46 @@ test('AC-09.1: the keys are ignored with modifier keys and inside text fields', 
   await page.evaluate(() => document.getElementById('probe').remove());
 });
 
-test('AC-09.1: the keys are ignored while focus is on a control and while Stealth mode is on', async ({ page }) => {
+test('AC-09.1: the keys work after clicking a link or a button and are ignored while Stealth mode is on', async ({ page }) => {
   await openSite(page);
+  await page.locator('[data-lang="en"]').click();
   await page.keyboard.press('3');
   await expect.poll(() => frontRimColor(page)).toBe(RIM[3]);
-  await page.locator('[data-lang="en"]').focus();
+  await page.locator('nav a[href="#projects"]').click();
   await page.keyboard.press('2');
-  expect(await frontRimColor(page)).toBe(RIM[3]);
-  await page.evaluate(() => document.getElementById('hero-name').focus());
+  await expect.poll(() => frontRimColor(page)).toBe(RIM[2]);
   await stealthSwitch(page).click();
-  await page.evaluate(() => document.getElementById('hero-name').focus());
-  await page.keyboard.press('2');
-  expect(await frontRimColor(page)).toBe(RIM[3]);
+  await page.keyboard.press('4');
+  expect(await frontRimColor(page)).toBe(RIM[2]);
+  await stealthSwitch(page).click();
+  await page.keyboard.press('4');
+  await expect.poll(() => frontRimColor(page)).toBe(RIM[4]);
+});
+
+test('AC-09.3: Stealth mode during a colour fade leaves one rim set fully visible and the other hidden', async ({ page }) => {
+  await openWelcome(page);
+  await page.evaluate(() => window.app.test.finish());
+  await waitForSite(page);
+  await page.keyboard.press('3');
+  await stealthSwitch(page).click();
+  const opacities = await page.evaluate(() => [...document.querySelectorAll('.rim-set')].map((set) => Number(getComputedStyle(set).opacity)).sort());
+  expect(opacities).toEqual([0, 1]);
+});
+
+test('AC-09.3, NFR-04: the Stealth state is shown by the icon as well as by colour, and the buttons have 3:1 borders', async ({ page }) => {
+  await openSite(page);
+  const slash = page.locator('.stealth-toggle path + path');
+  await expect(slash).toBeHidden();
+  const ratio = (selector) => page.locator(selector).evaluate((element) => {
+    const channel = (value) => { const v = value / 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; };
+    const luminance = (color) => { const [r, g, b] = color.match(/[0-9.]+/g).map(Number); return 0.2126 * channel(r) + 0.7152 * channel(g) + 0.0722 * channel(b); };
+    const [light, dark] = [luminance(getComputedStyle(element).borderTopColor), luminance(getComputedStyle(document.querySelector('header')).backgroundColor)].sort((x, y) => y - x);
+    return (light + 0.05) / (dark + 0.05);
+  });
+  expect(await ratio('.music-toggle')).toBeGreaterThanOrEqual(3);
+  expect(await ratio('.stealth-toggle')).toBeGreaterThanOrEqual(3);
+  await stealthSwitch(page).click();
+  await expect(slash).toBeVisible();
 });
 
 test('AC-09.1: the keys do nothing on the welcome screen', async ({ page }) => {

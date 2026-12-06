@@ -1,12 +1,10 @@
 window.app = window.app || {};
 
 // Original background music, synthesized live with the Web Audio API: no audio files and no samples.
-// Three variants of the same idea (hip-hop meets rap-rock, action-cartoon energy) can be chosen with
-// ?music=1, ?music=2 or ?music=3 (default 1). Every pattern below was written for this site.
-//   1 Rap-rock:        100 BPM, E minor, palm-muted guitar chug and riff, scratches, brass, sidechained bass.
-//   2 Boom-bap heavy:   94 BPM, D minor, dusty swung drums, sub-bass slides, scratch fills, guitar in the second half.
-//   3 Action trailer:  108 BPM, A minor, driving drums with toms, staccato riff, risers and impacts.
-// Each plays a 2-bar build-in once, then a 16-bar loop with a fill every 8 bars.
+// Boom-bap hip-hop with rap-rock elements: 94 BPM, D minor, dusty swung drums with a heavy snare, a glide
+// sub bass that ducks on every kick, scratch fills, brass hits and guitar stabs in the second half.
+// It plays a 2-bar build-in once, then a 16-bar loop with a fill every 8 bars. Every pattern below was
+// written for this site.
 ((app, dictionary) => {
   const STEPS_PER_BAR = 16;
   const LOOP_BARS = 16;
@@ -35,12 +33,11 @@ window.app = window.app || {};
   // A pattern is a string of 16 steps: x is a full hit, o a soft one, . a rest.
   const level = (pattern, step) => (pattern[step] === 'x' ? 1 : pattern[step] === 'o' ? 0.5 : 0);
 
-  // One entry per variant: tempo, swing and the roots of the 16 loop bars (MIDI numbers).
-  const VARIANTS = {
-    1: { bpm: 100, swing: 0.08, roots: [40, 40, 43, 38, 40, 40, 45, 47, 40, 40, 43, 38, 36, 38, 40, 40] },
-    2: { bpm: 94, swing: 0.2, roots: [38, 38, 34, 36, 38, 38, 31, 33, 38, 41, 34, 36, 31, 34, 33, 33] },
-    3: { bpm: 108, swing: 0.04, roots: [45, 45, 41, 43, 45, 45, 41, 40, 45, 45, 41, 43, 41, 43, 45, 45] },
-  };
+  const BPM = 94;
+  const SWING = 0.2;
+  // The root of each of the 16 loop bars (MIDI numbers).
+  const ROOTS = [38, 38, 34, 36, 38, 38, 31, 33, 38, 41, 34, 36, 31, 34, 33, 33];
+  const STEP_SECONDS = 60 / BPM / 4;
 
   let context = null;
   let noise = null;
@@ -147,22 +144,9 @@ window.app = window.app || {};
     chain(body, envelope(time, 0.32 * force, 0.002, 0.1), run.bus);
   };
 
-  // Three quick noise bursts, a hand clap.
-  const clap = (time, force = 1) => {
-    [0, 0.012, 0.026].forEach((offset) => {
-      chain(hiss(time + offset, 0.09), filter('bandpass', 1300, 1.2), envelope(time + offset, 0.3 * force, 0.001, 0.07), run.bus);
-    });
-  };
-
   const hat = (time, force, open) => {
     const release = open ? 0.22 : 0.045;
     chain(hiss(time, release + 0.02), filter('highpass', 7000), envelope(time, 0.2 * force, 0.001, release), run.bus);
-  };
-
-  const tom = (time, hertz, force = 1) => {
-    const body = tone('sine', hertz, time, 0.32);
-    body.frequency.exponentialRampToValueAtTime(hertz * 0.6, time + 0.22);
-    chain(body, envelope(time, 0.55 * force, 0.003, 0.26), run.bus);
   };
 
   // ---- bass ----
@@ -191,7 +175,7 @@ window.app = window.app || {};
     });
   };
 
-  // ---- brass, scratches, risers and impacts ----
+  // ---- brass, scratches and risers ----
   const brass = (time, root, force, length = 0.55) => {
     const swell = filter('lowpass', 500, 1.2);
     swell.frequency.setValueAtTime(500, time);
@@ -235,13 +219,6 @@ window.app = window.app || {};
     chain(hiss(time, length), band, gain, run.bus);
   };
 
-  const impact = (time) => {
-    const body = tone('sine', 80, time, 1);
-    body.frequency.exponentialRampToValueAtTime(32, time + 0.8);
-    chain(body, envelope(time, 0.7, 0.004, 0.8), run.bus);
-    chain(hiss(time, 0.7), filter('lowpass', 1800), envelope(time, 0.25, 0.002, 0.6), run.bus);
-  };
-
   // ---- build-in: two bars played once before the loop ----
   const buildIn = (bar, step, time, root, stepSeconds) => {
     if (bar === 0) {
@@ -257,40 +234,7 @@ window.app = window.app || {};
     }
   };
 
-  // ---- variant 1: rap-rock ----
-  const KICK_1 = ['x..o..x...x.o...', 'x....ox...x..o..', 'x..o..x...x.o...', 'x..x..x.o.x..x.o'];
-  const BASS_1 = [[0, 0, 2], [3, 0, 1], [6, 12, 1], [8, 0, 2], [10, 7, 1], [12, 0, 2], [14, 12, 1]];
-  const RIFF_1 = [[[6, 3], [10, 5], [14, 7]], [[3, 7], [7, 5], [11, 3], [14, 0]]];
-
-  const playRapRock = (bar, step, time, root, stepSeconds) => {
-    const type = bar % 4;
-    const filling = bar % FILL_EVERY_BARS === FILL_EVERY_BARS - 1;
-    const kicks = level(KICK_1[type], step);
-    if (kicks && !(filling && step >= 12)) kick(time, kicks);
-    if ((step === 4 || step === 12) && !(filling && step === 12)) {
-      snare(time, 1);
-      clap(time, 0.8);
-    }
-    if (filling && step >= 12) snare(time, 0.5 + (step - 12) * 0.2);
-    if (step === 6 || step === 14) hat(time, 0.6, true);
-    else if (step % 4 === 0) hat(time, 0.6, false);
-    else if (step % 2 === 0) hat(time, 0.4, false);
-    else hat(time, 0.2, false);
-
-    BASS_1.forEach(([at, interval, length]) => {
-      if (at === step && !(filling && step >= 12)) bass(time, root + interval, length * stepSeconds * 0.95);
-    });
-
-    const riff = RIFF_1[bar % 2].find(([at]) => at === step);
-    if (riff) power(time, root + riff[1], stepSeconds * 1.8, 1);
-    else if (step % 2 === 0) power(time, root, stepSeconds * 0.8, step % 4 === 0 ? 0.9 : 0.7);
-
-    if (step === 0 && type === 0) brass(time, root, bar % FILL_EVERY_BARS === 0 ? 1 : 0.6);
-    if (step === 8 && type === 2) brass(time, root, 0.6, 0.3);
-    if (step === 13 && type === 3) scratch(time, stepSeconds * 3);
-  };
-
-  // ---- variant 2: boom-bap heavy ----
+  // ---- the loop: boom-bap heavy ----
   const KICK_2 = ['x......x..x.....', 'x.....x...x.....', 'x......x..x...x.', 'x..x......x..x..'];
   const BASS_2 = [
     [[0, 0, 3], [3, 0, 2], [6, 12, 2], [8, 0, 3], [10, 7, 2], [14, 0, 2]],
@@ -298,7 +242,7 @@ window.app = window.app || {};
   ];
   const STABS_2 = [[[0, 5], [6, 3], [10, 4]], [[0, 2], [3, 1], [8, 2], [11, 1], [14, 1]]];
 
-  const playBoomBap = (bar, step, time, root, stepSeconds) => {
+  const playLoop = (bar, step, time, root, stepSeconds) => {
     const type = bar % 4;
     const filling = bar % FILL_EVERY_BARS === FILL_EVERY_BARS - 1;
     const kicks = level(KICK_2[type], step);
@@ -328,53 +272,18 @@ window.app = window.app || {};
     if (step === 0 && type === 0) brass(time, root, bar % FILL_EVERY_BARS === 0 ? 1 : 0.6);
   };
 
-  // ---- variant 3: action trailer ----
-  const KICK_3 = ['x...x...x...x..o', 'x...x...x..ox...', 'x...x...x...x.x.', 'x...x..ox...x...'];
-  const RIFF_3 = ['x.xx.xx.x.xx.xx.', 'x.xx.xx.xx.x.xx.'];
-  const TOMS = [[8, 150], [10, 130], [12, 110], [13, 100], [14, 90], [15, 80]];
-
-  const playTrailer = (bar, step, time, root, stepSeconds) => {
-    const type = bar % 4;
-    const filling = bar % FILL_EVERY_BARS === FILL_EVERY_BARS - 1;
-    const kicks = level(KICK_3[type], step);
-    if (kicks && !(filling && step >= 8)) kick(time, kicks);
-    if ((step === 4 || step === 12) && !(filling && step === 12)) {
-      snare(time, 1.1);
-      clap(time, 0.6);
-    }
-    if (filling) TOMS.forEach(([at, hertz]) => { if (at === step) tom(time, hertz); });
-    if (step % 2 === 0 && !(filling && step >= 8)) hat(time, step % 4 === 0 ? 0.55 : 0.4, step === 14 && type === 2);
-
-    if (step % 2 === 0 || step === 7) {
-      bass(time, root + (step === 6 || step === 14 ? 12 : 0), stepSeconds * 1.6);
-    }
-
-    if (bar >= 2 && level(RIFF_3[bar % 2], step)) {
-      const high = bar % 2 === 1 && (step === 11 || step === 14);
-      power(time, root + (high ? 3 : 0), stepSeconds * 0.55, high ? 1 : 0.85);
-    }
-
-    if (step === 0 && type === 0) brass(time, root, 1);
-    if (step === 6 && type === 0) brass(time, root, 0.7, 0.3);
-    if (step === 0 && bar % FILL_EVERY_BARS === 0) impact(time);
-    if (step === 0 && filling) riser(time, STEPS_PER_BAR * stepSeconds);
-  };
-
-  const PLAYERS = { 1: playRapRock, 2: playBoomBap, 3: playTrailer };
-
   const scheduleStep = (index, time) => {
-    const { variant, stepSeconds } = run;
     const bar = Math.floor(index / STEPS_PER_BAR);
     const step = index % STEPS_PER_BAR;
     if (bar < BUILD_IN_BARS) {
-      buildIn(bar, step, time, VARIANTS[variant].roots[0], stepSeconds);
+      buildIn(bar, step, time, ROOTS[0], STEP_SECONDS);
       return;
     }
     const loopBar = (bar - BUILD_IN_BARS) % LOOP_BARS;
-    PLAYERS[variant](loopBar, step, time, VARIANTS[variant].roots[loopBar], stepSeconds);
+    playLoop(loopBar, step, time, ROOTS[loopBar], STEP_SECONDS);
   };
 
-  const stepTime = (index) => run.start + index * run.stepSeconds + (index % 2 ? run.swing * run.stepSeconds : 0);
+  const stepTime = (index) => run.start + index * STEP_SECONDS + (index % 2 ? SWING * STEP_SECONDS : 0);
 
   const tick = () => {
     while (stepTime(run.next) < context.currentTime + LOOK_AHEAD_SECONDS) {
@@ -383,15 +292,8 @@ window.app = window.app || {};
     }
   };
 
-  const chosenVariant = () => {
-    const value = new URLSearchParams(window.location.search).get('music');
-    return VARIANTS[value] ? value : '1';
-  };
-
   // Each play creates its own bus; stopping disconnects it, so nothing scheduled earlier can sound later.
   const buildRun = () => {
-    const variant = chosenVariant();
-    const { bpm, swing } = VARIANTS[variant];
     const bus = context.createGain();
     const room = context.createConvolver();
     room.buffer = impulse;
@@ -424,7 +326,7 @@ window.app = window.app || {};
     dust.buffer = crackle;
     dust.loop = true;
     const dustGain = context.createGain();
-    dustGain.gain.value = variant === '2' ? 0.35 : 0.12;
+    dustGain.gain.value = 0.35;
     chain(dust, filter('highpass', 900), dustGain, bus);
     dust.start();
 
@@ -433,8 +335,7 @@ window.app = window.app || {};
       bassBus.gain.linearRampToValueAtTime(1, time + DUCK_SECONDS);
     };
     return {
-      variant, swing, bus, room, bass: bassBus, guitar, master, dust, duck,
-      stepSeconds: 60 / bpm / 4,
+      bus, room, bass: bassBus, guitar, master, dust, duck,
       start: context.currentTime + START_DELAY_SECONDS,
       next: 0,
       timer: window.setInterval(tick, TICK_MILLISECONDS),

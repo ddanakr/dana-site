@@ -284,6 +284,9 @@ window.app = window.app || {};
     const moved = window.gsap.utils.toArray('.o1, .o2, .o3, .tails, .brand, .pill, .button');
     window.gsap.killTweensOf(moved);
     window.gsap.set(moved, { clearProps: 'transform' });
+    // A colour crossfade cut short must not leave both sets half visible.
+    window.gsap.set(rimSets[rimFront], { opacity: 1 });
+    window.gsap.set(rimSets[1 - rimFront], { opacity: 0 });
     magnets = [];
   };
 

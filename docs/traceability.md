@@ -88,9 +88,7 @@ Status as of the last run: **200 pass, 0 fail, 0 skipped**. No test name mention
 | NFR-07: only the site and the three pinned library files are requested; no cookies or storage | tests/privacy.spec.js | NFR-07 | pass |
 | NFR-07: the page loads without console errors or warnings | tests/privacy.spec.js | NFR-07 | pass |
 | AC-08.1, NFR-05: with reduced motion nothing creates an AudioContext or plays before a click, and the music switches stay enabled | tests/sound-eggs.spec.js | FR-12, NFR-05, US-08, AC-08.1 | pass |
-| FR-12, NFR-10: music variant 1 starts only after a click and runs without errors | tests/sound-eggs.spec.js | FR-12, NFR-10 | pass |
-| FR-12, NFR-10: music variant 2 starts only after a click and runs without errors | tests/sound-eggs.spec.js | FR-12, NFR-10 | pass |
-| FR-12, NFR-10: music variant 3 starts only after a click and runs without errors | tests/sound-eggs.spec.js | FR-12, NFR-10 | pass |
+| FR-12, NFR-10: the music starts only after a click, runs without errors and stops | tests/sound-eggs.spec.js | FR-12, NFR-10 | pass |
 | AC-08.2: the welcome switch and the header switch share one state and start and stop one AudioContext | tests/sound-eggs.spec.js | FR-12, US-08, AC-08.2 | pass |
 | AC-08.2: the header music label follows the language (3 variants) | tests/sound-eggs.spec.js | FR-12, US-08, AC-08.2 | pass |
 | AC-08.2: the music label is translated when the language changes while the music is on | tests/sound-eggs.spec.js | FR-12, US-08, AC-08.2 | pass |
@@ -98,7 +96,9 @@ Status as of the last run: **200 pass, 0 fail, 0 skipped**. No test name mention
 | AC-07.2: the header music and Stealth buttons and the manhole are in the tab order and show focus | tests/sound-eggs.spec.js | NFR-03, NFR-04, US-07, AC-07.2 | pass |
 | AC-09.1: keys 1 to 4 set the rim light to blue, purple, red and orange | tests/sound-eggs.spec.js | FR-13, US-09, AC-09.1 | pass |
 | AC-09.1: the keys are ignored with modifier keys and inside text fields | tests/sound-eggs.spec.js | FR-13, US-09, AC-09.1 | pass |
-| AC-09.1: the keys are ignored while focus is on a control and while Stealth mode is on | tests/sound-eggs.spec.js | FR-13, US-09, AC-09.1 | pass |
+| AC-09.1: the keys work after clicking a link or a button and are ignored while Stealth mode is on | tests/sound-eggs.spec.js | FR-13, US-09, AC-09.1 | pass |
+| AC-09.3: Stealth mode during a colour fade leaves one rim set fully visible and the other hidden | tests/sound-eggs.spec.js | FR-13, US-09, AC-09.3 | pass |
+| AC-09.3, NFR-04: the Stealth state is shown by the icon as well as by colour, and the buttons have 3:1 borders | tests/sound-eggs.spec.js | FR-13, NFR-04, US-09, AC-09.3 | pass |
 | AC-09.1: the keys do nothing on the welcome screen | tests/sound-eggs.spec.js | FR-13, US-09, AC-09.1 | pass |
 | AC-09.2: three clicks on the manhole button open it and show the message | tests/sound-eggs.spec.js | FR-13, US-09, AC-09.2 | pass |
 | AC-09.2: the hidden message and the manhole label are shown in the current language (3 variants) | tests/sound-eggs.spec.js | FR-13, US-09, AC-09.2 | pass |
